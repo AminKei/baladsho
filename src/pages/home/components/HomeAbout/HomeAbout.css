@@ -1,0 +1,129 @@
+.home-about {
+  margin: 12px;
+  padding: 17px 16px 15px;
+
+  border: 1px solid #edf0ee;
+  border-radius: 17px;
+
+  background: #fff;
+}
+
+/* Header */
+
+.home-about__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  margin-bottom: 17px;
+}
+
+.home-about__title {
+  margin: 0;
+
+  /* color: #263d36; */
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.8;
+}
+
+.home-about__badge {
+  flex-shrink: 0;
+
+  padding: 5px 9px;
+
+  border-radius: 20px;
+
+  background: #eff9f5;
+  color: #39917e;
+
+  font-size: 9px;
+  font-weight: 600;
+}
+
+/* Steps */
+
+.home-about__steps {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.home-about__step {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  min-width: 0;
+}
+
+.home-about__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 37px;
+  height: 37px;
+  flex-shrink: 0;
+
+  border: 1px solid #d9f1e9;
+  border-radius: 12px;
+
+  background: #f0fbf7;
+  color: #258b79;
+
+  font-size: 17px;
+}
+
+.home-about__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.home-about__step-title {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  margin: 0 0 5px;
+
+  /* color: #263d36; */
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.8;
+}
+
+.home-about__number {
+  color: #16a085;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.home-about__description {
+  margin: 0;
+
+  /* color: #89958f; */
+  font-size: 10px;
+  line-height: 1.9;
+}
+
+/* Responsive */
+
+@media (max-width: 360px) {
+  .home-about {
+    padding: 14px 12px;
+  }
+
+  .home-about__steps {
+    gap: 13px;
+  }
+
+  .home-about__title {
+    font-size: 13px;
+  }
+
+  .home-about__description {
+    font-size: 9px;
+  }
+}

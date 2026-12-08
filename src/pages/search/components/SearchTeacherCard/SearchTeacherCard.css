@@ -1,0 +1,76 @@
+.search-teacher-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #edf1f0;
+  border-radius: 16px;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.search-teacher-card:hover {
+  border-color: rgba(22, 160, 133, 0.35);
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.04);
+}
+
+.search-teacher-card__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.search-teacher-card__identity {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.search-teacher-card__name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.search-teacher-card__verified {
+  color: #16a085;
+  font-size: 15px;
+}
+
+.search-teacher-card__introduction {
+  margin: 0 !important;
+  color: #666;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.search-teacher-card__rating {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.search-teacher-card__rating .ant-rate {
+  font-size: 13px;
+}
+
+.search-teacher-card__details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.search-teacher-card__details .ant-tag {
+  margin-inline-end: 0;
+  border-radius: 8px;
+}
+
+.search-teacher-card__footer .ant-btn {
+  height: 40px;
+  border-radius: 10px;
+  background: #16a085;
+  box-shadow: none;
+}

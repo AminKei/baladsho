@@ -1,0 +1,15 @@
+.error-state {
+  padding: 16px;
+}
+
+.error-state .ant-result {
+  padding: 24px 12px;
+}
+
+.error-state .ant-result-title {
+  font-size: 16px;
+}
+
+.error-state .ant-result-subtitle {
+  font-size: 12px;
+}

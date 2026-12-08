@@ -1,0 +1,10 @@
+.category-detail-page {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 18px 16px 100px;
+}
+
+.category-detail-page .ant-result {
+  padding: 40px 16px;
+}

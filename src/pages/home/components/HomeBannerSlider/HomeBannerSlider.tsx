@@ -1,0 +1,107 @@
+
+import { useRef, useState } from "react";
+import { Carousel, Button } from "antd";
+import type { CarouselRef } from "antd/es/carousel";
+import {
+  ArrowLeftOutlined,
+  CheckCircleFilled,
+} from "@ant-design/icons";
+import { useNavigate } from "react-router-dom";
+
+import { dictionary } from "@/dictionaries";
+import { ROUTES } from "@/app/router/paths";
+
+import "./HomeBannerSlider.css";
+
+const banners = [
+  {
+    id: 1,
+    title: dictionary.home.banner.firstTitle,
+    description: dictionary.home.banner.firstDescription,
+    image: undefined as string | undefined,
+  },
+  {
+    id: 2,
+    title: dictionary.home.banner.secondTitle,
+    description: dictionary.home.banner.secondDescription,
+    image: undefined as string | undefined,
+  },
+  {
+    id: 3,
+    title: dictionary.home.banner.thirdTitle,
+    description: dictionary.home.banner.thirdDescription,
+    image: undefined as string | undefined,
+  },
+];
+
+function HomeBannerSlider() {
+  const navigate = useNavigate();
+  const carouselRef = useRef<CarouselRef>(null);
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  return (
+    <section className="home-banner" dir="rtl">
+      <Carousel
+        ref={carouselRef}
+        autoplay
+        autoplaySpeed={4500}
+        dots={false}
+        afterChange={setActiveSlide}
+      >
+        {banners.map((banner) => (
+          <div key={banner.id}>
+            <div
+              className="home-banner__slide"
+              style={{
+                backgroundImage: banner.image
+                  ? `linear-gradient(90deg, rgb(8 39 32 / 35%), rgb(8 39 32 / 75%)), url("${banner.image}")`
+                  : "linear-gradient(110deg, #315c50, #102f29)",
+              }}
+            >
+              <div className="home-banner__badge">
+                <CheckCircleFilled />
+                <span>{dictionary.home.badge}</span>
+              </div>
+
+              <div className="home-banner__content">
+                <h2 className="home-banner__title">
+                  {banner.title}
+                </h2>
+
+                <p className="home-banner__description">
+                  {banner.description}
+                </p>
+
+                <Button
+                  className="home-banner__button"
+                  icon={<ArrowLeftOutlined />}
+                  onClick={() => navigate(ROUTES.SEARCH)}
+                >
+                  {dictionary.home.banner.action}
+                </Button>
+              </div>
+
+              <div className="home-banner__indicators">
+                {banners.map((item, index) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    aria-label={`اسلاید ${index + 1}`}
+                    className={`home-banner__indicator ${
+                      activeSlide === index
+                        ? "home-banner__indicator--active"
+                        : ""
+                    }`}
+                    onClick={() => carouselRef.current?.goTo(index)}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+        ))}
+      </Carousel>
+    </section>
+  );
+}
+
+export default HomeBannerSlider;

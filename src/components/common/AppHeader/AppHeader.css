@@ -1,0 +1,151 @@
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  min-height: 60px;
+  padding: 7px 16px;
+
+  direction: rtl;
+
+  background: var(--app-surface, #fff);
+  border-bottom: 1px solid #f0f2f1;
+}
+
+/* لوگو */
+
+.app-header__logo {
+  margin-right: -7vh;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  color: #222;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.app-header__logo:hover {
+  color: #222;
+}
+
+.app-header__logo-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 34px;
+  height: 34px;
+
+  border-radius: 10px;
+
+  color: #fff;
+  background: #16a085;
+
+  font-size: 18px;
+}
+
+.app-header__logo-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.app-header__logo-title {
+  color: #222 !important;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.app-header__logo-description {
+  color: #999 !important;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+/* دکمه‌های سمت چپ */
+
+.app-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ورود مدرس */
+
+.app-header__teacher-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  min-height: 33px;
+  padding: 0 10px;
+
+  border: 1px solid #c8e9e1;
+  border-radius: 9px;
+
+  background: #f1fbf8;
+  color: #168b75;
+
+  font-size: 11px;
+  font-weight: 500;
+  text-decoration: none;
+
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.app-header__teacher-link:hover {
+  color: #117a68;
+  background: #e5f7f2;
+  border-color: #16a085;
+}
+
+.app-header__teacher-link .anticon {
+  font-size: 14px;
+}
+
+/* دکمه منو */
+
+.app-header__menu-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 34px;
+  height: 34px;
+  padding: 0;
+
+  color: #333;
+  font-size: 18px;
+  border-radius: 8px;
+}
+
+.app-header__menu-button:hover {
+  color: #16a085 !important;
+  background: #f0faf7 !important;
+}
+
+/* موبایل‌های کوچک */
+
+@media (max-width: 360px) {
+  .app-header {
+    padding-inline: 10px;
+  }
+
+  .app-header__teacher-link {
+    padding-inline: 7px;
+    font-size: 10px;
+  }
+
+  .app-header__actions {
+    gap: 5px;
+  }
+}

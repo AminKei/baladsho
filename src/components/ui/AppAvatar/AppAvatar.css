@@ -1,0 +1,6 @@
+.app-avatar {
+  flex-shrink: 0;
+  background: #e4f5f0;
+  color: #16a085;
+  font-weight: 600;
+}

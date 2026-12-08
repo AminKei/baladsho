@@ -1,0 +1,16 @@
+.search-sort {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 40px;
+}
+
+.search-sort .ant-select {
+  min-width: 130px;
+}
+
+.search-sort .ant-select-selection-item {
+  color: #16a085;
+  font-weight: 500;
+}

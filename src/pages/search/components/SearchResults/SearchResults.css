@@ -1,0 +1,9 @@
+.search-results {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.search-results__empty {
+  padding: 32px 12px;
+}

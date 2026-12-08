@@ -1,0 +1,18 @@
+.app-button {
+  min-height: 42px;
+  border-radius: 10px;
+  font-weight: 500;
+  box-shadow: none;
+}
+
+.app-button.ant-btn-primary {
+  background: var(--app-primary, #16a085);
+}
+
+.app-button.ant-btn-primary:not(:disabled):hover {
+  background: var(--app-primary-hover, #138d75);
+}
+
+.app-button.ant-btn-default {
+  border-color: var(--app-border, #e5e5e5);
+}

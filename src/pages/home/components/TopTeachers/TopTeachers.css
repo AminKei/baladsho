@@ -1,0 +1,101 @@
+
+.top-teachers {
+  width: 100%;
+  padding: 18px 12px 20px;
+  overflow: hidden;
+  background: var(--app-surface, #fff);
+}
+
+/* عنوان بخش */
+
+.top-teachers__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  margin-bottom: 15px;
+}
+
+.top-teachers__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  min-width: 0;
+}
+
+.top-teachers__heading h4.ant-typography {
+  margin: 0;
+
+  color: #263d36;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.top-teachers__heading .ant-typography-secondary {
+  color: #929d97;
+  font-size: 10px;
+}
+
+/* مشاهده همه */
+
+.top-teachers__view-all {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  flex-shrink: 0;
+
+  padding: 5px 0;
+
+  border: none;
+  background: transparent;
+
+  color: #378b7d;
+  font-family: inherit;
+  font-size: 10px;
+
+  cursor: pointer;
+}
+
+.top-teachers__view-all:hover {
+  color: #16a085;
+}
+
+/* لیست کارت‌ها */
+
+.top-teachers__list {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  padding-bottom: 5px;
+
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+}
+
+.top-teachers__list::-webkit-scrollbar {
+  display: none;
+}
+
+.top-teachers__list > * {
+  scroll-snap-align: start;
+}
+
+/* موبایل کوچک */
+
+@media (max-width: 360px) {
+  .top-teachers {
+    padding-inline: 10px;
+  }
+
+  .top-teachers__list {
+    gap: 9px;
+  }
+}

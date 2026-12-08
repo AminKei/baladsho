@@ -1,0 +1,21 @@
+.search-input {
+  width: 100%;
+}
+
+.search-input .ant-input-affix-wrapper {
+  min-height: 48px;
+  border-radius: 14px;
+  border-color: #e8eeee;
+  background: #ffffff;
+  box-shadow: none;
+}
+
+.search-input .ant-input-affix-wrapper:hover,
+.search-input .ant-input-affix-wrapper-focused {
+  border-color: #16a085;
+}
+
+.search-input .ant-input-prefix {
+  color: #16a085;
+  margin-inline-end: 10px;
+}

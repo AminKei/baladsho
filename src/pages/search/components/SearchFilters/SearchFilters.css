@@ -1,0 +1,23 @@
+.search-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.search-filters > .ant-select {
+  width: 100%;
+}
+
+.search-filters .ant-segmented {
+  width: 100%;
+  background: #f3f7f6;
+}
+
+.search-filters .ant-segmented-item-selected {
+  color: #16a085;
+}
+
+.search-filters .ant-checkbox-checked .ant-checkbox-inner {
+  background-color: #16a085;
+  border-color: #16a085;
+}

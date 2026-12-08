@@ -1,0 +1,18 @@
+.category-filters {
+  width: 100%;
+}
+
+.category-filters .ant-segmented {
+  padding: 4px;
+  border-radius: 12px;
+  background: #f1f5f3;
+}
+
+.category-filters .ant-segmented-item {
+  font-size: 11px;
+}
+
+.category-filters .ant-segmented-item-selected {
+  color: #16a085;
+  font-weight: 600;
+}

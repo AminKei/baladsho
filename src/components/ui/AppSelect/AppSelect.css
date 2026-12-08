@@ -1,0 +1,26 @@
+.app-select {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: 100%;
+}
+
+.app-select__label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--app-text, #333);
+}
+
+.app-select__field {
+  width: 100%;
+  min-height: 44px;
+}
+
+.app-select__field .ant-select-selector {
+  border-radius: 10px !important;
+}
+
+.app-select__error {
+  color: #dc4446;
+  font-size: 11px;
+}

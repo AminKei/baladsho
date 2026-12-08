@@ -1,0 +1,22 @@
+.app-input {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: 100%;
+}
+
+.app-input__label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--app-text, #333);
+}
+
+.app-input__field {
+  min-height: 44px;
+  border-radius: 10px;
+}
+
+.app-input__error {
+  color: #dc4446;
+  font-size: 11px;
+}

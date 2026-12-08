@@ -1,0 +1,294 @@
+.teacher-card {
+  display: flex;
+  flex-direction: column;
+
+  flex: 0 0 calc((100% - 12px) / 2);
+  min-width: 0;
+  min-height: 184px;
+
+  padding: 11px 10px 0;
+
+  overflow: hidden;
+
+  border: 1px solid #e9efec;
+  border-radius: 15px;
+
+  background: #fff;
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.teacher-card:hover {
+  border-color: #b9e3d8;
+  box-shadow: 0 5px 16px rgb(22 160 133 / 7%);
+}
+
+.teacher-card:focus-visible {
+  outline: 2px solid #16a085;
+  outline-offset: 2px;
+}
+
+/* بخش هویت مدرس */
+
+.teacher-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 5px;
+
+  min-width: 0;
+}
+
+.teacher-card__identity {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  min-width: 0;
+  flex: 1;
+}
+
+.teacher-card__avatar.ant-avatar {
+  flex-shrink: 0;
+
+  border-radius: 12px;
+  background: #f0eee7;
+  color: #8b8b7b;
+}
+
+.teacher-card__avatar img {
+  object-fit: cover;
+}
+
+.teacher-card__name-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  min-width: 0;
+}
+
+.teacher-card__name-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  min-width: 0;
+}
+
+.teacher-card__name {
+  overflow: hidden;
+
+  color: #263d36;
+  font-size: 10px;
+  font-weight: 800;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.teacher-card__verified {
+  flex-shrink: 0;
+
+  color: #239d87;
+  font-size: 10px;
+}
+
+.teacher-card__skill {
+  overflow: hidden;
+
+  color: #6b9b8e;
+  font-size: 9px;
+  line-height: 1.7;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* علاقه‌مندی */
+
+.teacher-card__favorite {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 27px;
+  height: 29px;
+
+  padding: 0;
+
+  border: 1px solid #f1e4c6;
+  border-radius: 8px;
+
+  background: #fff5df;
+  color: #b77c2c;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.teacher-card__favorite .anticon {
+  font-size: 12px;
+}
+
+.teacher-card__favorite:hover,
+.teacher-card__favorite--active {
+  border-color: #f2d8a6;
+  background: #ffedc7;
+  color: #d48b24;
+}
+
+/* توضیحات */
+
+.teacher-card__description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+
+  min-height: 34px;
+  margin: 11px 0 9px;
+
+  overflow: hidden;
+
+  color: #8b9690;
+  font-size: 9px;
+  line-height: 1.9;
+  text-align: right;
+}
+
+/* امتیاز و شهر */
+
+.teacher-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+
+  min-width: 0;
+  margin-top: auto;
+  padding-bottom: 10px;
+}
+
+.teacher-card__rating {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+
+  min-width: 0;
+
+  color: #8a928d;
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.teacher-card__rating .anticon {
+  color: #e9ad3f;
+  font-size: 10px;
+}
+
+.teacher-card__rating strong {
+  color: #394a42;
+  font-size: 10px;
+}
+
+.teacher-card__city {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+
+  overflow: hidden;
+
+  color: #929b96;
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.teacher-card__city .anticon {
+  flex-shrink: 0;
+  font-size: 10px;
+}
+
+/* قیمت و فلش */
+
+.teacher-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  min-height: 38px;
+
+  border-top: 1px dashed #edf0ee;
+}
+
+.teacher-card__arrow {
+  color: #399481;
+  font-size: 10px;
+}
+
+.teacher-card__price {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+
+  color: #56665e;
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.teacher-card__price strong {
+  color: #394a42;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.teacher-card__price-unavailable {
+  color: #a0aaa4;
+  font-size: 9px;
+}
+
+.teacher-card__badge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+
+  margin-top: 5px;
+  padding: 3px 8px;
+
+  border-radius: 20px;
+
+  background: #e8f7f2;
+  color: #16866f;
+
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+/* موبایل کوچک */
+
+@media (max-width: 360px) {
+  .teacher-card {
+    padding-inline: 8px;
+  }
+
+  .teacher-card__name {
+    font-size: 9px;
+  }
+
+  .teacher-card__skill,
+  .teacher-card__description {
+    font-size: 8px;
+  }
+
+  .teacher-card__avatar.ant-avatar {
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+  }
+}

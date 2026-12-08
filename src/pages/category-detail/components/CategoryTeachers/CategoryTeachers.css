@@ -1,0 +1,66 @@
+.category-teachers {
+  width: 100%;
+}
+
+.category-teachers__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.category-teachers__header h5 {
+  margin: 0 !important;
+  font-size: 15px !important;
+}
+
+.category-teachers__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.category-teachers__card {
+  border: 1px solid #edf0ef;
+  border-radius: 16px;
+}
+
+.category-teachers__top {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.category-teachers__identity {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.category-teachers__rating {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.category-teachers__rating .ant-rate {
+  font-size: 12px;
+}
+
+.category-teachers__rating .ant-typography {
+  font-size: 11px;
+}
+
+.category-teachers__details {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.category-teachers__details .ant-typography {
+  font-size: 11px;
+}

@@ -1,0 +1,83 @@
+
+/* ریشه Drawer فقط داخل قاب موبایل */
+.search-filter-drawer-root {
+  position: absolute !important;
+  inset: 0 !important;
+  overflow: hidden;
+}
+
+/* محدود کردن عرض پنل */
+.search-filter-drawer-root .ant-drawer-content-wrapper {
+  width: 100% !important;
+  max-width: 430px;
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+}
+
+/* ظاهر پنل */
+.search-filter-drawer .ant-drawer-content {
+  border-radius: 20px 20px 0 0;
+  overflow: hidden;
+}
+
+.search-filter-drawer .ant-drawer-header {
+  border-bottom: 1px solid #f0f0f0;
+  padding: 18px 20px;
+}
+
+.search-filter-drawer .ant-drawer-body {
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.search-filter-drawer__content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.search-filter-drawer__field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.search-filter-drawer__field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #333;
+}
+
+.search-filter-drawer__field .ant-select {
+  width: 100%;
+}
+
+.search-filter-drawer .ant-drawer-footer {
+  padding: 14px 20px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.search-filter-drawer__footer {
+  display: flex;
+  width: 100%;
+}
+
+.search-filter-drawer__footer .ant-btn {
+  flex: 1;
+  height: 42px;
+  border-radius: 10px;
+}
+
+.search-filter-drawer__footer .ant-btn-primary {
+  background: #16a085;
+  border-color: #16a085;
+}
+
+/* موبایل‌های کوچک */
+@media (max-width: 360px) {
+  .search-filter-drawer .ant-drawer-header,
+  .search-filter-drawer .ant-drawer-body {
+    padding-inline: 14px;
+  }
+}

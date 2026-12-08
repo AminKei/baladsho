@@ -1,0 +1,82 @@
+
+.new-teachers {
+  padding: 20px;
+  overflow: hidden;
+}
+
+.new-teachers__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.new-teachers__header .ant-typography {
+  margin-bottom: 4px;
+}
+
+.new-teachers__header h4 {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.new-teachers__list {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scrollbar-width: none;
+  direction: rtl;
+}
+
+.new-teachers__list::-webkit-scrollbar {
+  display: none;
+}
+
+.new-teachers__card {
+  flex: 0 0 255px;
+  border-radius: 18px;
+  border-color: #edf2f0;
+}
+
+.new-teachers__card .ant-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+}
+
+.new-teachers__profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.new-teachers__identity {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.new-teachers__identity .ant-typography {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.new-teachers__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.new-teachers__footer .ant-tag {
+  margin: 0;
+}
+
+.new-teachers__footer .ant-btn {
+  border-radius: 8px;
+}

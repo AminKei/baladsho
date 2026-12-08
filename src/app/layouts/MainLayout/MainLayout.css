@@ -1,0 +1,4 @@
+.main-layout__content {
+  min-height: calc(100dvh - 124px);
+  padding-bottom: 76px;
+}

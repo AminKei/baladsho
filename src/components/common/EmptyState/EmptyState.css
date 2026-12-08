@@ -1,0 +1,22 @@
+.empty-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 220px;
+  padding: 24px 16px;
+}
+
+.empty-state__text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.empty-state__text strong {
+  color: var(--app-text, #333);
+}
+
+.empty-state__text span {
+  color: var(--app-muted, #888);
+}

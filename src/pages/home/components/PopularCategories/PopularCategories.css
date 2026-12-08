@@ -1,0 +1,179 @@
+
+.popular-categories {
+  width: 100%;
+  padding: 20px 18px 22px;
+  background: var(--app-surface, #fff);
+}
+
+/* سربرگ */
+
+.popular-categories__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  margin-bottom: 17px;
+}
+
+.popular-categories__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.popular-categories__title.ant-typography {
+  margin: 0;
+  color: #263d36;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.7;
+}
+
+.popular-categories__description {
+  color: #929d98;
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+/* مشاهده همه */
+
+.popular-categories__view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+
+  flex-shrink: 0;
+
+  padding: 5px 0;
+
+  border: none;
+  background: transparent;
+
+  color: #378b7d;
+  font-family: inherit;
+  font-size: 10px;
+
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.popular-categories__view-all:hover {
+  color: #16a085;
+}
+
+.popular-categories__view-all .anticon {
+  font-size: 9px;
+}
+
+/* لیست دسته‌بندی‌ها */
+
+.popular-categories__grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+
+  width: 100%;
+}
+
+/* هر دسته‌بندی */
+
+.popular-categories__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+
+  min-width: 0;
+  padding: 0;
+
+  border: none;
+  background: transparent;
+
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* مربع آیکون */
+
+.popular-categories__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 56px;
+  height: 56px;
+  max-width: 100%;
+
+  border: 1px solid #e9efec;
+  border-radius: 14px;
+
+  background: #fff;
+  color: #368879;
+
+  font-size: 22px;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+/* دسته‌بندی برجسته */
+
+.popular-categories__item--highlighted
+.popular-categories__icon {
+  background: #effbf8;
+  border-color: #bce7dc;
+  color: #168b75;
+}
+
+/* تعامل */
+
+.popular-categories__item:hover
+.popular-categories__icon {
+  background: #effbf8;
+  border-color: #bce7dc;
+  transform: translateY(-2px);
+}
+
+/* عنوان دسته‌بندی */
+
+.popular-categories__item-title {
+  display: block;
+
+  width: 100%;
+
+  color: #4b5953;
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 1.7;
+  text-align: center;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* نمایشگرهای کوچک */
+
+@media (max-width: 360px) {
+  .popular-categories {
+    padding-inline: 12px;
+  }
+
+  .popular-categories__grid {
+    gap: 5px;
+  }
+
+  .popular-categories__icon {
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+  }
+
+  .popular-categories__item-title {
+    font-size: 8px;
+  }
+}

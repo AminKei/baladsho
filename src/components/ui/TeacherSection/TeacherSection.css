@@ -1,0 +1,127 @@
+
+.teacher-section {
+  width: 100%;
+  padding: 18px 12px 20px;
+  overflow: hidden;
+  background: var(--app-surface, #fff);
+}
+
+/* Header */
+
+.teacher-section__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  margin-bottom: 15px;
+}
+
+.teacher-section__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  min-width: 0;
+}
+
+.teacher-section__title.ant-typography {
+  margin: 0;
+
+  color: #263d36;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.teacher-section__description.ant-typography {
+  color: #929d97;
+  font-size: 10px;
+}
+
+/* View all */
+
+.teacher-section__view-all {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  flex-shrink: 0;
+
+  padding: 5px 0;
+
+  border: none;
+  background: transparent;
+
+  color: #378b7d;
+  font-family: inherit;
+  font-size: 10px;
+
+  cursor: pointer;
+}
+
+.teacher-section__view-all:hover {
+  color: #16a085;
+}
+
+.teacher-section__view-all:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Cards */
+
+.teacher-section__list {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+
+  width: 100%;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  padding-bottom: 5px;
+
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+}
+
+.teacher-section__list::-webkit-scrollbar {
+  display: none;
+}
+
+.teacher-section__list > * {
+  scroll-snap-align: start;
+}
+
+/* Empty state */
+
+.teacher-section__empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 100px;
+
+  border: 1px dashed #e5eeea;
+  border-radius: 12px;
+
+  color: #929d97;
+  font-size: 11px;
+}
+
+/* Small mobile */
+
+@media (max-width: 360px) {
+  .teacher-section {
+    padding-inline: 10px;
+  }
+
+  .teacher-section__list {
+    gap: 9px;
+  }
+
+  .teacher-section__title.ant-typography {
+    font-size: 13px;
+  }
+}

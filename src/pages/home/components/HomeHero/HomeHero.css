@@ -1,0 +1,248 @@
+.home-hero {
+  width: 100%;
+  padding: 12px 16px 18px;
+  background: var(--app-surface, #fff);
+}
+
+/* ردیف بالایی */
+
+.home-hero__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  min-height: 26px;
+}
+
+.home-hero__welcome {
+  color: #929b97;
+  font-size: 10px;
+  font-weight: 400;
+}
+
+/* میانبر علاقه‌مندی‌ها */
+
+.home-hero__favorites {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  min-height: 34px;
+  padding: 0 11px;
+
+  border: 1px solid #edf0ed;
+  border-radius: 12px;
+
+  background: #fff;
+  color: #858d88;
+
+  font-family: inherit;
+  font-size: 10px;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.home-hero__favorites .anticon {
+  color: #f0aa36;
+  font-size: 12px;
+}
+
+.home-hero__favorites:hover {
+  border-color: #f2d9a9;
+  background: #fffaf0;
+}
+
+/* عنوان */
+
+.home-hero__content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.home-hero__title {
+  margin: 0;
+
+  color: #202d28;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.9;
+
+  text-align: right;
+}
+
+.home-hero__title span {
+  color: #168f79;
+}
+
+/* کادر جستجو */
+
+.home-hero__search {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  width: 100%;
+  min-height: 48px;
+
+  padding: 4px 5px;
+
+  border: 1px solid #e6ece9;
+  border-radius: 13px;
+
+  background: #fff;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.home-hero__search:focus-within {
+  border-color: #8ed5c5;
+  box-shadow: 0 0 0 3px rgb(22 160 133 / 7%);
+}
+
+.home-hero__input.ant-input-affix-wrapper {
+  flex: 1;
+  min-width: 0;
+
+  height: 38px;
+  padding-inline: 9px;
+
+  border: none;
+  border-radius: 9px;
+  box-shadow: none !important;
+
+  background: transparent;
+  color: black;
+}
+
+.home-hero__input .ant-input {
+  color: #34443d;
+  font-family: inherit;
+  font-size: 11px;
+  text-align: right;
+}
+
+.home-hero__input .ant-input::placeholder {
+  color: #a0a9a4;
+  font-size: 10px;
+}
+
+.home-hero__input .ant-input-prefix {
+  color: #a1aaa5;
+  font-size: 15px;
+}
+
+.home-hero__search-button.ant-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 38px;
+  height: 38px;
+  padding: 0;
+
+  border: none;
+  border-radius: 10px;
+
+  background: #219b83;
+  color: #fff;
+
+  box-shadow: none;
+}
+
+.home-hero__search-button.ant-btn:hover {
+  background: #168b75 !important;
+  color: #fff !important;
+}
+
+/* پیشنهادهای جستجو */
+
+.home-hero__suggestions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  width: 100%;
+  min-width: 0;
+}
+
+.home-hero__suggestions-label {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+
+  flex-shrink: 0;
+
+  color: #8a928e;
+  font-size: 9px;
+}
+
+.home-hero__suggestions-label .anticon {
+  color: #e9a63d;
+  font-size: 11px;
+}
+
+.home-hero__suggestions-list {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  min-width: 0;
+  flex: 1;
+
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.home-hero__suggestions-list::-webkit-scrollbar {
+  display: none;
+}
+
+.home-hero__suggestion {
+  flex-shrink: 0;
+
+  min-height: 25px;
+  padding: 3px 10px;
+
+  border: 1px solid #e9eeeb;
+  border-radius: 20px;
+
+  background: #fff;
+  color: #737d77;
+
+  font-family: inherit;
+  font-size: 9px;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.home-hero__suggestion:hover {
+  border-color: #b8e3d8;
+  background: #f0faf7;
+  color: #168b75;
+}
+
+/* نمایشگرهای کوچک */
+
+@media (max-width: 360px) {
+  .home-hero {
+    padding-inline: 12px;
+  }
+
+  .home-hero__title {
+    font-size: 17px;
+  }
+
+  .home-hero__suggestion {
+    padding-inline: 8px;
+    font-size: 8px;
+  }
+}

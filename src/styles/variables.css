@@ -1,0 +1,13 @@
+:root {
+  --app-primary: #16a085;
+  --app-primary-hover: #138d75;
+
+  --app-font-family: "B Yekan", sans-serif;
+
+  --app-container-width: 430px;
+  --app-page-padding: 16px;
+
+  --app-radius-sm: 8px;
+  --app-radius-md: 12px;
+  --app-radius-lg: 16px;
+}

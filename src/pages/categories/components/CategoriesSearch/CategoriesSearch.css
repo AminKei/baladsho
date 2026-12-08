@@ -1,0 +1,15 @@
+.categories-search {
+  height: 48px;
+  border-radius: 14px;
+  background: #fff;
+  border-color: #e8eeeb;
+}
+
+.categories-search:hover,
+.categories-search:focus-within {
+  border-color: #16a085;
+}
+
+.categories-search .ant-input {
+  font-size: 13px;
+}
