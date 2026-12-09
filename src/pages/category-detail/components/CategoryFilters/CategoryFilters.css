@@ -1,9 +1,9 @@
 .category-filters {
   width: 100%;
+  margin-bottom: 12px;
 }
 
 .category-filters .ant-segmented {
-  padding: 4px;
   border-radius: 12px;
   background: #f1f5f3;
 }

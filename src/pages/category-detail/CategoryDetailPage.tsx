@@ -1,4 +1,3 @@
-
 import { useMemo, useState } from "react";
 import { Result } from "antd";
 import { useNavigate, useParams } from "react-router-dom";
@@ -19,29 +18,28 @@ import CategoryFilters from "./components/CategoryFilters/CategoryFilters";
 import CategoryTeachers from "./components/CategoryTeachers/CategoryTeachers";
 
 import "./CategoryDetailPage.css";
-import { categoryTeachers } from "./ategory-teachers.data";
+import { categoryTeachers } from "./category-teachers.data";
 
 function CategoryDetailPage() {
   const navigate = useNavigate();
   const { slug } = useParams<{ slug: string }>();
 
-  const [teacherFilter, setTeacherFilter] =
-    useState<TeacherModeFilter>("all");
+  const [teacherFilter, setTeacherFilter] = useState<TeacherModeFilter>("all");
 
   const category = categories.find(
-    (item) => item.slug === slug && item.isActive
+    (item) => item.slug === slug && item.isActive,
   );
 
   const skills = skillsByCategory[slug ?? ""] ?? [];
 
   const activeSkills = useMemo(
     () => skills.filter((skill) => skill.isActive),
-    [skills]
+    [skills],
   );
 
   const skillIds = useMemo(
     () => new Set(activeSkills.map((skill) => skill.id)),
-    [activeSkills]
+    [activeSkills],
   );
 
   const filteredTeachers = useMemo(() => {
@@ -55,8 +53,7 @@ function CategoryDetailPage() {
 
       if (teacherFilter === "online") {
         return (
-          teacher.teachingMode === "online" ||
-          teacher.teachingMode === "both"
+          teacher.teachingMode === "online" || teacher.teachingMode === "both"
         );
       }
 
@@ -83,40 +80,27 @@ function CategoryDetailPage() {
   }
 
   const handleTeacherClick = (teacherId: string) => {
-    navigate(
-      ROUTES.TEACHER_PROFILE.replace(":id", teacherId)
-    );
+    navigate(ROUTES.TEACHER_PROFILE.replace(":id", teacherId));
   };
 
   return (
     <main className="category-detail-page">
-      <PageHeader
-        title={category.title}
-        showBack
-      />
+      <PageHeader title={category.title} showBack />
 
-      <CategoryInfo
-        category={category}
-        skillsCount={activeSkills.length}
-      />
+      <CategoryInfo category={category} skillsCount={activeSkills.length} />
 
       <PageSection
         title={dictionary.categories.skillsTitle}
         description={dictionary.categories.skillsDescription}
       >
-        <CategorySkills
-          skills={activeSkills}
-        />
+        <CategorySkills skills={activeSkills} />
       </PageSection>
 
       <PageSection
         title={dictionary.categories.relatedTeachers}
         description={dictionary.categories.teachersDescription}
       >
-        <CategoryFilters
-          value={teacherFilter}
-          onChange={setTeacherFilter}
-        />
+        <CategoryFilters value={teacherFilter} onChange={setTeacherFilter} />
 
         <CategoryTeachers
           teachers={filteredTeachers}

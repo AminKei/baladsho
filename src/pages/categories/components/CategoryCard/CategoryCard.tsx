@@ -1,48 +1,109 @@
 
-import { Card, Typography } from "antd";
-import type { Category } from "@/features/categories/types/category.types";
-import "./CategoryCard.css";
+import { LeftOutlined } from "@ant-design/icons";
 
-const { Text, Title } = Typography;
+import type { Category } from "@/features/categories/types/category.types";
+import { dictionary } from "@/dictionaries";
+
+import "./CategoryCard.css";
 
 interface CategoryCardProps {
   category: Category;
+  skills?: string[];
   onClick: (slug: string) => void;
+  maxSkills?: number;
+  showDescription?: boolean;
+  showTeacherCount?: boolean;
+  showSkills?: boolean;
 }
 
-function CategoryCard({ category, onClick }: CategoryCardProps) {
+function CategoryCard({
+  category,
+  skills = [],
+  onClick,
+  maxSkills = 4,
+  showDescription = true,
+  showTeacherCount = true,
+  showSkills = true,
+}: CategoryCardProps) {
+  const visibleSkills = skills.slice(0, maxSkills);
+
+  const remainingSkills = Math.max(
+    0,
+    category.skillsCount - visibleSkills.length,
+  );
+
+  const handleClick = () => {
+    onClick(category.slug);
+  };
+
   return (
-    <Card
+    <article
       className="category-card"
-      hoverable
-      onClick={() => onClick(category.slug)}
-      styles={{ body: { padding: 14 } }}
+      dir="rtl"
+      role="button"
+      tabIndex={0}
+      onClick={handleClick}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          handleClick();
+        }
+      }}
+      aria-label={`مشاهده دسته‌بندی ${category.title}`}
     >
-      <div
-        className="category-card__icon"
-        style={{ backgroundColor: category.color }}
-      >
-        <span>{category.icon}</span>
+      <div className="category-card__main">
+        <div
+          className="category-card__icon"
+          style={{ backgroundColor: category.color }}
+        >
+          <span>{category.icon}</span>
+        </div>
+
+        <div className="category-card__information">
+          <div className="category-card__heading">
+            <h3 className="category-card__title">
+              {category.title}
+            </h3>
+
+            {showTeacherCount && (
+              <span className="category-card__teacher-count">
+                {category.teachersCount.toLocaleString("fa-IR")}
+                {" "}
+                {dictionary.categories.teacher}
+              </span>
+            )}
+          </div>
+
+          {showDescription && (
+            <p className="category-card__description">
+              {category.description}
+            </p>
+          )}
+        </div>
+
+        <LeftOutlined className="category-card__arrow" />
       </div>
 
-      <Title level={5} className="category-card__title">
-        {category.title}
-      </Title>
+      {showSkills && (
+        <div className="category-card__footer">
+          <div className="category-card__skills">
+            {visibleSkills.map((skill, index) => (
+              <span
+                className="category-card__skill"
+                key={`${category.id}-${index}`}
+              >
+                {skill}
+              </span>
+            ))}
+          </div>
 
-      <Text className="category-card__description">
-        {category.description}
-      </Text>
-
-      <div className="category-card__stats">
-        <Text type="secondary">
-          {category.skillsCount.toLocaleString("fa-IR")} مهارت
-        </Text>
-
-        <Text type="secondary">
-          {category.teachersCount.toLocaleString("fa-IR")} مدرس
-        </Text>
-      </div>
-    </Card>
+          <span className="category-card__remaining">
+            +{remainingSkills.toLocaleString("fa-IR")}{" "}
+            {dictionary.categories.skill}
+          </span>
+        </div>
+      )}
+    </article>
   );
 }
 

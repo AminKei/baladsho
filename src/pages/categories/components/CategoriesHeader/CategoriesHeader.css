@@ -1,0 +1,46 @@
+.categories-header {
+  position: relative;
+  display: flex;
+  justify-content: start;
+  min-height: 52px;
+  padding: 7px 42px;
+  background: var(--app-surface, #fff);
+  border-bottom: 1px solid #f0f2f1;
+}
+
+.categories-header__content {
+  display: flex;
+  flex-direction: column;
+  /* align-items: center; */
+  gap: 2px;
+}
+
+.categories-header__title {
+  margin: 0;
+  color: #263d36;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.categories-header__description {
+  margin: 0;
+  color: #929d97;
+  font-size: 10px;
+}
+
+.categories-header__back {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #53645d;
+  font-size: 14px;
+  cursor: pointer;
+}

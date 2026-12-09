@@ -1,51 +1,163 @@
+
 .category-card {
-  height: 100%;
-  border: 1px solid #edf0ef;
-  border-radius: 16px;
-  transition: all 0.2s ease;
+  width: 100%;
+  padding: 12px 13px;
+  border: 1px solid #e9eeec;
+  border-radius: 15px;
+  background: #fff;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
 }
 
 .category-card:hover {
-  border-color: #16a085;
-  transform: translateY(-3px);
+  border-color: #b9e4d9;
+  box-shadow: 0 4px 14px rgb(22 160 133 / 7%);
+}
+
+.category-card:active {
+  transform: scale(0.99);
+}
+
+.category-card:focus-visible {
+  outline: 2px solid #16a085;
+  outline-offset: 3px;
+}
+
+/* بخش اصلی کارت */
+
+.category-card__main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
 }
 
 .category-card__icon {
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 14px;
-  margin-bottom: 12px;
+  border-radius: 13px;
 }
 
 .category-card__icon span {
-  font-size: 25px;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.category-card__information {
+  flex: 1;
+  min-width: 0;
+}
+
+.category-card__heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 5px;
 }
 
 .category-card__title {
-  margin: 0 0 6px !important;
-  font-size: 14px !important;
-}
-
-.category-card__description {
-  display: block;
-  min-height: 38px;
-  font-size: 11px;
+  margin: 0;
+  color: #263b35;
+  font-size: 13px;
+  font-weight: 800;
   line-height: 1.8;
 }
 
-.category-card__stats {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 6px;
-  margin-top: 12px;
-  padding-top: 10px;
-  border-top: 1px solid #f0f0f0;
+.category-card__teacher-count {
+  padding: 3px 8px;
+  border-radius: 20px;
+  background: #f3f6f5;
+  color: #82918b;
+  font-size: 9px;
+  white-space: nowrap;
 }
 
-.category-card__stats .ant-typography {
+.category-card__description {
+  margin: 0;
+  color: #89958f;
   font-size: 10px;
+  line-height: 1.9;
+}
+
+.category-card__arrow {
+  flex: 0 0 auto;
+  margin-right: 4px;
+  color: #a2b0aa;
+  font-size: 13px;
+}
+
+/* بخش مهارت‌ها */
+
+.category-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed #e9eeec;
+}
+
+.category-card__skills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.category-card__skill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 27px;
+  padding: 4px 10px;
+  border-radius:7px;
+  background: #f5f7f6;
+  color: #66766f;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.category-card__remaining {
+  flex: 0 0 auto;
+  color: #16a085;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* نمایش در موبایل‌های باریک */
+
+@media (max-width: 360px) {
+  .category-card {
+    padding: 10px;
+  }
+
+  .category-card__main {
+    gap: 9px;
+  }
+
+  .category-card__icon {
+    width: 40px;
+    height: 40px;
+    flex-basis: 40px;
+  }
+
+  .category-card__title {
+    font-size: 12px;
+  }
+
+  .category-card__skill {
+    padding-inline: 7px;
+    font-size: 9px;
+  }
 }

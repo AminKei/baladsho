@@ -1,52 +1,151 @@
+
 .category-info {
-  border: 1px solid #edf0ef;
-  border-radius: 18px;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 100px;
+  padding: 16px;
   overflow: hidden;
+
+  border: none;
+  border-radius: 17px;
+
+  background: linear-gradient(
+    115deg,
+    #176f60 0%,
+    #218575 55%,
+    #326f5b 100%
+  );
+
+  color: #fff;
 }
 
+/* دایره تزئینی پس‌زمینه */
+
+.category-info__decoration {
+  position: absolute;
+  z-index: -1;
+  top: -38px;
+  left: -15px;
+
+  width: 125px;
+  height: 125px;
+
+  border: 10px solid rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+.category-info__main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* آیکن دسته‌بندی */
+
 .category-info__icon {
-  width: 64px;
-  height: 64px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 18px;
-  margin-bottom: 14px;
+
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 13px;
+
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
 }
 
 .category-info__icon span {
-  font-size: 34px;
+  font-size: 25px;
+  line-height: 1;
+}
+
+/* اطلاعات دسته‌بندی */
+
+.category-info__content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 5px;
 }
 
 .category-info__title {
-  margin: 0 0 8px !important;
-  font-size: 18px !important;
+  margin: 0;
+
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.7;
 }
 
 .category-info__description {
-  margin-bottom: 16px !important;
-  color: #777;
-  font-size: 12px;
-  line-height: 2;
+  margin: 0;
+
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 10px;
+  line-height: 1.9;
 }
+
+/* آمار دسته‌بندی */
 
 .category-info__stats {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 18px;
-  padding-top: 14px;
-  border-top: 1px solid #f0f0f0;
+  gap: 7px;
+  margin-top: 2px;
+
+  color: rgba(255, 255, 255, 0.75);
 }
 
 .category-info__stat {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 7px;
-  color: #16a085;
+  gap: 4px;
+
+  font-size: 9px;
+  white-space: nowrap;
 }
 
-.category-info__stat .ant-typography {
+.category-info__stat .anticon {
+  font-size: 10px;
+}
+
+.category-info__separator {
+  color: rgba(255, 255, 255, 0.45);
   font-size: 12px;
-  color: #666;
+}
+
+/* نمایشگرهای باریک */
+
+@media (max-width: 360px) {
+  .category-info {
+    min-height: 94px;
+    padding: 13px;
+  }
+
+  .category-info__icon {
+    width: 42px;
+    height: 42px;
+    flex-basis: 42px;
+  }
+
+  .category-info__title {
+    font-size: 13px;
+  }
+
+  .category-info__description {
+    font-size: 9px;
+  }
 }

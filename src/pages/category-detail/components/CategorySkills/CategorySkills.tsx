@@ -1,11 +1,12 @@
 
-import { Card, Empty, Typography } from "antd";
-import { ArrowLeftOutlined } from "@ant-design/icons";
+import { Empty } from "antd";
+
 import type { CategorySkill } from "@/features/categories/types/skill.types";
 import { dictionary } from "@/dictionaries";
-import "./CategorySkills.css";
 
-const { Title, Text } = Typography;
+import SkillCard from "./SkillCard";
+
+import "./CategorySkills.css";
 
 interface CategorySkillsProps {
   skills: CategorySkill[];
@@ -22,52 +23,35 @@ function CategorySkills({
 
   if (activeSkills.length === 0) {
     return (
-      <Empty description={dictionary.categories.noSkills} />
+      <section className="category-skills" dir="rtl">
+        <div className="category-skills__header">
+          <h2 className="category-skills__title">
+            {dictionary.categories.skillsTitle}
+          </h2>
+        </div>
+
+        <Empty
+          description={dictionary.categories.noSkills}
+        />
+      </section>
     );
   }
 
   return (
-    <section className="category-skills">
+    <section className="category-skills" dir="rtl">
       <div className="category-skills__header">
-        <Title level={5}>
+        <h2 className="category-skills__title">
           {dictionary.categories.skillsTitle}
-        </Title>
-
-        <Text type="secondary">
-          {activeSkills.length.toLocaleString("fa-IR")}
-        </Text>
+        </h2>
       </div>
 
       <div className="category-skills__list">
         {activeSkills.map((skill) => (
-          <Card
+          <SkillCard
             key={skill.id}
-            hoverable={Boolean(onSkillClick)}
-            className="category-skills__card"
-            onClick={() => onSkillClick?.(skill)}
-          >
-            <div className="category-skills__content">
-              <div>
-                <Text strong className="category-skills__title">
-                  {skill.title}
-                </Text>
-
-                <Text
-                  type="secondary"
-                  className="category-skills__description"
-                >
-                  {skill.description}
-                </Text>
-
-                <Text className="category-skills__count">
-                  {skill.teachersCount.toLocaleString("fa-IR")}{" "}
-                  {dictionary.categories.teacher}
-                </Text>
-              </div>
-
-              <ArrowLeftOutlined className="category-skills__arrow" />
-            </div>
-          </Card>
+            skill={skill}
+            onClick={onSkillClick}
+          />
         ))}
       </div>
     </section>

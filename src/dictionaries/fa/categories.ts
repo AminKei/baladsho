@@ -1,4 +1,3 @@
-
 const categories = {
   title: "دسته‌بندی‌ها",
   description: "مهارت مورد علاقه‌ات رو پیدا کن و مدرس مناسب رو بشناس.",
@@ -7,6 +6,19 @@ const categories = {
   teacher: "مدرس",
   searchPlaceholder: "جستجو در دسته‌بندی‌ها...",
   noSearchResults: "دسته‌بندی موردنظرت پیدا نشد.",
+
+  pageTitle: "دسته‌بندی مهارت‌ها",
+  categoryUnit: "دسته",
+  summaryJoiner: "و بیش از",
+  skillUnit: "مهارت",
+  categoryCount: "دسته‌بندی",
+  popularOnly: "نمایش دسته‌های محبوب",
+
+  filter: "فیلتر دسته‌بندی‌ها",
+  sortRecommended: "پیشنهاد",
+  sortMostTeachers: "بیشترین مدرس",
+  sortAlphabetical: "الفبا",
+  allCategories: "همه دسته‌ها",
 
   skillsTitle: "مهارت‌های این دسته‌بندی",
   skillsDescription: "مهارت‌های قابل یادگیری در این دسته‌بندی",

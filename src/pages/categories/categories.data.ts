@@ -79,4 +79,18 @@ export const categories: Category[] = [
     isActive: true,
     order: 6,
   },
+    {
+    id: "7",
+    slug: "Exersize",
+    title: "ورزش و تناسب اندام",
+    description: "ورزش های رزیم تناسب اندام ",
+    icon: "📊",
+    color: "#EAF3F8",
+    skillsCount: 9,
+    teachersCount: 20,
+    isPopular: true,
+    isActive: true,
+    order: 6,
+
+  },
 ];

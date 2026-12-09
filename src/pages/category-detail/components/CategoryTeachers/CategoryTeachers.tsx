@@ -1,11 +1,13 @@
 
-import { Avatar, Button, Card, Rate, Tag, Typography, Empty } from "antd";
-import { UserOutlined } from "@ant-design/icons";
-import { dictionary } from "@/dictionaries";
-import "./CategoryTeachers.css";
-import type { CategoryTeacher } from "../../ategory-teachers.data";
+import { Empty } from "antd";
 
-const { Text, Title } = Typography;
+import type { TeacherCardData } from "@/features/teachers/types/teacher-card.types";
+import { dictionary } from "@/dictionaries";
+
+import type { CategoryTeacher } from "../../category-teachers.data";
+
+import "./CategoryTeachers.css";
+import TeacherListCard from "@/components/common/TeacherCards/TeacherListCard/TeacherListCard";
 
 interface CategoryTeachersProps {
   teachers: CategoryTeacher[];
@@ -16,87 +18,53 @@ function CategoryTeachers({
   teachers,
   onTeacherClick,
 }: CategoryTeachersProps) {
-  if (teachers.length === 0) {
+  const approvedTeachers = teachers.filter(
+    (teacher) => teacher.status === "approved",
+  );
+
+  if (approvedTeachers.length === 0) {
     return (
-      <Empty description={dictionary.categories.noTeachers} />
+      <Empty
+        className="category-teachers__empty"
+        description={dictionary.categories.noTeachers}
+      />
     );
   }
 
   return (
     <section className="category-teachers">
       <div className="category-teachers__header">
-        <Title level={5}>
-          {dictionary.categories.relatedTeachers}
-        </Title>
+        <h3>{dictionary.categories.relatedTeachers}</h3>
 
-        <Text type="secondary">
-          {teachers.length.toLocaleString("fa-IR")}
-        </Text>
+        <span className="category-teachers__count">
+          {approvedTeachers.length.toLocaleString("fa-IR")}
+        </span>
       </div>
 
       <div className="category-teachers__list">
-        {teachers.map((teacher) => (
-          <Card key={teacher.id} className="category-teachers__card">
-            <div className="category-teachers__top">
-              <Avatar
-                size={52}
-                src={teacher.avatar}
-                icon={<UserOutlined />}
-              />
+        {approvedTeachers.map((teacher) => {
+          const teacherCardData: TeacherCardData = {
+            id: teacher.id,
+            firstName: teacher.firstName,
+            lastName: teacher.lastName,
+            avatar: teacher.avatar,
+            skill: teacher.skillTitle,
+            introduction: teacher.introduction,
+            rating: teacher.rating,
+            reviewsCount: teacher.reviewsCount,
+            experienceYears: teacher.experienceYears,
+            teachingMode: teacher.teachingMode,
+            city: teacher.city,
+          };
 
-              <div className="category-teachers__identity">
-                <Text strong>
-                  {teacher.firstName} {teacher.lastName}
-                </Text>
-
-                <Text type="secondary">
-                  {teacher.skillTitle}
-                </Text>
-
-                <div className="category-teachers__rating">
-                  <Rate
-                    disabled
-                    allowHalf
-                    value={teacher.rating}
-                    count={5}
-                  />
-                  <Text type="secondary">
-                    {teacher.rating.toLocaleString("fa-IR")}
-                    {" · "}
-                    {teacher.reviewsCount.toLocaleString("fa-IR")}
-                  </Text>
-                </div>
-              </div>
-            </div>
-
-            <div className="category-teachers__details">
-              <Tag color="green">
-                {teacher.teachingMode === "both"
-                  ? dictionary.categories.onlineAndInPerson
-                  : teacher.teachingMode === "online"
-                    ? dictionary.categories.onlineTeachers
-                    : dictionary.categories.inPersonTeachers}
-              </Tag>
-
-              <Text type="secondary">
-                {teacher.experienceYears?.toLocaleString("fa-IR")}{" "}
-                {dictionary.home.topTeachers.experience}
-              </Text>
-
-              {teacher.city && (
-                <Text type="secondary">{teacher.city}</Text>
-              )}
-            </div>
-
-            <Button
-              block
-              type="primary"
-              onClick={() => onTeacherClick(teacher.id)}
-            >
-              {dictionary.home.topTeachers.viewProfile}
-            </Button>
-          </Card>
-        ))}
+          return (
+            <TeacherListCard
+              key={teacher.id}
+              teacher={teacherCardData}
+              onClick={onTeacherClick}
+            />
+          );
+        })}
       </div>
     </section>
   );

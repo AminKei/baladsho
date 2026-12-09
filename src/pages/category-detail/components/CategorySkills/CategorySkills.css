@@ -1,5 +1,7 @@
+
 .category-skills {
   width: 100%;
+  min-width: 0;
 }
 
 .category-skills__header {
@@ -9,50 +11,32 @@
   margin-bottom: 12px;
 }
 
-.category-skills__header h5 {
-  margin: 0 !important;
-  font-size: 15px !important;
-}
-
-.category-skills__list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.category-skills__card {
-  border: 1px solid #edf0ef;
-  border-radius: 14px;
-}
-
-.category-skills__content {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.category-skills__content > div:first-child {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
 .category-skills__title {
-  font-size: 13px;
-}
+  margin: 0;
 
-.category-skills__description {
-  font-size: 11px;
+  color: #263d36;
+  font-size: 13px;
+  font-weight: 800;
   line-height: 1.8;
 }
 
-.category-skills__count {
-  color: #16a085;
-  font-size: 11px;
+/* چیدمان دو ستونه مهارت‌ها */
+
+.category-skills__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  width: 100%;
 }
 
-.category-skills__arrow {
-  color: #16a085;
-  flex-shrink: 0;
+/* نمایشگرهای خیلی باریک */
+
+@media (max-width: 340px) {
+  .category-skills__list {
+    gap: 7px;
+  }
+
+  .category-skills__title {
+    font-size: 12px;
+  }
 }

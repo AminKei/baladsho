@@ -1,15 +1,104 @@
 .categories-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
   height: 48px;
-  border-radius: 14px;
-  background: #fff;
-  border-color: #e8eeeb;
+  direction: ltr;
 }
 
-.categories-search:hover,
-.categories-search:focus-within {
+/* کادر ورودی */
+
+.categories-search__input.ant-input-affix-wrapper {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  height: 48px;
+  padding: 0 14px 0 58px;
+
+  border: 1px solid #e8eeeb;
+  border-radius: 14px;
+  background: #fff;
+
+  direction: rtl;
+  box-shadow: none;
+}
+
+.categories-search__input.ant-input-affix-wrapper:hover,
+.categories-search__input.ant-input-affix-wrapper-focused {
   border-color: #16a085;
 }
 
-.categories-search .ant-input {
-  font-size: 13px;
+/* متن ورودی */
+
+.categories-search__input .ant-input {
+  font-size: 12px;
+  text-align: right;
+  color: #263d36;
+}
+
+.categories-search__input .ant-input::placeholder {
+  color: #a4ada9;
+}
+
+/* آیکن خاکستری سمت راست */
+
+.categories-search__input .ant-input-prefix {
+  margin-inline-end: 8px;
+  color: #9aa6a0;
+  font-size: 17px;
+}
+
+/* آیکن پاک کردن متن */
+
+.categories-search__input .ant-input-clear-icon {
+  color: #9aa6a0;
+}
+
+/* دکمه سبز جستجو */
+
+.categories-search__submit.ant-btn {
+  position: absolute;
+  z-index: 3;
+  left: 5px;
+  top: 4px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 40px;
+  height: 40px;
+  padding: 0;
+
+  border: none;
+  border-radius: 11px;
+
+  background: #269b87;
+  color: #fff;
+  font-size: 17px;
+
+  box-shadow: none;
+}
+
+.categories-search__submit.ant-btn:hover,
+.categories-search__submit.ant-btn:focus {
+  background: #168c77 !important;
+  color: #fff !important;
+}
+
+/* صفحه‌های باریک */
+
+@media (max-width: 360px) {
+  .categories-search,
+  .categories-search__input.ant-input-affix-wrapper {
+    height: 44px;
+  }
+
+  .categories-search__submit.ant-btn {
+    top: 4px;
+    width: 36px;
+    height: 36px;
+  }
 }

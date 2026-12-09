@@ -1,15 +1,15 @@
-
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { ROUTES } from "@/app/router/paths";
-import PageSection from "@/components/common/PageSection/PageSection";
 import { dictionary } from "@/dictionaries";
 
-import { categories } from "./categories.data";
 import CategoriesHeader from "./components/CategoriesHeader/CategoriesHeader";
 import CategoriesSearch from "./components/CategoriesSearch/CategoriesSearch";
 import CategoriesGrid from "./components/CategoriesGrid/CategoriesGrid";
+
+import { categories } from "./categories.data";
+import { skillsByCategory } from "@/pages/category-detail/category-detail.data";
 
 import "./CategoriesPage.css";
 
@@ -17,45 +17,82 @@ function CategoriesPage() {
   const navigate = useNavigate();
   const [searchValue, setSearchValue] = useState("");
 
+  const activeCategories = useMemo(
+    () => categories.filter((category) => category.isActive),
+    [],
+  );
+
+  const totalSkills = useMemo(() => {
+    return activeCategories.reduce((total, category) => {
+      const activeSkills =
+        skillsByCategory[category.slug]?.filter(
+          (skill) => skill.isActive,
+        ) ?? [];
+
+      return total + activeSkills.length;
+    }, 0);
+  }, [activeCategories]);
+
   const filteredCategories = useMemo(() => {
-    const query = searchValue.trim().toLocaleLowerCase();
+    const query = searchValue.trim().toLocaleLowerCase("fa");
 
-    if (!query) return categories;
+    if (!query) return activeCategories;
 
-    return categories.filter((category) => {
-      const title = category.title.toLocaleLowerCase();
-      const description = category.description.toLocaleLowerCase();
+    return activeCategories.filter((category) => {
+      const title = category.title.toLocaleLowerCase("fa");
+      const description = category.description.toLocaleLowerCase("fa");
 
-      return title.includes(query) || description.includes(query);
+      const skills =
+        skillsByCategory[category.slug]?.filter(
+          (skill) => skill.isActive,
+        ) ?? [];
+
+      const hasMatchingSkill = skills.some((skill) =>
+        skill.title.toLocaleLowerCase("fa").includes(query),
+      );
+
+      return (
+        title.includes(query) ||
+        description.includes(query) ||
+        hasMatchingSkill
+      );
     });
-  }, [searchValue]);
+  }, [searchValue, activeCategories]);
 
   const handleCategoryClick = (slug: string) => {
     navigate(
-      ROUTES.CATEGORY_DETAIL.replace(":slug", encodeURIComponent(slug))
+      ROUTES.CATEGORY_DETAIL.replace(
+        ":slug",
+        encodeURIComponent(slug),
+      ),
     );
   };
 
   return (
     <main className="categories-page">
-      <CategoriesHeader />
+      <CategoriesHeader
+        categoriesCount={activeCategories.length}
+        skillsCount={totalSkills}
+      />
 
-      <div className="categories-page__search">
+      <section className="categories-page__search">
         <CategoriesSearch
           value={searchValue}
           onChange={setSearchValue}
+          onSearch={setSearchValue}
         />
-      </div>
+      </section>
 
-      <PageSection
-        title={dictionary.categories.title}
-        description={dictionary.categories.description}
-      >
+      <section className="categories-page__results">
+        <h2 className="categories-page__results-title">
+          {dictionary.categories.allCategories}
+        </h2>
+
         <CategoriesGrid
           categories={filteredCategories}
           onCategoryClick={handleCategoryClick}
         />
-      </PageSection>
+      </section>
     </main>
   );
 }

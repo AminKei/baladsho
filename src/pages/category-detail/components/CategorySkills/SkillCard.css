@@ -1,0 +1,75 @@
+
+.skill-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  width: 100%;
+  min-height: 58px;
+  padding: 10px 13px;
+
+  border: 1px solid #e9eeec;
+  border-radius: 14px;
+  background: #fff;
+
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.skill-card--clickable {
+  cursor: pointer;
+}
+
+.skill-card--clickable:hover {
+  border-color: #b9ded5;
+  background: #fcfefd;
+}
+
+.skill-card--clickable:active {
+  transform: scale(0.985);
+}
+
+.skill-card--clickable:focus-visible {
+  outline: 2px solid #16a085;
+  outline-offset: 2px;
+}
+
+.skill-card__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.skill-card__title {
+  margin: 0;
+  overflow: hidden;
+
+  color: #34433e;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.7;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.skill-card__count {
+  color: #a0aaa5;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.skill-card__arrow {
+  flex-shrink: 0;
+  color: #269b87;
+  font-size: 12px;
+  transition: transform 0.2s ease;
+}
+
+.skill-card--clickable:hover .skill-card__arrow {
+  transform: translate(-2px, -2px);
+}
