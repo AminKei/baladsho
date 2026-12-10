@@ -1,11 +1,18 @@
+
 .home-about {
   margin: 12px;
   padding: 17px 16px 15px;
 
-  border: 1px solid #edf0ee;
+  border: 1px solid var(--app-card-border);
   border-radius: 17px;
 
-  background: #fff;
+  background: var(--app-card-bg);
+  color: var(--app-text);
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
 }
 
 /* Header */
@@ -22,7 +29,7 @@
 .home-about__title {
   margin: 0;
 
-  /* color: #263d36; */
+  color: var(--app-text);
   font-size: 14px;
   font-weight: 800;
   line-height: 1.8;
@@ -35,8 +42,8 @@
 
   border-radius: 20px;
 
-  background: #eff9f5;
-  color: #39917e;
+  background: var(--app-primary-soft);
+  color: var(--app-primary);
 
   font-size: 9px;
   font-weight: 600;
@@ -67,13 +74,18 @@
   height: 37px;
   flex-shrink: 0;
 
-  border: 1px solid #d9f1e9;
+  border: 1px solid var(--app-primary-soft);
   border-radius: 12px;
 
-  background: #f0fbf7;
-  color: #258b79;
+  background: var(--app-primary-soft);
+  color: var(--app-primary);
 
   font-size: 17px;
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .home-about__content {
@@ -88,14 +100,14 @@
 
   margin: 0 0 5px;
 
-  /* color: #263d36; */
+  color: var(--app-text);
   font-size: 11px;
   font-weight: 700;
   line-height: 1.8;
 }
 
 .home-about__number {
-  color: #16a085;
+  color: var(--app-primary);
   font-size: 10px;
   font-weight: 700;
 }
@@ -103,7 +115,7 @@
 .home-about__description {
   margin: 0;
 
-  /* color: #89958f; */
+  color: var(--app-text-secondary);
   font-size: 10px;
   line-height: 1.9;
 }

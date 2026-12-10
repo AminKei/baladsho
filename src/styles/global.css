@@ -1,7 +1,9 @@
+
 body {
   font-family: var(--app-font-family);
   direction: rtl;
-  background: #f5f7f8;
+  background-color: var(--app-bg);
+  color: var(--app-text);
 }
 
 #root {

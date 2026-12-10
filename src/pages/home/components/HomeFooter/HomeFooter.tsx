@@ -1,3 +1,4 @@
+
 import { Typography } from "antd";
 import {
   CompassOutlined,
@@ -20,41 +21,17 @@ function HomeFooter() {
   const content = dictionary.home.footer;
 
   const quickLinks = [
-    {
-      label: content.links.home,
-      to: ROUTES.HOME,
-    },
-    {
-      label: content.links.categories,
-      to: ROUTES.CATEGORIES,
-    },
-    {
-      label: content.links.search,
-      to: ROUTES.SEARCH,
-    },
-    {
-      label: content.links.favorites,
-      to: ROUTES.FAVORITES,
-    },
+    { label: content.links.home, to: ROUTES.HOME },
+    { label: content.links.categories, to: ROUTES.CATEGORIES },
+    { label: content.links.search, to: ROUTES.SEARCH },
+    { label: content.links.favorites, to: ROUTES.FAVORITES },
   ];
 
   const usefulLinks = [
-    {
-      label: content.links.support,
-      to: ROUTES.SUPPORT,
-    },
-    {
-      label: content.links.terms,
-      to: ROUTES.TERMS,
-    },
-    {
-      label: content.links.privacy,
-      to: ROUTES.PRIVACY,
-    },
-    {
-      label: content.links.teacherRegister,
-      to: ROUTES.TEACHER_REGISTER,
-    },
+    { label: content.links.support, to: ROUTES.SUPPORT },
+    { label: content.links.terms, to: ROUTES.TERMS },
+    { label: content.links.privacy, to: ROUTES.PRIVACY },
+    { label: content.links.teacherRegister, to: ROUTES.TEACHER_REGISTER },
   ];
 
   return (
@@ -68,7 +45,6 @@ function HomeFooter() {
 
           <div className="home-footer__brand-info">
             <Title level={5}>{dictionary.common.appName}</Title>
-
             <Text>{content.quickAccess}</Text>
           </div>
         </div>
@@ -84,7 +60,11 @@ function HomeFooter() {
           <Text strong>{content.quickAccess}</Text>
 
           {quickLinks.map((link) => (
-            <Link key={link.to} to={link.to} className="home-footer__link">
+            <Link
+              key={link.to}
+              to={link.to}
+              className="home-footer__link"
+            >
               {link.label}
             </Link>
           ))}
@@ -94,13 +74,18 @@ function HomeFooter() {
           <Text strong>{content.usefulLinks}</Text>
 
           {usefulLinks.map((link) => (
-            <Link key={link.to} to={link.to} className="home-footer__link">
+            <Link
+              key={link.to}
+              to={link.to}
+              className="home-footer__link"
+            >
               {link.label}
             </Link>
           ))}
         </div>
       </div>
 
+      {/* اطلاعات تماس */}
       <div className="home-footer__contact">
         <a
           href="tel:+982191001234"

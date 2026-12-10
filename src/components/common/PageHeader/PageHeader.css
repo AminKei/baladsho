@@ -1,8 +1,11 @@
+
 .page-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  width: 100%;
+  color: var(--app-text);
 }
 
 .page-header__main {
@@ -16,22 +19,52 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
+  min-width: 0;
 }
 
 .page-header__title {
   margin: 0 !important;
+  color: var(--app-text) !important;
   font-size: 18px !important;
+  font-weight: 700;
 }
 
 .page-header__description {
+  color: var(--app-text-secondary) !important;
   font-size: 12px;
+  line-height: 1.8;
 }
 
 .page-header__back {
   flex-shrink: 0;
-  font-size: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--app-radius-sm);
+  color: var(--app-text-secondary) !important;
+  background: var(--app-surface-secondary);
+}
+
+.page-header__back:hover {
+  color: var(--app-primary) !important;
+  background: var(--app-primary-soft) !important;
 }
 
 .page-header__action {
   flex-shrink: 0;
+}
+
+/* نمایشگرهای کوچک */
+
+@media (max-width: 360px) {
+  .page-header {
+    gap: 8px;
+  }
+
+  .page-header__title {
+    font-size: 16px !important;
+  }
+
+  .page-header__description {
+    font-size: 11px;
+  }
 }

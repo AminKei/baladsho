@@ -1,3 +1,4 @@
+
 import type { ReactNode, ButtonHTMLAttributes } from "react";
 import { Button } from "antd";
 import type { ButtonProps } from "antd";
@@ -19,7 +20,7 @@ function AppButton({
     <Button
       {...props}
       htmlType={nativeType}
-      className={`app-button ${className}`}
+      className={`app-button ${className}`.trim()}
     >
       {children}
     </Button>

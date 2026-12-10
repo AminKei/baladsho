@@ -1,3 +1,4 @@
+
 import { Input } from "antd";
 import type { InputProps } from "antd";
 
@@ -27,11 +28,17 @@ function AppInput({
         {...props}
         id={id}
         status={error ? "error" : props.status}
-        className={`app-input__field ${className}`}
+        aria-invalid={Boolean(error)}
+        aria-describedby={error ? `${id}-error` : undefined}
+        className={`app-input__field ${className}`.trim()}
       />
 
       {error && (
-        <span className="app-input__error">
+        <span
+          id={`${id}-error`}
+          className="app-input__error"
+          role="alert"
+        >
           {error}
         </span>
       )}

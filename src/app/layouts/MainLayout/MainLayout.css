@@ -1,4 +1,28 @@
+
 .main-layout__content {
+  width: 100%;
   min-height: calc(100dvh - 124px);
-  padding-bottom: 76px;
+
+  padding-bottom: calc(76px + env(safe-area-inset-bottom));
+
+  /* background-color: var(--app-bg); */
+  color: var(--app-text);
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+/* جلوگیری از بیرون‌زدگی محتوای صفحات */
+
+.main-layout__content > * {
+  min-width: 0;
+}
+
+/* موبایل‌های کوچک */
+
+@media (max-width: 360px) {
+  .main-layout__content {
+    padding-bottom: calc(72px + env(safe-area-inset-bottom));
+  }
 }

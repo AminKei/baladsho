@@ -1,3 +1,4 @@
+
 export const themeTokens = {
   colors: {
     primary: "#16A085",
@@ -18,5 +19,15 @@ export const themeTokens = {
     small: 8,
     medium: 12,
     large: 16,
+    extraLarge: 20,
+  },
+
+  spacing: {
+    xs: 4,
+    sm: 8,
+    md: 12,
+    lg: 16,
+    xl: 24,
+    xxl: 32,
   },
 };

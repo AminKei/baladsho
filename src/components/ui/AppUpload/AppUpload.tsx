@@ -1,3 +1,4 @@
+
 import { Upload } from "antd";
 import type { UploadProps } from "antd";
 import { InboxOutlined } from "@ant-design/icons";
@@ -37,6 +38,7 @@ function AppUpload({
       beforeUpload={() => false}
       onChange={handleChange}
       className="app-upload"
+      aria-label={title}
     >
       <p className="app-upload__icon">
         <InboxOutlined />

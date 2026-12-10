@@ -2,7 +2,13 @@
 .popular-categories {
   width: 100%;
   padding: 20px 18px 22px;
-  background: var(--app-surface, #fff);
+
+  background: var(--app-surface);
+  color: var(--app-text);
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
 /* سربرگ */
@@ -25,14 +31,15 @@
 
 .popular-categories__title.ant-typography {
   margin: 0;
-  color: #263d36;
+
+  color: var(--app-text);
   font-size: 14px;
   font-weight: 800;
   line-height: 1.7;
 }
 
 .popular-categories__description {
-  color: #929d98;
+  color: var(--app-text-secondary);
   font-size: 10px;
   line-height: 1.8;
 }
@@ -45,22 +52,22 @@
   gap: 5px;
 
   flex-shrink: 0;
-
   padding: 5px 0;
 
   border: none;
   background: transparent;
 
-  color: #378b7d;
+  color: var(--app-primary);
   font-family: inherit;
   font-size: 10px;
 
   cursor: pointer;
+
   transition: color 0.2s ease;
 }
 
 .popular-categories__view-all:hover {
-  color: #16a085;
+  color: var(--app-primary-hover);
 }
 
 .popular-categories__view-all .anticon {
@@ -106,17 +113,18 @@
   height: 56px;
   max-width: 100%;
 
-  border: 1px solid #e9efec;
+  border: 1px solid var(--app-border);
   border-radius: 14px;
 
-  background: #fff;
-  color: #368879;
+  background: var(--app-card-bg);
+  color: var(--app-primary);
 
   font-size: 22px;
 
   transition:
-    background 0.2s ease,
+    background-color 0.2s ease,
     border-color 0.2s ease,
+    color 0.2s ease,
     transform 0.2s ease;
 }
 
@@ -124,28 +132,33 @@
 
 .popular-categories__item--highlighted
 .popular-categories__icon {
-  background: #effbf8;
-  border-color: #bce7dc;
-  color: #168b75;
+  background: var(--app-primary-soft);
+  border-color: var(--app-primary);
+  color: var(--app-primary);
 }
 
 /* تعامل */
 
 .popular-categories__item:hover
 .popular-categories__icon {
-  background: #effbf8;
-  border-color: #bce7dc;
+  background: var(--app-primary-soft);
+  border-color: var(--app-primary);
   transform: translateY(-2px);
+}
+
+.popular-categories__item:focus-visible {
+  outline: 2px solid var(--app-primary);
+  outline-offset: 4px;
+  border-radius: 8px;
 }
 
 /* عنوان دسته‌بندی */
 
 .popular-categories__item-title {
   display: block;
-
   width: 100%;
 
-  color: #4b5953;
+  color: var(--app-text);
   font-size: 9px;
   font-weight: 500;
   line-height: 1.7;

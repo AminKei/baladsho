@@ -1,5 +1,7 @@
+
 import { Result, Button } from "antd";
-import {dictionary} from "@/dictionaries";
+
+import { dictionary } from "@/dictionaries";
 
 import "./ErrorState.css";
 
@@ -15,17 +17,21 @@ function ErrorState({
   onRetry,
 }: ErrorStateProps) {
   return (
-    <div className="error-state">
+    <div className="error-state" dir="rtl">
       <Result
         status="error"
         title={title}
         subTitle={description}
         extra={
-          onRetry ? (
-            <Button type="primary" onClick={onRetry}>
+          onRetry && (
+            <Button
+              type="primary"
+              onClick={onRetry}
+              className="error-state__retry"
+            >
               {dictionary.common.retry}
             </Button>
-          ) : undefined
+          )
         }
       />
     </div>

@@ -1,7 +1,12 @@
+
 .home-hero {
   width: 100%;
   padding: 12px 16px 18px;
-  background: var(--app-surface, #fff);
+  background: var(--app-surface);
+  color: var(--app-text);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
 /* ردیف بالایی */
@@ -11,12 +16,11 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-
   min-height: 26px;
 }
 
 .home-hero__welcome {
-  color: #929b97;
+  color: var(--app-text-secondary);
   font-size: 10px;
   font-weight: 400;
 }
@@ -28,31 +32,27 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-
   min-height: 34px;
   padding: 0 11px;
-
-  border: 1px solid #edf0ed;
-  border-radius: 12px;
-
-  background: #fff;
-  color: #858d88;
-
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-md);
+  background: var(--app-card-bg);
+  color: var(--app-text-secondary);
   font-family: inherit;
   font-size: 10px;
-
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .home-hero__favorites .anticon {
-  color: #f0aa36;
+  color: var(--app-warning);
   font-size: 12px;
 }
 
 .home-hero__favorites:hover {
-  border-color: #f2d9a9;
-  background: #fffaf0;
+  border-color: var(--app-primary);
+  background: var(--app-primary-soft);
+  color: var(--app-primary);
 }
 
 /* عنوان */
@@ -65,17 +65,15 @@
 
 .home-hero__title {
   margin: 0;
-
-  color: #202d28;
+  color: var(--app-text);
   font-size: 19px;
   font-weight: 800;
   line-height: 1.9;
-
   text-align: right;
 }
 
 .home-hero__title span {
-  color: #168f79;
+  color: var(--app-primary);
 }
 
 /* کادر جستجو */
@@ -84,56 +82,51 @@
   display: flex;
   align-items: center;
   gap: 7px;
-
   width: 100%;
   min-height: 48px;
-
   padding: 4px 5px;
-
-  border: 1px solid #e6ece9;
-  border-radius: 13px;
-
-  background: #fff;
-
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-lg);
+  background: var(--app-input-bg);
   transition:
     border-color 0.2s ease,
-    box-shadow 0.2s ease;
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
 }
 
 .home-hero__search:focus-within {
-  border-color: #8ed5c5;
-  box-shadow: 0 0 0 3px rgb(22 160 133 / 7%);
+  border-color: var(--app-primary);
+  box-shadow: 0 0 0 3px var(--app-primary-soft);
 }
 
 .home-hero__input.ant-input-affix-wrapper {
   flex: 1;
   min-width: 0;
-
   height: 38px;
   padding-inline: 9px;
-
   border: none;
-  border-radius: 9px;
+  border-radius: var(--app-radius-sm);
   box-shadow: none !important;
-
   background: transparent;
-  color: black;
+  color: var(--app-text);
 }
 
 .home-hero__input .ant-input {
-  color: #34443d;
+  background: transparent;
+  color: var(--app-text);
   font-family: inherit;
   font-size: 11px;
   text-align: right;
 }
 
 .home-hero__input .ant-input::placeholder {
-  color: #a0a9a4;
+  color: var(--app-text-tertiary);
   font-size: 10px;
 }
 
-.home-hero__input .ant-input-prefix {
-  color: #a1aaa5;
+.home-hero__input .ant-input-prefix,
+.home-hero__input .ant-input-clear-icon {
+  color: var(--app-text-secondary);
   font-size: 15px;
 }
 
@@ -141,25 +134,21 @@
   display: flex;
   align-items: center;
   justify-content: center;
-
   flex-shrink: 0;
-
   width: 38px;
   height: 38px;
   padding: 0;
-
   border: none;
-  border-radius: 10px;
-
-  background: #219b83;
-  color: #fff;
-
+  border-radius: 12px;
+  background: var(--app-primary);
+  color: var(--app-text-inverse);
   box-shadow: none;
+  transition: background-color 0.2s ease;
 }
 
 .home-hero__search-button.ant-btn:hover {
-  background: #168b75 !important;
-  color: #fff !important;
+  background: var(--app-primary-hover) !important;
+  color: var(--app-text-inverse) !important;
 }
 
 /* پیشنهادهای جستجو */
@@ -168,7 +157,6 @@
   display: flex;
   align-items: center;
   gap: 7px;
-
   width: 100%;
   min-width: 0;
 }
@@ -177,15 +165,13 @@
   display: flex;
   align-items: center;
   gap: 3px;
-
   flex-shrink: 0;
-
-  color: #8a928e;
+  color: var(--app-text-secondary);
   font-size: 9px;
 }
 
 .home-hero__suggestions-label .anticon {
-  color: #e9a63d;
+  color: var(--app-warning);
   font-size: 11px;
 }
 
@@ -193,10 +179,8 @@
   display: flex;
   align-items: center;
   gap: 6px;
-
   min-width: 0;
   flex: 1;
-
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -207,27 +191,30 @@
 
 .home-hero__suggestion {
   flex-shrink: 0;
-
   min-height: 25px;
   padding: 3px 10px;
-
-  border: 1px solid #e9eeeb;
+  border: 1px solid var(--app-border);
   border-radius: 20px;
-
-  background: #fff;
-  color: #737d77;
-
+  background: var(--app-card-bg);
+  color: var(--app-text-secondary);
   font-family: inherit;
   font-size: 9px;
-
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .home-hero__suggestion:hover {
-  border-color: #b8e3d8;
-  background: #f0faf7;
-  color: #168b75;
+  border-color: var(--app-primary);
+  background: var(--app-primary-soft);
+  color: var(--app-primary);
+}
+
+/* فوکوس کیبورد */
+
+.home-hero__favorites:focus-visible,
+.home-hero__suggestion:focus-visible {
+  outline: 2px solid var(--app-primary);
+  outline-offset: 3px;
 }
 
 /* نمایشگرهای کوچک */

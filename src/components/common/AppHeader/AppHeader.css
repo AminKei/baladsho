@@ -4,35 +4,40 @@
   top: 0;
   z-index: 100;
 
-  display: flex;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
+  gap: 8px;
 
   width: 100%;
   min-height: 60px;
   padding: 7px 16px;
 
-  direction: rtl;
+  background: var(--app-surface);
+  border-bottom: 1px solid var(--app-border);
 
-  background: var(--app-surface, #fff);
-  border-bottom: 1px solid #f0f2f1;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
 }
 
 /* لوگو */
 
 .app-header__logo {
-  margin-right: -7vh;
   display: flex;
   align-items: center;
+  justify-self: center;
   gap: 9px;
 
-  color: #222;
+  min-width: 0;
+
+  color: var(--app-text);
   text-decoration: none;
   flex-shrink: 0;
 }
 
 .app-header__logo:hover {
-  color: #222;
+  color: var(--app-text);
 }
 
 .app-header__logo-icon {
@@ -43,10 +48,11 @@
   width: 34px;
   height: 34px;
 
+  flex-shrink: 0;
   border-radius: 10px;
 
   color: #fff;
-  background: #16a085;
+  background: var(--app-primary);
 
   font-size: 18px;
 }
@@ -58,15 +64,16 @@
 }
 
 .app-header__logo-title {
-  color: #222 !important;
+  color: var(--app-text) !important;
   font-size: 16px;
   line-height: 1.5;
 }
 
 .app-header__logo-description {
-  color: #999 !important;
+  color: var(--app-text-secondary) !important;
   font-size: 9px;
   line-height: 1.5;
+  white-space: nowrap;
 }
 
 /* دکمه‌های سمت چپ */
@@ -74,6 +81,7 @@
 .app-header__actions {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 10px;
 }
 
@@ -88,11 +96,11 @@
   min-height: 33px;
   padding: 0 10px;
 
-  border: 1px solid #c8e9e1;
+  border: 1px solid var(--app-primary-soft);
   border-radius: 9px;
 
-  background: #f1fbf8;
-  color: #168b75;
+  background: var(--app-primary-soft);
+  color: var(--app-primary);
 
   font-size: 11px;
   font-weight: 500;
@@ -103,9 +111,9 @@
 }
 
 .app-header__teacher-link:hover {
-  color: #117a68;
-  background: #e5f7f2;
-  border-color: #16a085;
+  color: var(--app-primary-hover);
+  background: var(--app-surface-secondary);
+  border-color: var(--app-primary);
 }
 
 .app-header__teacher-link .anticon {
@@ -123,14 +131,14 @@
   height: 34px;
   padding: 0;
 
-  color: #333;
+  color: var(--app-text);
   font-size: 18px;
   border-radius: 8px;
 }
 
 .app-header__menu-button:hover {
-  color: #16a085 !important;
-  background: #f0faf7 !important;
+  color: var(--app-primary) !important;
+  background: var(--app-primary-soft) !important;
 }
 
 /* موبایل‌های کوچک */
@@ -138,6 +146,7 @@
 @media (max-width: 360px) {
   .app-header {
     padding-inline: 10px;
+    gap: 5px;
   }
 
   .app-header__teacher-link {
@@ -147,5 +156,17 @@
 
   .app-header__actions {
     gap: 5px;
+  }
+
+  .app-header__logo {
+    gap: 6px;
+  }
+
+  .app-header__logo-title {
+    font-size: 14px;
+  }
+
+  .app-header__logo-description {
+    font-size: 8px;
   }
 }

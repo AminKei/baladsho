@@ -1,3 +1,4 @@
+
 import { Avatar } from "antd";
 import type { AvatarProps } from "antd";
 
@@ -24,7 +25,7 @@ function AppAvatar({
     <Avatar
       {...props}
       size={size}
-      className={`app-avatar ${className}`}
+      className={`app-avatar ${className}`.trim()}
     >
       {!props.src && (props.children ?? initials)}
     </Avatar>

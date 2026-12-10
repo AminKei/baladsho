@@ -1,3 +1,4 @@
+
 .app-select {
   display: flex;
   flex-direction: column;
@@ -7,20 +8,118 @@
 
 .app-select__label {
   font-size: 13px;
-  font-weight: 500;
-  color: var(--app-text, #333);
+  font-weight: 600;
+  color: var(--app-text);
 }
 
 .app-select__field {
   width: 100%;
   min-height: 44px;
+  font-family: var(--app-font-family);
 }
+
+/* فیلد انتخاب */
 
 .app-select__field .ant-select-selector {
-  border-radius: 10px !important;
+  min-height: 44px !important;
+  border-radius: var(--app-radius-md) !important;
+  background: var(--app-input-bg) !important;
+  border-color: var(--app-border) !important;
+  color: var(--app-text) !important;
+  box-shadow: none !important;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
+/* متن انتخاب‌شده */
+
+.app-select__field .ant-select-selection-item {
+  color: var(--app-text);
+  line-height: 42px !important;
+}
+
+.app-select__field .ant-select-selection-placeholder {
+  color: var(--app-text-tertiary);
+  line-height: 42px !important;
+}
+
+/* فلش انتخاب */
+
+.app-select__field .ant-select-arrow {
+  color: var(--app-text-secondary);
+}
+
+/* حالت hover */
+
+.app-select__field:not(.ant-select-disabled):hover
+  .ant-select-selector {
+  border-color: var(--app-primary-hover) !important;
+}
+
+/* حالت فوکوس */
+
+.app-select__field.ant-select-focused
+  .ant-select-selector {
+  border-color: var(--app-primary) !important;
+  box-shadow: 0 0 0 2px rgb(22 160 133 / 12%) !important;
+}
+
+/* منوی گزینه‌ها */
+
+.ant-select-dropdown {
+  background: var(--app-surface-elevated);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-md);
+  box-shadow: var(--app-shadow-md);
+}
+
+.ant-select-dropdown .ant-select-item {
+  color: var(--app-text);
+  border-radius: var(--app-radius-sm);
+}
+
+.ant-select-dropdown .ant-select-item-option-active {
+  background: var(--app-surface-secondary);
+}
+
+.ant-select-dropdown .ant-select-item-option-selected {
+  background: var(--app-primary-soft) !important;
+  color: var(--app-primary);
+  font-weight: 600;
+}
+
+/* حالت خطا */
+
 .app-select__error {
-  color: #dc4446;
+  color: var(--app-error);
   font-size: 11px;
+  line-height: 1.7;
+}
+
+.app-select__field.ant-select-status-error
+  .ant-select-selector {
+  border-color: var(--app-error) !important;
+}
+
+/* حالت غیرفعال */
+
+.app-select__field.ant-select-disabled
+  .ant-select-selector {
+  background: var(--app-surface-secondary) !important;
+  color: var(--app-text-tertiary) !important;
+  cursor: not-allowed;
+}
+
+/* نمایشگر کوچک */
+
+@media (max-width: 360px) {
+  .app-select__label {
+    font-size: 12px;
+  }
+
+  .app-select__field .ant-select-selector {
+    min-height: 42px !important;
+  }
 }

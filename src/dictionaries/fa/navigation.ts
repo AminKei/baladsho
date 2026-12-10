@@ -10,6 +10,8 @@ const navigation = {
   privacy: "حریم خصوصی",
   menu: "منو",
   close: "بستن منو",
+  teacherEntry: "مدرس هستید؟ ورود / ثبت‌نام",
+  mainNavigation: "منوی اصلی",
 };
 
 export default navigation;

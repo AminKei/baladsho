@@ -1,3 +1,4 @@
+
 .app-input {
   display: flex;
   flex-direction: column;
@@ -7,16 +8,95 @@
 
 .app-input__label {
   font-size: 13px;
-  font-weight: 500;
-  color: var(--app-text, #333);
+  font-weight: 600;
+  color: var(--app-text);
 }
+
+/* فیلد ورودی */
 
 .app-input__field {
   min-height: 44px;
-  border-radius: 10px;
+  border-radius: var(--app-radius-md);
+  background: var(--app-input-bg);
+  border-color: var(--app-border);
+  color: var(--app-text);
+  font-family: var(--app-font-family);
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
+/* متن داخل فیلد */
+
+.app-input__field input {
+  color: var(--app-text);
+  font-family: inherit;
+  background: transparent;
+}
+
+.app-input__field input::placeholder {
+  color: var(--app-text-tertiary);
+}
+
+/* حالت فوکوس */
+
+.app-input__field.ant-input-affix-wrapper-focused,
+.app-input__field.ant-input:focus {
+  border-color: var(--app-primary);
+  box-shadow: 0 0 0 2px rgb(22 160 133 / 12%);
+}
+
+/* حالت hover */
+
+.app-input__field:hover {
+  border-color: var(--app-primary-hover);
+}
+
+/* آیکون‌های داخلی */
+
+.app-input__field .ant-input-prefix,
+.app-input__field .ant-input-suffix {
+  color: var(--app-text-tertiary);
+}
+
+/* حالت خطا */
+
 .app-input__error {
-  color: #dc4446;
+  color: var(--app-error);
   font-size: 11px;
+  line-height: 1.7;
+}
+
+.app-input__field.ant-input-status-error,
+.app-input__field.ant-input-affix-wrapper-status-error {
+  border-color: var(--app-error);
+}
+
+.app-input__field.ant-input-status-error:focus,
+.app-input__field.ant-input-affix-wrapper-status-error-focused {
+  box-shadow: 0 0 0 2px var(--app-error-soft);
+}
+
+/* حالت غیرفعال */
+
+.app-input__field:disabled,
+.app-input__field.ant-input-affix-wrapper-disabled {
+  background: var(--app-surface-secondary);
+  color: var(--app-text-tertiary);
+  cursor: not-allowed;
+}
+
+/* نمایشگر کوچک */
+
+@media (max-width: 360px) {
+  .app-input__label {
+    font-size: 12px;
+  }
+
+  .app-input__field {
+    min-height: 42px;
+    font-size: 12px;
+  }
 }

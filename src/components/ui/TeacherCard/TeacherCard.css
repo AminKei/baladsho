@@ -1,45 +1,46 @@
+
 .teacher-card {
   display: flex;
   flex-direction: column;
-
   flex: 0 0 calc((100% - 12px) / 2);
+
   min-width: 0;
   min-height: 184px;
 
   padding: 11px 10px 0;
-
   overflow: hidden;
 
-  border: 1px solid #e9efec;
+  border: 1px solid var(--app-card-border);
   border-radius: 15px;
 
-  background: #fff;
+  background: var(--app-card-bg);
+  color: var(--app-text);
 
   cursor: pointer;
 
   transition:
+    background-color 0.2s ease,
     border-color 0.2s ease,
     box-shadow 0.2s ease;
 }
 
 .teacher-card:hover {
-  border-color: #b9e3d8;
-  box-shadow: 0 5px 16px rgb(22 160 133 / 7%);
+  border-color: var(--app-primary);
+  box-shadow: var(--app-shadow-sm);
 }
 
 .teacher-card:focus-visible {
-  outline: 2px solid #16a085;
+  outline: 2px solid var(--app-primary);
   outline-offset: 2px;
 }
 
-/* بخش هویت مدرس */
+/* هویت مدرس */
 
 .teacher-card__header {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 5px;
-
   min-width: 0;
 }
 
@@ -47,17 +48,15 @@
   display: flex;
   align-items: center;
   gap: 7px;
-
   min-width: 0;
   flex: 1;
 }
 
 .teacher-card__avatar.ant-avatar {
   flex-shrink: 0;
-
   border-radius: 12px;
-  background: #f0eee7;
-  color: #8b8b7b;
+  background: var(--app-surface-secondary);
+  color: var(--app-text-secondary);
 }
 
 .teacher-card__avatar img {
@@ -68,7 +67,6 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
-
   min-width: 0;
 }
 
@@ -76,35 +74,29 @@
   display: flex;
   align-items: center;
   gap: 4px;
-
   min-width: 0;
 }
 
 .teacher-card__name {
   overflow: hidden;
-
-  color: #263d36;
+  color: var(--app-text);
   font-size: 10px;
   font-weight: 800;
-
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .teacher-card__verified {
   flex-shrink: 0;
-
-  color: #239d87;
+  color: var(--app-success);
   font-size: 10px;
 }
 
 .teacher-card__skill {
   overflow: hidden;
-
-  color: #6b9b8e;
+  color: var(--app-primary);
   font-size: 9px;
   line-height: 1.7;
-
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -115,19 +107,17 @@
   display: flex;
   align-items: center;
   justify-content: center;
-
   flex-shrink: 0;
 
   width: 27px;
   height: 29px;
-
   padding: 0;
 
-  border: 1px solid #f1e4c6;
+  border: 1px solid var(--app-warning-soft);
   border-radius: 8px;
 
-  background: #fff5df;
-  color: #b77c2c;
+  background: var(--app-warning-soft);
+  color: var(--app-warning);
 
   cursor: pointer;
   transition: all 0.2s ease;
@@ -139,9 +129,9 @@
 
 .teacher-card__favorite:hover,
 .teacher-card__favorite--active {
-  border-color: #f2d8a6;
-  background: #ffedc7;
-  color: #d48b24;
+  border-color: var(--app-warning);
+  background: var(--app-warning-soft);
+  color: var(--app-warning);
 }
 
 /* توضیحات */
@@ -156,7 +146,7 @@
 
   overflow: hidden;
 
-  color: #8b9690;
+  color: var(--app-text-secondary);
   font-size: 9px;
   line-height: 1.9;
   text-align: right;
@@ -182,18 +172,18 @@
 
   min-width: 0;
 
-  color: #8a928d;
+  color: var(--app-text-secondary);
   font-size: 9px;
   white-space: nowrap;
 }
 
 .teacher-card__rating .anticon {
-  color: #e9ad3f;
+  color: var(--app-warning);
   font-size: 10px;
 }
 
 .teacher-card__rating strong {
-  color: #394a42;
+  color: var(--app-text);
   font-size: 10px;
 }
 
@@ -204,7 +194,7 @@
 
   overflow: hidden;
 
-  color: #929b96;
+  color: var(--app-text-secondary);
   font-size: 9px;
   white-space: nowrap;
 }
@@ -223,11 +213,11 @@
 
   min-height: 38px;
 
-  border-top: 1px dashed #edf0ee;
+  border-top: 1px dashed var(--app-divider);
 }
 
 .teacher-card__arrow {
-  color: #399481;
+  color: var(--app-primary);
   font-size: 10px;
 }
 
@@ -236,21 +226,23 @@
   align-items: baseline;
   gap: 3px;
 
-  color: #56665e;
+  color: var(--app-text-secondary);
   font-size: 9px;
   white-space: nowrap;
 }
 
 .teacher-card__price strong {
-  color: #394a42;
+  color: var(--app-text);
   font-size: 10px;
   font-weight: 800;
 }
 
 .teacher-card__price-unavailable {
-  color: #a0aaa4;
+  color: var(--app-text-tertiary);
   font-size: 9px;
 }
+
+/* برچسب */
 
 .teacher-card__badge {
   display: inline-flex;
@@ -262,8 +254,8 @@
 
   border-radius: 20px;
 
-  background: #e8f7f2;
-  color: #16866f;
+  background: var(--app-primary-soft);
+  color: var(--app-primary);
 
   font-size: 9px;
   font-weight: 600;

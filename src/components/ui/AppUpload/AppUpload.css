@@ -1,29 +1,102 @@
+
 .app-upload {
   width: 100%;
+  font-family: var(--app-font-family);
 }
+
+/* محدوده انتخاب فایل */
 
 .app-upload .ant-upload-drag {
-  border-radius: 12px;
-  background: var(--app-surface, #fff);
+  padding: 20px 16px;
+  border: 1px dashed var(--app-border);
+  border-radius: var(--app-radius-lg);
+  background: var(--app-surface-secondary);
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
 }
 
-.app-upload .ant-upload-drag:hover {
-  border-color: var(--app-primary, #16a085);
+/* حالت Hover */
+
+.app-upload .ant-upload-drag:not(.ant-upload-disabled):hover {
+  border-color: var(--app-primary);
+  background: var(--app-primary-soft);
 }
+
+/* حالت Focus */
+
+.app-upload .ant-upload-drag:focus-visible {
+  outline: 2px solid var(--app-primary);
+  outline-offset: 3px;
+}
+
+/* آیکون */
 
 .app-upload__icon {
-  color: var(--app-primary, #16a085);
-  font-size: 30px;
-  margin-bottom: 8px;
+  margin-bottom: 12px;
+  color: var(--app-primary);
+  font-size: 32px;
+  line-height: 1;
 }
+
+/* عنوان */
 
 .app-upload__title {
-  color: var(--app-text, #333);
-  font-size: 13px;
-  font-weight: 500;
+  margin-bottom: 6px;
+  color: var(--app-text);
+  font-size: 14px;
+  font-weight: 600;
 }
 
+/* توضیحات */
+
 .app-upload__description {
-  color: var(--app-muted, #888);
-  font-size: 11px;
+  margin-bottom: 0;
+  color: var(--app-text-secondary);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* لیست فایل‌های انتخاب‌شده */
+
+.app-upload .ant-upload-list {
+  margin-top: 12px;
+  text-align: right;
+}
+
+.app-upload .ant-upload-list-item {
+  border-radius: var(--app-radius-sm);
+  transition: background-color 0.2s ease;
+}
+
+.app-upload .ant-upload-list-item:hover {
+  background: var(--app-surface-secondary);
+}
+
+.app-upload .ant-upload-list-item-name {
+  color: var(--app-text);
+}
+
+/* حالت غیرفعال */
+
+.app-upload .ant-upload-disabled .ant-upload-drag {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* موبایل */
+
+@media (max-width: 360px) {
+  .app-upload .ant-upload-drag {
+    padding: 16px 12px;
+  }
+
+  .app-upload__icon {
+    font-size: 28px;
+  }
+
+  .app-upload__title {
+    font-size: 13px;
+  }
 }

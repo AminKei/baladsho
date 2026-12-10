@@ -1,5 +1,7 @@
+
 import { Spin } from "antd";
-import {dictionary} from "@/dictionaries";
+
+import { dictionary } from "@/dictionaries";
 
 import "./LoadingState.css";
 
@@ -12,12 +14,15 @@ function LoadingState({
   tip = dictionary.common.loading,
   fullPage = false,
 }: LoadingStateProps) {
+  const className = [
+    "loading-state",
+    fullPage && "loading-state--full-page",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   return (
-    <div
-      className={`loading-state ${
-        fullPage ? "loading-state--full-page" : ""
-      }`}
-    >
+    <div className={className} dir="rtl">
       <Spin size="large" tip={tip} />
     </div>
   );

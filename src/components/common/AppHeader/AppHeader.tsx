@@ -1,10 +1,12 @@
 
 import { Button, Typography } from "antd";
+
 import {
   MenuOutlined,
   ReadOutlined,
   UsergroupAddOutlined,
 } from "@ant-design/icons";
+
 import { Link } from "react-router-dom";
 
 import { ROUTES } from "@/app/router/paths";
@@ -19,13 +21,14 @@ interface AppHeaderProps {
 function AppHeader({ onMenuClick }: AppHeaderProps) {
   return (
     <header className="app-header" dir="rtl">
-        <Button
-          type="text"
-          icon={<MenuOutlined />}
-          aria-label={dictionary.navigation.menu}
-          onClick={onMenuClick}
-          className="app-header__menu-button"
-        />
+      <Button
+        type="text"
+        icon={<MenuOutlined />}
+        aria-label={dictionary.navigation.menu}
+        onClick={onMenuClick}
+        className="app-header__menu-button"
+      />
+
       <Link to={ROUTES.HOME} className="app-header__logo">
         <span className="app-header__logo-icon">
           <ReadOutlined />
@@ -37,7 +40,7 @@ function AppHeader({ onMenuClick }: AppHeaderProps) {
           </Typography.Text>
 
           <Typography.Text className="app-header__logo-description">
-            معرفی مدرس و مهارت
+            {dictionary.common.brandDescription}
           </Typography.Text>
         </span>
       </Link>
@@ -49,9 +52,8 @@ function AppHeader({ onMenuClick }: AppHeaderProps) {
         >
           <UsergroupAddOutlined />
 
-          <span>مدرس هستید؟ ورود / ثبت‌نام</span>
+          <span>{dictionary.navigation.teacherEntry}</span>
         </Link>
-
       </div>
     </header>
   );

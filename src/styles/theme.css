@@ -1,0 +1,143 @@
+
+:root {
+  color-scheme: light;
+
+  /* Brand */
+  --app-primary: #16a085;
+  --app-primary-hover: #138d75;
+  --app-primary-active: #117a65;
+  --app-primary-soft: #eaf6f2;
+
+  /* Backgrounds */
+  --app-bg: #f4f7f6;
+  --app-surface: #ffffff;
+  --app-surface-secondary: #f8faf9;
+  --app-surface-elevated: #ffffff;
+
+  /* Background aliases */
+  --app-bg-secondary: var(--app-surface-secondary);
+
+  /* Text */
+  --app-text: #263b35;
+  --app-text-secondary: #75827d;
+  --app-text-tertiary: #a0aaa5;
+  --app-text-inverse: #ffffff;
+
+  /* Borders */
+  --app-border: #e5ebe8;
+  --app-border-secondary: #eff2f0;
+
+  /* Status */
+  --app-success: #27ae60;
+  --app-success-soft: #eaf7ef;
+
+  --app-warning: #f39c12;
+  --app-warning-soft: #fff5e3;
+
+  --app-error: #e74c3c;
+  --app-error-soft: #fdf0ee;
+
+  --app-info: #3498db;
+  --app-info-soft: #edf6fc;
+
+  /* Components */
+  --app-card-bg: #ffffff;
+  --app-card-border: #e5ebe8;
+  --app-input-bg: #ffffff;
+  --app-divider: #e8eeeb;
+
+  /* Shadows */
+  --app-shadow-sm: 0 2px 8px rgba(38, 59, 53, 0.06);
+  --app-shadow-md: 0 4px 16px rgba(38, 59, 53, 0.08);
+  --app-shadow-lg: 0 8px 28px rgba(38, 59, 53, 0.12);
+
+  /* Radius */
+  --app-radius-sm: 8px;
+  --app-radius-md: 12px;
+  --app-radius-lg: 16px;
+  --app-radius-xl: 20px;
+
+  /* Typography */
+  --app-font-family: "B Yekan", sans-serif;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Brand */
+  --app-primary: #16a085;
+  --app-primary-hover: #20b99b;
+  --app-primary-active: #138d75;
+  --app-primary-soft: #203d34;
+
+  /* Backgrounds */
+  --app-bg: #101714;
+  --app-surface: #202c28;
+  --app-surface-secondary: #26352f;
+  --app-surface-elevated: #2b3933;
+
+  /* Text */
+  --app-text: #e5f0ec;
+  --app-text-secondary: #aabbb4;
+  --app-text-tertiary: #82948c;
+  --app-text-inverse: #ffffff;
+
+  /* Borders */
+  --app-border: #35443d;
+  --app-border-secondary: #2b3933;
+
+  /* Status */
+  --app-success: #38b76b;
+  --app-success-soft: #1d3b2b;
+
+  --app-warning: #e9a43b;
+  --app-warning-soft: #44351f;
+
+  --app-error: #e56b62;
+  --app-error-soft: #432725;
+
+  --app-info: #4ba3d3;
+  --app-info-soft: #203746;
+
+  /* Components */
+  --app-card-bg: #202c28;
+  --app-card-border: #35443d;
+  --app-input-bg: #26352f;
+  --app-divider: #35443d;
+
+  /* Shadows */
+  --app-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.18);
+  --app-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.25);
+  --app-shadow-lg: 0 8px 28px rgba(0, 0, 0, 0.32);
+}
+
+/* Application base */
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+html {
+  background: var(--app-bg);
+}
+
+body {
+  margin: 0;
+  direction: rtl;
+  background-color: var(--app-bg);
+  color: var(--app-text);
+  font-family: var(--app-font-family);
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}

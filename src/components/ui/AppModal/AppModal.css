@@ -1,12 +1,91 @@
+
 .app-modal .ant-modal-content {
-  border-radius: 16px;
   padding: 20px;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-lg);
+  background: var(--app-surface);
+  color: var(--app-text);
+  box-shadow: var(--app-shadow-lg);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+/* هدر */
+
+.app-modal .ant-modal-header {
+  margin-bottom: 18px;
+  background: transparent;
 }
 
 .app-modal .ant-modal-title {
+  color: var(--app-text);
+  font-family: var(--app-font-family);
   font-size: 16px;
+  font-weight: 700;
 }
 
+/* بدنه */
+
+.app-modal .ant-modal-body {
+  color: var(--app-text-secondary);
+  font-family: var(--app-font-family);
+  line-height: 1.8;
+}
+
+/* دکمه بستن */
+
+.app-modal .ant-modal-close {
+  color: var(--app-text-secondary);
+  border-radius: var(--app-radius-sm);
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.app-modal .ant-modal-close:hover {
+  color: var(--app-primary);
+  background: var(--app-primary-soft);
+}
+
+/* فوتر */
+
 .app-modal .ant-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--app-border);
+}
+
+/* پس‌زمینه صفحه */
+
+.ant-modal-mask {
+  background: rgb(0 0 0 / 45%);
+  backdrop-filter: blur(2px);
+}
+
+/* نمایشگر کوچک */
+
+@media (max-width: 480px) {
+  .app-modal {
+    max-width: calc(100% - 32px);
+    margin-inline: auto;
+  }
+
+  .app-modal .ant-modal-content {
+    padding: 16px;
+    border-radius: var(--app-radius-md);
+  }
+
+  .app-modal .ant-modal-title {
+    font-size: 14px;
+  }
+
+  .app-modal .ant-modal-footer {
+    margin-top: 16px;
+  }
 }

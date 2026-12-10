@@ -1,3 +1,4 @@
+
 import type { ReactNode } from "react";
 import { Modal } from "antd";
 import type { ModalProps } from "antd";
@@ -18,7 +19,7 @@ function AppModal({
     <Modal
       {...props}
       centered={centered}
-      className={`app-modal ${className}`}
+      className={`app-modal ${className}`.trim()}
     >
       {children}
     </Modal>

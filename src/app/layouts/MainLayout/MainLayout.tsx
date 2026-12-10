@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Outlet } from "react-router-dom";
 
@@ -11,14 +12,22 @@ import "./MainLayout.css";
 function MainLayout() {
   const [drawerOpen, setDrawerOpen] = useState(false);
 
+  const handleOpenDrawer = () => {
+    setDrawerOpen(true);
+  };
+
+  const handleCloseDrawer = () => {
+    setDrawerOpen(false);
+  };
+
   return (
     <MobileContainer>
-      <AppHeader onMenuClick={() => setDrawerOpen(true)} />
+      <AppHeader onMenuClick={handleOpenDrawer} />
 
       <AppDrawer
         container={null}
         open={drawerOpen}
-        onClose={() => setDrawerOpen(false)}
+        onClose={handleCloseDrawer}
       />
 
       <main className="main-layout__content">

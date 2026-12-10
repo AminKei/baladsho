@@ -64,6 +64,8 @@ function TeacherCard({
   };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLElement>) => {
+    if (event.target !== event.currentTarget) return;
+
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
       handleCardClick();
@@ -77,7 +79,11 @@ function TeacherCard({
       onKeyDown={handleKeyDown}
       role={onClick ? "button" : undefined}
       tabIndex={onClick ? 0 : undefined}
-      aria-label={onClick ? `مشاهده پروفایل ${fullName}` : undefined}
+      aria-label={
+        onClick
+          ? `${dictionary.home.topTeachers.viewProfile} ${fullName}`
+          : undefined
+      }
       dir="rtl"
     >
       <div className="teacher-card__header">
@@ -96,7 +102,7 @@ function TeacherCard({
               </span>
 
               {teacher.isVerified && (
-                <Tooltip title="مدرس تأییدشده">
+                <Tooltip title={dictionary.home.topTeachers.verifiedTeacher}>
                   <CheckCircleFilled className="teacher-card__verified" />
                 </Tooltip>
               )}
@@ -138,7 +144,7 @@ function TeacherCard({
         <div className="teacher-card__rating">
           <StarFilled />
           <strong>{rating.toFixed(1)}</strong>
-          <span>({reviewsCount})</span>
+          <span>({reviewsCount.toLocaleString("fa-IR")})</span>
         </div>
 
         {teacher.city && (

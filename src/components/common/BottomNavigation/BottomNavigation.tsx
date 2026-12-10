@@ -1,33 +1,37 @@
+
 import {
   HomeOutlined,
   AppstoreOutlined,
   HeartOutlined,
   UserOutlined,
 } from "@ant-design/icons";
+
 import { NavLink } from "react-router-dom";
-import {dictionary} from "@/dictionaries";
+
+import { ROUTES } from "@/app/router/paths";
+import { dictionary } from "@/dictionaries";
 
 import "./BottomNavigation.css";
 
 const navigationItems = [
   {
-    to: "/",
+    to: ROUTES.HOME,
     label: dictionary.navigation.home,
     icon: <HomeOutlined />,
     end: true,
   },
   {
-    to: "/categories",
+    to: ROUTES.CATEGORIES,
     label: dictionary.navigation.categories,
     icon: <AppstoreOutlined />,
   },
   {
-    to: "/favorites",
+    to: ROUTES.FAVORITES,
     label: dictionary.navigation.favorites,
     icon: <HeartOutlined />,
   },
   {
-    to: "/account",
+    to: ROUTES.USER_PROFILE,
     label: dictionary.navigation.account,
     icon: <UserOutlined />,
   },
@@ -35,7 +39,11 @@ const navigationItems = [
 
 function BottomNavigation() {
   return (
-    <nav className="bottom-navigation">
+    <nav
+      className="bottom-navigation"
+      aria-label={dictionary.navigation.mainNavigation}
+      dir="rtl"
+    >
       {navigationItems.map((item) => (
         <NavLink
           key={item.to}

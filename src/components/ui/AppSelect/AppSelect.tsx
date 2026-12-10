@@ -1,3 +1,4 @@
+
 import { Select } from "antd";
 import type { SelectProps } from "antd";
 
@@ -27,11 +28,17 @@ function AppSelect({
         {...props}
         id={id}
         status={error ? "error" : props.status}
-        className={`app-select__field ${className}`}
+        aria-invalid={Boolean(error)}
+        aria-describedby={error ? `${id}-error` : undefined}
+        className={`app-select__field ${className}`.trim()}
       />
 
       {error && (
-        <span className="app-select__error">
+        <span
+          id={`${id}-error`}
+          className="app-select__error"
+          role="alert"
+        >
           {error}
         </span>
       )}

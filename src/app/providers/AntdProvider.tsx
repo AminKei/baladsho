@@ -1,3 +1,4 @@
+
 import { useEffect, useState, type ReactNode } from "react";
 import { ConfigProvider } from "antd";
 import faIR from "antd/locale/fa_IR";
@@ -15,12 +16,12 @@ export function AntdProvider({ children }: AntdProviderProps) {
   const [systemDark, setSystemDark] = useState(
     () =>
       typeof window !== "undefined" &&
-      window.matchMedia("(prefers-color-scheme: dark)").matches
+      window.matchMedia("(prefers-color-scheme: dark)").matches,
   );
 
   useEffect(() => {
     const mediaQuery = window.matchMedia(
-      "(prefers-color-scheme: dark)"
+      "(prefers-color-scheme: dark)",
     );
 
     const handleChange = (event: MediaQueryListEvent) => {
@@ -28,7 +29,6 @@ export function AntdProvider({ children }: AntdProviderProps) {
     };
 
     setSystemDark(mediaQuery.matches);
-
     mediaQuery.addEventListener("change", handleChange);
 
     return () => {
@@ -37,6 +37,10 @@ export function AntdProvider({ children }: AntdProviderProps) {
   }, []);
 
   const isDark = mode === "dark" || (mode === "system" && systemDark);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = isDark ? "dark" : "light";
+  }, [isDark]);
 
   return (
     <ConfigProvider

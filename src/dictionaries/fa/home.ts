@@ -3,6 +3,8 @@ const home = {
   newTeacherBadge: "تازه‌وارد",
   wayCount: "۳ قدم ساده",
   favoriteShortcut: "علاقه مندی ها",
+  heroTitle: "مدرس مناسب خودت را پیدا کن",
+  popularSearches: "پر جستجو",
   verified: "مدرس تأییدشده",
   addFavorite: "افزودن به علاقه‌مندی‌ها",
   removeFavorite: "حذف از علاقه‌مندی‌ها",
@@ -62,6 +64,7 @@ const home = {
     removeFavorite: "حذف علاقه مندی",
     addFavorite: "اضافه به علاقه مندی ها",
     priceUnit: "هر جلسه",
+    verifiedTeacher: "مدرس تأییدشده",
   },
   becomeTeachers: {
     title: "مهارتت رو به دیگران آموزش بده!",

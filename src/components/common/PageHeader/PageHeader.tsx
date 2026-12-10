@@ -1,9 +1,12 @@
+
 import type { ReactNode } from "react";
+import { useNavigate } from "react-router-dom";
 import { Button, Typography } from "antd";
 import { ArrowRightOutlined } from "@ant-design/icons";
+
+import { dictionary } from "@/dictionaries";
+
 import "./PageHeader.css";
-import { useNavigate } from "react-router-dom";
-import {dictionary} from "@/dictionaries";
 
 const { Title, Text } = Typography;
 
@@ -34,17 +37,15 @@ function PageHeader({
   };
 
   return (
-    <div className="page-header">
+    <div className="page-header" dir="rtl">
       <div className="page-header__main">
         {showBack && (
           <Button
             type="text"
             icon={<ArrowRightOutlined />}
             onClick={handleBack}
-            onClick={onBack}
-            aria-label="بازگشت"
-            className="page-header__back"
             aria-label={dictionary.common.back}
+            className="page-header__back"
           />
         )}
 
@@ -54,14 +55,18 @@ function PageHeader({
           </Title>
 
           {description && (
-            <Text type="secondary" className="page-header__description">
+            <Text className="page-header__description">
               {description}
             </Text>
           )}
         </div>
       </div>
 
-      {action && <div className="page-header__action">{action}</div>}
+      {action && (
+        <div className="page-header__action">
+          {action}
+        </div>
+      )}
     </div>
   );
 }

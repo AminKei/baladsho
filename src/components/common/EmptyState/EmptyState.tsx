@@ -1,6 +1,8 @@
+
 import type { ReactNode } from "react";
-import { Empty, Button } from "antd";
-import {dictionary} from "@/dictionaries";
+import { Empty } from "antd";
+
+import { dictionary } from "@/dictionaries";
 
 import "./EmptyState.css";
 
@@ -16,7 +18,7 @@ function EmptyState({
   action,
 }: EmptyStateProps) {
   return (
-    <div className="empty-state">
+    <div className="empty-state" dir="rtl">
       <Empty
         image={Empty.PRESENTED_IMAGE_SIMPLE}
         description={
@@ -26,7 +28,11 @@ function EmptyState({
           </div>
         }
       >
-        {action}
+        {action && (
+          <div className="empty-state__action">
+            {action}
+          </div>
+        )}
       </Empty>
     </div>
   );

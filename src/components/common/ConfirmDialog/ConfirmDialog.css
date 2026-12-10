@@ -1,0 +1,55 @@
+
+.confirm-dialog .ant-modal-content {
+  border-radius: var(--app-radius-lg);
+  background: var(--app-surface);
+  box-shadow: var(--app-shadow-lg);
+}
+
+.confirm-dialog .ant-modal-header {
+  background: transparent;
+  margin-bottom: 16px;
+}
+
+.confirm-dialog .ant-modal-title {
+  color: var(--app-text);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.confirm-dialog .ant-modal-close {
+  color: var(--app-text-secondary);
+}
+
+.confirm-dialog__content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.confirm-dialog__description {
+  color: var(--app-text-secondary);
+  font-size: 13px;
+  line-height: 2;
+}
+
+.confirm-dialog__actions {
+  display: flex;
+  gap: 10px;
+}
+
+.confirm-dialog__actions .ant-btn {
+  flex: 1;
+  height: 42px;
+  border-radius: var(--app-radius-sm);
+  font-weight: 600;
+}
+
+@media (max-width: 380px) {
+  .confirm-dialog {
+    max-width: calc(100vw - 32px);
+  }
+
+  .confirm-dialog__actions {
+    gap: 8px;
+  }
+}

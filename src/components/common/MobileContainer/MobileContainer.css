@@ -1,23 +1,19 @@
 
 .mobile-container {
-  position: relative;
-  isolation: isolate;
-
   width: 100%;
   max-width: 430px;
   min-height: 100dvh;
-
   margin-inline: auto;
-
-  overflow-x: hidden;
-
-  background: var(--app-surface, #fff);
-
-  box-shadow: 0 0 30px rgb(0 0 0 / 5%);
+  position: relative;
+  background: var(--app-surface);
+  color: var(--app-text);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
 @media (min-width: 431px) {
-  body {
-    background: #e9eeec;
+  .mobile-container {
+    box-shadow: var(--app-shadow-md);
   }
 }
