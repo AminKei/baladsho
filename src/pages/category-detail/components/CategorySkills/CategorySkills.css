@@ -1,42 +1,30 @@
-
 .category-skills {
   width: 100%;
   min-width: 0;
 }
 
-.category-skills__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 12px;
-}
-
-.category-skills__title {
-  margin: 0;
-
-  color: #263d36;
-  font-size: 13px;
-  font-weight: 800;
-  line-height: 1.8;
-}
-
-/* چیدمان دو ستونه مهارت‌ها */
-
 .category-skills__list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 9px;
+  gap: 7px;
   width: 100%;
 }
 
-/* نمایشگرهای خیلی باریک */
+.category-skills__list > * {
+  min-width: 0;
+}
+
+.category-skills .ant-empty {
+  margin-block: 12px;
+}
+
+.category-skills .ant-empty-description {
+  color: var(--app-text-secondary);
+  font-size: 11px;
+}
 
 @media (max-width: 340px) {
   .category-skills__list {
-    gap: 7px;
-  }
-
-  .category-skills__title {
-    font-size: 12px;
+    gap: 6px;
   }
 }

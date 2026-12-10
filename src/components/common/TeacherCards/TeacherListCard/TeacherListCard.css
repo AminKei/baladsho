@@ -1,95 +1,128 @@
+
 .teacher-list-card {
-  width: 100%;
-  min-width: 0;
-  padding: 14px 16px 12px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  background: #fff;
-  border: 1px solid #e8eeeb;
-  border-radius: 17px;
+  gap: 10px;
+
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+
+  background: var(--app-card-bg);
+  color: var(--app-text);
+  border: 1px solid var(--app-card-border);
+  border-radius: var(--app-radius-lg);
+
+  box-shadow: var(--app-shadow-sm);
+
   cursor: pointer;
   transition:
     border-color 0.2s ease,
+    background-color 0.2s ease,
     box-shadow 0.2s ease;
 }
 
 .teacher-list-card:hover {
-  border-color: #c8e7df;
-  box-shadow: 0 4px 16px rgb(22 160 133 / 7%);
+  border-color: var(--app-primary);
+  box-shadow: var(--app-shadow-md);
+}
+
+.teacher-list-card:active {
+  transform: scale(0.995);
 }
 
 .teacher-list-card:focus-visible {
-  outline: 2px solid #16a085;
+  outline: 2px solid var(--app-primary);
   outline-offset: 3px;
 }
+
+/* بخش اصلی کارت */
 
 .teacher-list-card__main {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
+  gap: 10px;
+  min-width: 0;
 }
 
-.teacher-list-card__avatar {
-  flex: 0 0 66px;
+.teacher-list-card__avatar.ant-avatar {
+  flex: 0 0 60px;
+  width: 60px;
+  height: 60px;
   overflow: hidden;
-  border-radius: 15px;
-  background: #f0f4f2;
+
+  border-radius: var(--app-radius-md);
+  background: var(--app-surface-secondary);
+  color: var(--app-text-tertiary);
+}
+
+.teacher-list-card__avatar img {
+  object-fit: cover;
 }
 
 .teacher-list-card__content {
-  flex: 1;
-  min-width: 0;
   display: flex;
+  flex: 1;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
+
+  min-width: 0;
 }
 
 .teacher-list-card__identity {
   display: flex;
   align-items: center;
   gap: 5px;
+  min-width: 0;
 }
 
 .teacher-list-card__name {
   margin: 0;
   overflow: hidden;
-  color: #263b35;
-  font-size: 14px;
+
+  color: var(--app-text);
+  font-size: 12px;
   font-weight: 750;
+
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .teacher-list-card__verified {
   flex-shrink: 0;
-  color: #16a085;
-  font-size: 13px;
+  color: var(--app-success);
+  font-size: 12px;
 }
 
 .teacher-list-card__skill {
-  color: #16a085;
-  font-size: 11px;
+  color: var(--app-primary);
+  font-size: 10px;
   font-weight: 600;
 }
 
 .teacher-list-card__description {
-  margin: 1px 0 2px;
+  margin: 2px 0;
+
   overflow: hidden;
-  color: #89938f;
-  font-size: 11px;
+  color: var(--app-text-secondary);
+
+  font-size: 10px;
   line-height: 1.8;
+
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+/* اطلاعات مدرس */
 
 .teacher-list-card__meta {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 10px;
-  color: #89938f;
-  font-size: 10px;
+  gap: 8px;
+
+  color: var(--app-text-secondary);
+  font-size: 9px;
 }
 
 .teacher-list-card__rating,
@@ -101,117 +134,142 @@
 }
 
 .teacher-list-card__rating .anticon {
-  color: #e5a43a;
-  font-size: 12px;
-}
-
-.teacher-list-card__rating strong {
-  color: #34433e;
+  color: var(--app-warning);
   font-size: 11px;
 }
 
+.teacher-list-card__rating strong {
+  color: var(--app-text);
+  font-size: 10px;
+}
+
 .teacher-list-card__city .anticon {
-  font-size: 12px;
+  font-size: 11px;
 }
 
 .teacher-list-card__mode {
   white-space: nowrap;
+  color: var(--app-text-secondary);
 }
 
+/* علاقه‌مندی‌ها */
+
 .teacher-list-card__favorite {
-  width: 36px;
-  height: 36px;
-  flex: 0 0 36px;
   display: grid;
+  flex: 0 0 32px;
   place-items: center;
-  border: 1px solid #e9eeec;
-  border-radius: 11px;
-  background: #fff;
-  color: #a0aaa6;
-  font-size: 16px;
+
+  width: 32px;
+  height: 32px;
+  padding: 0;
+
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-sm);
+
+  background: var(--app-surface-secondary);
+  color: var(--app-text-tertiary);
+
+  font-size: 14px;
   cursor: pointer;
+
   transition: all 0.2s ease;
 }
 
 .teacher-list-card__favorite:hover,
 .teacher-list-card__favorite.is-active {
-  border-color: #f1d8d5;
-  background: #fff4f2;
-  color: #df7067;
+  border-color: var(--app-error);
+  background: var(--app-error-soft);
+  color: var(--app-error);
 }
 
+/* پایین کارت */
+
 .teacher-list-card__footer {
-  padding-top: 10px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  border-top: 1px dashed #e8eeeb;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  padding-top: 9px;
+  border-top: 1px dashed var(--app-divider);
 }
 
 .teacher-list-card__price {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 4px;
-  color: #89938f;
-  font-size: 10px;
+
+  color: var(--app-text-secondary);
+  font-size: 9px;
   white-space: nowrap;
 }
 
 .teacher-list-card__price strong {
-  color: #263b35;
-  font-size: 12px;
+  color: var(--app-text);
+  font-size: 11px;
   font-weight: 800;
 }
 
 .teacher-list-card__arrow {
-  margin-right: 5px;
-  color: #16a085;
-  font-size: 12px;
+  margin-right: 4px;
+  color: var(--app-primary);
+  font-size: 11px;
 }
 
 .teacher-list-card__badges {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 5px;
 }
 
 .teacher-list-card__badge {
-  min-height: 25px;
-  padding: 4px 9px;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
+
+  min-height: 23px;
+  padding: 3px 7px;
+
   border-radius: 20px;
-  font-size: 10px;
+  font-size: 9px;
   white-space: nowrap;
 }
 
 .teacher-list-card__experience {
-  background: #f1f4f3;
-  color: #64736d;
+  background: var(--app-surface-secondary);
+  color: var(--app-text-secondary);
 }
 
 .teacher-list-card__popular {
-  background: #fff0d3;
-  color: #a77726;
+  background: var(--app-warning-soft);
+  color: var(--app-warning);
 }
+
+/* نمایشگرهای کوچک */
 
 @media (max-width: 360px) {
   .teacher-list-card {
-    padding: 12px;
+    padding: 10px;
+    gap: 8px;
   }
 
   .teacher-list-card__main {
     gap: 8px;
   }
 
-  .teacher-list-card__meta {
-    gap: 7px;
+  .teacher-list-card__avatar.ant-avatar {
+    flex-basis: 54px;
+    width: 54px;
+    height: 54px;
   }
 
-  .teacher-list-card__avatar {
-    flex-basis: 58px;
+  .teacher-list-card__meta {
+    gap: 6px;
+  }
+
+  .teacher-list-card__footer {
+    align-items: flex-start;
   }
 }

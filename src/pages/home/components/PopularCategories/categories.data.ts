@@ -1,60 +1,60 @@
+export type CategoryIcon =
+  | "music"
+  | "programming"
+  | "languages"
+  | "design"
+  | "commentoutlined "
+  | "photography";
 
 export interface CategoryItem {
   id: number;
   slug: string;
   title: string;
-  icon: string;
+  icon: CategoryIcon;
   teacherCount: number;
 }
 
 export const popularCategories: CategoryItem[] = [
   {
     id: 1,
-    slug: "programming",
-    title: "برنامه‌نویسی",
-    icon: "💻",
-    teacherCount: 24,
+    slug: "music",
+    title: "موسیقی",
+    icon: "music",
+    teacherCount: 15,
   },
   {
     id: 2,
-    slug: "design",
-    title: "طراحی گرافیک",
-    icon: "🎨",
-    teacherCount: 18,
+    slug: "programming",
+    title: "برنامه‌نویسی",
+    icon: "programming",
+    teacherCount: 24,
   },
   {
     id: 3,
     slug: "languages",
     title: "زبان‌های خارجی",
-    icon: "🌍",
+    icon: "languages",
     teacherCount: 32,
   },
   {
     id: 4,
-    slug: "music",
-    title: "موسیقی",
-    icon: "🎵",
-    teacherCount: 15,
+    slug: "design",
+    title: "طراحی گرافیک",
+    icon: "design",
+    teacherCount: 18,
   },
   {
     id: 5,
     slug: "photography",
-    title: "عکاسی",
-    icon: "📷",
+    title: "عکاسی و فیلم",
+    icon: "photography",
     teacherCount: 12,
   },
   {
     id: 6,
-    slug: "business",
-    title: "کسب‌وکار",
-    icon: "📊",
-    teacherCount: 20,
-  },
-    {
-    id: 7,
-    slug: "cooking",
-    title: "اشپزی",
-    icon: "📊",
-    teacherCount: 12,
+    slug: "photography",
+    title: "ورزش و تناسب اندام",
+    icon: "commentoutlined ",
+    teacherCount: 8,
   },
 ];

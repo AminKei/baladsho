@@ -1,6 +1,13 @@
 
+import {
+  BgColorsOutlined,
+  CameraOutlined,
+  CodeOutlined,
+  CustomerServiceOutlined,
+  LeftOutlined,
+  TranslationOutlined,
+} from "@ant-design/icons";
 import { Typography } from "antd";
-import { LeftOutlined } from "@ant-design/icons";
 import { useNavigate } from "react-router-dom";
 
 import { dictionary } from "@/dictionaries";
@@ -11,6 +18,16 @@ import { popularCategories } from "./categories.data";
 import "./PopularCategories.css";
 
 const { Title, Text } = Typography;
+
+const categoryIcons = {
+  music: CustomerServiceOutlined,
+  programming: CodeOutlined,
+  languages: TranslationOutlined,
+  design: BgColorsOutlined,
+  photography: CameraOutlined,
+};
+
+type CategoryIconKey = keyof typeof categoryIcons;
 
 function PopularCategories() {
   const navigate = useNavigate();
@@ -48,26 +65,28 @@ function PopularCategories() {
       </div>
 
       <div className="popular-categories__grid">
-        {popularCategories.map((category, index) => (
-          <button
-            type="button"
-            key={category.id}
-            className={`popular-categories__item ${
-              index === 2
-                ? "popular-categories__item--highlighted"
-                : ""
-            }`}
-            onClick={() => handleCategoryClick(category.slug)}
-          >
-            <span className="popular-categories__icon">
-              {category.icon}
-            </span>
+        {popularCategories.map((category) => {
+          const Icon =
+            categoryIcons[category.icon as CategoryIconKey] ??
+            CodeOutlined;
 
-            <Text className="popular-categories__item-title">
-              {category.title}
-            </Text>
-          </button>
-        ))}
+          return (
+            <button
+              type="button"
+              key={category.id}
+              className="popular-categories__item"
+              onClick={() => handleCategoryClick(category.slug)}
+            >
+              <span className="popular-categories__icon">
+                <Icon />
+              </span>
+
+              <span className="popular-categories__item-title">
+                {category.title}
+              </span>
+            </button>
+          );
+        })}
       </div>
     </section>
   );

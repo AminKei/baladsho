@@ -4,15 +4,27 @@
 }
 
 .category-filters .ant-segmented {
-  border-radius: 12px;
-  background: #f1f5f3;
+  width: 100%;
+  padding: 4px;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-md);
+  background: var(--app-surface-secondary);
 }
 
 .category-filters .ant-segmented-item {
+  min-height: 34px;
+  color: var(--app-text-secondary);
+  font-family: var(--app-font-family);
   font-size: 11px;
 }
 
 .category-filters .ant-segmented-item-selected {
-  color: #16a085;
-  font-weight: 600;
+  background: var(--app-card-bg);
+  color: var(--app-primary);
+  font-weight: 700;
+  box-shadow: var(--app-shadow-sm);
+}
+
+.category-filters .ant-segmented-item:hover:not(.ant-segmented-item-selected) {
+  color: var(--app-text);
 }

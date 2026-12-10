@@ -1,41 +1,38 @@
 
 .popular-categories {
   width: 100%;
-  padding: 20px 18px 22px;
-
+  padding: 18px 16px 20px;
+  overflow: hidden;
   background: var(--app-surface);
   color: var(--app-text);
-
   transition:
     background-color 0.2s ease,
     color 0.2s ease;
 }
 
-/* سربرگ */
+/* Header */
 
 .popular-categories__header {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 10px;
-
   margin-bottom: 17px;
 }
 
 .popular-categories__heading {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
   min-width: 0;
 }
 
 .popular-categories__title.ant-typography {
   margin: 0;
-
   color: var(--app-text);
   font-size: 14px;
   font-weight: 800;
-  line-height: 1.7;
+  line-height: 1.8;
 }
 
 .popular-categories__description {
@@ -44,65 +41,74 @@
   line-height: 1.8;
 }
 
-/* مشاهده همه */
+/* View all */
 
 .popular-categories__view-all {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-
   flex-shrink: 0;
-  padding: 5px 0;
-
-  border: none;
+  padding: 4px 0;
+  border: 0;
   background: transparent;
-
   color: var(--app-primary);
   font-family: inherit;
   font-size: 10px;
-
   cursor: pointer;
-
-  transition: color 0.2s ease;
 }
 
 .popular-categories__view-all:hover {
   color: var(--app-primary-hover);
 }
 
-.popular-categories__view-all .anticon {
-  font-size: 9px;
-}
-
-/* لیست دسته‌بندی‌ها */
+/* Horizontal categories */
 
 .popular-categories__grid {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 8px;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  gap: 24px;
 
   width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  padding: 2px 0 8px;
+
+  direction: rtl;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 2px;
+  -webkit-overflow-scrolling: touch;
+
+  scrollbar-width: none;
 }
 
-/* هر دسته‌بندی */
+.popular-categories__grid::-webkit-scrollbar {
+  display: none;
+}
+
+/* Category item */
 
 .popular-categories__item {
   display: flex;
+  flex: 0 0 62px;
   flex-direction: column;
   align-items: center;
   gap: 7px;
 
-  min-width: 0;
+  min-width: 62px;
   padding: 0;
 
-  border: none;
+  border: 0;
   background: transparent;
+  color: var(--app-text);
+  font-family: inherit;
 
   cursor: pointer;
-  font-family: inherit;
+  scroll-snap-align: start;
 }
 
-/* مربع آیکون */
+/* Icon */
 
 .popular-categories__icon {
   display: flex;
@@ -111,39 +117,29 @@
 
   width: 56px;
   height: 56px;
-  max-width: 100%;
 
   border: 1px solid var(--app-border);
-  border-radius: 14px;
+  border-radius: 13px;
 
   background: var(--app-card-bg);
   color: var(--app-primary);
 
-  font-size: 22px;
+  font-size: 21px;
 
   transition:
     background-color 0.2s ease,
     border-color 0.2s ease,
-    color 0.2s ease,
     transform 0.2s ease;
 }
 
-/* دسته‌بندی برجسته */
-
-.popular-categories__item--highlighted
-.popular-categories__icon {
-  background: var(--app-primary-soft);
+.popular-categories__item:hover .popular-categories__icon {
   border-color: var(--app-primary);
-  color: var(--app-primary);
+  background: var(--app-primary-soft);
+  transform: translateY(-2px);
 }
 
-/* تعامل */
-
-.popular-categories__item:hover
-.popular-categories__icon {
-  background: var(--app-primary-soft);
-  border-color: var(--app-primary);
-  transform: translateY(-2px);
+.popular-categories__item:active .popular-categories__icon {
+  transform: scale(0.96);
 }
 
 .popular-categories__item:focus-visible {
@@ -152,24 +148,25 @@
   border-radius: 8px;
 }
 
-/* عنوان دسته‌بندی */
+/* Title */
 
 .popular-categories__item-title {
   display: block;
   width: 100%;
 
+  overflow: hidden;
   color: var(--app-text);
+
   font-size: 9px;
   font-weight: 500;
-  line-height: 1.7;
+  line-height: 1.8;
   text-align: center;
 
   white-space: nowrap;
-  overflow: hidden;
   text-overflow: ellipsis;
 }
 
-/* نمایشگرهای کوچک */
+/* Small screens */
 
 @media (max-width: 360px) {
   .popular-categories {
@@ -177,13 +174,18 @@
   }
 
   .popular-categories__grid {
-    gap: 5px;
+    gap: 17px;
+  }
+
+  .popular-categories__item {
+    flex-basis: 58px;
+    min-width: 58px;
   }
 
   .popular-categories__icon {
-    width: 50px;
-    height: 50px;
-    font-size: 20px;
+    width: 52px;
+    height: 52px;
+    font-size: 19px;
   }
 
   .popular-categories__item-title {

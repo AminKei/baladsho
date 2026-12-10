@@ -1,8 +1,9 @@
+import { ArrowUpOutlined } from "@ant-design/icons";
 
 import type { CategorySkill } from "@/features/categories/types/skill.types";
+import { dictionary } from "@/dictionaries";
 
 import "./SkillCard.css";
-import { ArrowUpOutlined } from "@ant-design/icons";
 
 interface SkillCardProps {
   skill: CategorySkill;
@@ -28,7 +29,8 @@ function SkillCard({ skill, onClick }: SkillCardProps) {
         <h3 className="skill-card__title">{skill.title}</h3>
 
         <span className="skill-card__count">
-          {skill.teachersCount.toLocaleString("fa-IR")} مدرس
+          {skill.teachersCount.toLocaleString("fa-IR")}{" "}
+          {dictionary.categories.teacher}
         </span>
       </div>
 

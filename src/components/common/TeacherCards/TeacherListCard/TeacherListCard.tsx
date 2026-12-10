@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import type { KeyboardEvent, MouseEvent } from "react";
 import { Avatar } from "antd";
@@ -34,7 +35,6 @@ function TeacherListCard({
   const [internalFavorite, setInternalFavorite] = useState(isFavorite);
 
   const favorite = onFavoriteToggle ? isFavorite : internalFavorite;
-
   const fullName = `${teacher.firstName} ${teacher.lastName}`;
 
   const teachingModeLabel = {
@@ -60,7 +60,11 @@ function TeacherListCard({
   };
 
   const handleCardKeyDown = (event: KeyboardEvent<HTMLElement>) => {
-    if (event.key === "Enter" || event.key === " ") {
+    if (
+      onClick &&
+      (event.key === "Enter" || event.key === " ") &&
+      event.target === event.currentTarget
+    ) {
       event.preventDefault();
       handleCardClick();
     }
@@ -93,7 +97,9 @@ function TeacherListCard({
             )}
           </div>
 
-          <span className="teacher-list-card__skill">{teacher.skill}</span>
+          <span className="teacher-list-card__skill">
+            {teacher.skill}
+          </span>
 
           {teacher.introduction && (
             <p className="teacher-list-card__description">
@@ -156,6 +162,7 @@ function TeacherListCard({
           ) : (
             <span>{dictionary.home.priceUnavailable}</span>
           )}
+
           <LeftOutlined className="teacher-list-card__arrow" />
         </div>
 
