@@ -1,0 +1,120 @@
+
+.teacher-profile-documents.ant-card {
+  width: 100%;
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 15px;
+  box-shadow: none;
+}
+
+.teacher-profile-documents .ant-card-body {
+  padding: 13px;
+}
+
+.teacher-profile-documents__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 13px;
+}
+
+.teacher-profile-documents__header h3 {
+  margin: 0;
+  color: var(--app-text);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.teacher-profile-documents__verification.ant-tag {
+  margin: 0;
+  padding: 4px 9px;
+  border: none;
+  border-radius: 20px;
+  font-size: 9px;
+}
+
+.teacher-profile-documents__verification.is-approved {
+  color: var(--app-primary);
+  background: var(--app-primary-soft);
+}
+
+.teacher-profile-documents__verification.is-pending {
+  color: var(--app-warning);
+  background: var(--app-warning-soft);
+}
+
+.teacher-profile-documents__list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.teacher-profile-documents__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 10px;
+  background: var(--app-surface-secondary);
+  border-radius: 11px;
+}
+
+.teacher-profile-documents__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  color: var(--app-primary);
+  background: var(--app-surface);
+  border-radius: 10px;
+  font-size: 17px;
+}
+
+.teacher-profile-documents__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.teacher-profile-documents__content strong {
+  color: var(--app-text);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.8;
+}
+
+.teacher-profile-documents__content span {
+  color: var(--app-text-secondary);
+  font-size: 9px;
+  line-height: 1.7;
+}
+
+.teacher-profile-documents__status {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  font-size: 14px;
+}
+
+.teacher-profile-documents__status--approved {
+  color: var(--app-primary);
+}
+
+.teacher-profile-documents__status--pending {
+  color: var(--app-warning);
+}
+
+.teacher-profile-documents__status--rejected {
+  color: var(--app-error);
+}
+
+.teacher-profile-documents .ant-empty-description {
+  color: var(--app-text-secondary);
+  font-size: 11px;
+}

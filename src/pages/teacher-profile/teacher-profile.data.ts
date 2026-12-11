@@ -1,114 +1,112 @@
+import type { TeacherPublicProfile } from "@/features/teachers/types/teacher-public-profile.types";
 
-import type { TeacherProfileDetails } from "./teacher-profile.types";
-
-export const teacherProfile: TeacherProfileDetails = {
-  id: "teacher-1",
-  userId: "user-1",
-
-  phoneNumber: "09120000000",
-  firstName: "نگار",
-  lastName: "کاظمی",
-  avatar: undefined,
-
-  introduction:
-    "مدرس مکالمه و آیلتس با تمرکز روی روانی گفتار و تقویت مهارت زبان‌آموزان. مسیر اختصاصی هر هنرجو بر اساس سطح، هدف و زمان آزاد او نوشته می‌شود.",
-
-  experienceYears: 9,
-  teachingMode: "both",
-  city: "تهران",
-  skillId: "skill-english",
-  status: "approved",
-  createdAt: "2024-06-15",
-
-  skillTitle: "زبان انگلیسی",
-
-  rating: 5,
-  reviewsCount: 101,
-
-  pricePerSession: 380000,
-  sessionDuration: 60,
-  responseTime: "کمتر از ۱ ساعت",
-
-  location: {
-    city: "تهران",
-    address: "سعادت‌آباد",
-    instituteName: "آموزشگاه زبان",
-  },
-
+export const teacherProfileData: TeacherPublicProfile = {
   experiences: [
     {
       id: "experience-1",
-      title: "مدرس زبان انگلیسی",
-      organization: "مؤسسه زبان سفیر",
-      dateRange: "۱۳۹۵ تا کنون",
+      title: "مدرس گیتار",
+      organization: "آموزشگاه موسیقی آوای هنر",
+      period: "۱۳۹۷ تا کنون",
       description:
-        "تدریس مکالمه بزرگسالان و دوره‌های آمادگی آیلتس با رویکرد افزایش اعتمادبه‌نفس.",
+        "تدریس خصوصی و گروهی گیتار برای رده سنی مختلف، با تمرکز بر آموزش اصولی و کاربردی.",
     },
     {
       id: "experience-2",
-      title: "مترجم و مصحح",
-      organization: "فریلنسر",
-      dateRange: "۱۳۹۳ تا ۱۳۹۶",
-      description:
-        "ترجمه متون تخصصی و تولید محتوای آموزشی زبان.",
+      title: "نوازنده گروه",
+      organization: "گروه موسیقی رها",
+      period: "۱۳۹۴ تا ۱۳۹۸",
+      description: "اجرای کنسرت‌های صحنه‌ای و ضبط آلبوم‌های موسیقی گروهی.",
     },
   ],
-
-  certificates: [
+  documents: [
     {
-      id: "certificate-1",
-      title: "کارشناسی ارشد آموزش زبان انگلیسی",
-      issuer: "دانشگاه علامه طباطبایی",
-      year: "۱۳۹۵",
-      isVerified: true,
+      id: "document-1",
+      title: "کارشناسی موسیقی",
+      issuer: "دانشگاه هنر تهران",
+      year: "۱۳۹۴",
+      status: "approved",
     },
     {
-      id: "certificate-2",
-      title: "مدرک TESOL",
-      issuer: "Trinity College London",
-      year: "۱۳۹۸",
-      isVerified: true,
+      id: "document-2",
+      title: "مدرک بین‌المللی تئوری موسیقی ABRSM",
+      issuer: "لندن",
+      year: "۱۳۹۶",
+      status: "approved",
     },
   ],
+  id: "teacher-1",
+  userId: "user-1",
 
-  ratingDistribution: [
-    { rating: 5, count: 85 },
-    { rating: 4, count: 12 },
-    { rating: 3, count: 3 },
-    { rating: 2, count: 1 },
-    { rating: 1, count: 0 },
+  firstName: "علی",
+  lastName: "محمدی",
+  avatar: undefined,
+
+  skillId: "skill-2",
+  skillTitle: "React.js",
+  categoryTitle: "برنامه‌نویسی",
+  profileViews: 5730,
+  studentsCount: 214,
+  introduction:
+    "مدرس توسعه فرانت‌اند و طراحی رابط کاربری با تجربه آموزش به علاقه‌مندان برنامه‌نویسی",
+
+  experienceYears: 5,
+
+  teachingMode: "both",
+  city: "اصفهان",
+  address: "اصفهان، محدوده چهارباغ",
+  instituteName: undefined,
+
+  phoneNumber: "09120000001",
+  pricePerSession: 350000,
+
+  rating: 4.8,
+  reviewsCount: 24,
+
+  isVerified: true,
+  isPopular: true,
+
+  status: "approved",
+  createdAt: "2025-10-15",
+
+  about:
+    "من علی محمدی هستم و در زمینه توسعه رابط کاربری و برنامه‌نویسی فرانت‌اند فعالیت می‌کنم. علاقه‌مندم مفاهیم برنامه‌نویسی را به شکل کاربردی و پروژه‌محور آموزش بدهم تا هنرجوها بتوانند آموخته‌های خودشان را در پروژه‌های واقعی استفاده کنند.",
+
+  education: ["کارشناسی مهندسی کامپیوتر", "دوره تخصصی توسعه وب"],
+
+  specialties: [
+    "React.js",
+    "JavaScript",
+    "TypeScript",
+    "HTML و CSS",
+    "طراحی رابط کاربری",
   ],
 
   reviews: [
     {
       id: "review-1",
-      reviewerName: "سارا احمدی",
+      userName: "سارا احمدی",
+      userAvatar: undefined,
       rating: 5,
       comment:
-        "روش تدریس بسیار خوبی دارند و کلاس‌ها کاملاً منظم و کاربردی هستند.",
-      createdAt: "۱۴۰۵/۰۸/۲۰",
+        "توضیحات مدرس بسیار واضح و کاربردی بود. مطالب را با مثال‌های واقعی آموزش می‌دهند.",
+      createdAt: "2026-11-20",
     },
     {
       id: "review-2",
-      reviewerName: "علی رضایی",
-      rating: 5,
-      comment:
-        "برای آمادگی آزمون آیلتس از ایشان کمک گرفتم و تجربه بسیار خوبی بود.",
-      createdAt: "۱۴۰۵/۰۷/۱۵",
+      userName: "محمد رضایی",
+      userAvatar: undefined,
+      rating: 4.5,
+      comment: "تجربه خوبی داشتم. آموزش‌ها منظم و قابل فهم بودند.",
+      createdAt: "2026-11-12",
     },
     {
       id: "review-3",
-      reviewerName: "مریم محمدی",
-      rating: 4,
+      userName: "نگار کریمی",
+      userAvatar: undefined,
+      rating: 5,
       comment:
-        "توضیحات واضح و تمرین‌های خوبی دارند. از کلاس‌ها راضی بودم.",
-      createdAt: "۱۴۰۵/۰۶/۱۰",
+        "برای یادگیری React مدرس مناسبی هستند و به سؤالات با حوصله پاسخ می‌دهند.",
+      createdAt: "2026-10-28",
     },
   ],
-
-  stats: {
-    profileViews: 5720,
-    searchAppearances: 342,
-    studentCount: 101,
-  },
 };

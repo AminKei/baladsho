@@ -1,6 +1,6 @@
 const common = {
   appName: "بلدشو",
-
+  currency: "تومان",
   loading: "در حال بارگذاری...",
   save: "ذخیره",
   cancel: "انصراف",
@@ -10,6 +10,7 @@ const common = {
   back: "بازگشت",
   continue: "ادامه",
   search: "جستجو",
+  viewAllTeacher:"مشاهده همه مدرسین",
   viewAll: "مشاهده همه",
   brandDescription: "معرفی مدرس و مهارت",
   noResults: "موردی پیدا نشد",

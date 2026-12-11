@@ -1,0 +1,49 @@
+
+.teachers-results-info {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: 100%;
+  direction: rtl;
+}
+
+.teachers-results-info__count {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.teachers-results-info__label.ant-typography {
+  color: var(--app-text);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.teachers-results-info__number.ant-typography {
+  color: var(--app-primary);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.teachers-results-info__notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 9px 10px;
+  border: 1px solid var(--app-primary-soft);
+  border-radius: 10px;
+  background: var(--app-primary-soft);
+}
+
+.teachers-results-info__icon {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: var(--app-primary);
+  font-size: 14px;
+}
+
+.teachers-results-info__description.ant-typography {
+  color: var(--app-text-secondary);
+  font-size: 10px;
+  line-height: 1.8;
+}

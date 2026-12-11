@@ -1,0 +1,37 @@
+
+.teachers-page {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+  padding: 8px 14px 20px;
+  overflow: hidden;
+  background: var(--app-background);
+  direction: rtl;
+}
+
+.teachers-page__content {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  margin-top: 15px;
+}
+
+.teachers-page__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.teachers-page__empty {
+  padding: 35px 0;
+}
+
+.teachers-page__empty .ant-empty-description {
+  color: var(--app-text-secondary);
+  font-family: inherit;
+  font-size: 12px;
+}

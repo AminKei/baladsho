@@ -1,0 +1,153 @@
+
+.teacher-profile-teaching-info.ant-card {
+  width: 100%;
+  overflow: hidden;
+  background: var(--app-surface);
+  border: 1px solid var(--app-primary-soft);
+  border-radius: 16px;
+  box-shadow: none;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+.teacher-profile-teaching-info .ant-card-head {
+  min-height: 42px;
+  padding: 0 14px;
+  background: var(--app-primary-soft);
+  border-bottom: 1px solid var(--app-border);
+}
+
+.teacher-profile-teaching-info .ant-card-head-title {
+  padding: 11px 0;
+}
+
+.teacher-profile-teaching-info .ant-card-body {
+  padding: 10px;
+}
+
+.teacher-profile-teaching-info__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.teacher-profile-teaching-info__heading {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--app-primary);
+}
+
+.teacher-profile-teaching-info__heading h3 {
+  margin: 0;
+  color: var(--app-text);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.teacher-profile-teaching-info__header > span {
+  color: var(--app-text-secondary);
+  font-size: 9px;
+  font-weight: 400;
+}
+
+.teacher-profile-teaching-info__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.teacher-profile-teaching-info__item {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 13px;
+  min-width: 0;
+  min-height: 112px;
+  padding: 11px;
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 13px;
+}
+
+.teacher-profile-teaching-info__item-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+}
+
+.teacher-profile-teaching-info__icon {
+  display: grid;
+  place-items: center;
+  width: 33px;
+  height: 33px;
+  flex-shrink: 0;
+  color: #fff;
+  background: var(--app-primary);
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+.teacher-profile-teaching-info__item--location
+  .teacher-profile-teaching-info__icon {
+  background: #84918e;
+}
+
+.teacher-profile-teaching-info__item--views
+  .teacher-profile-teaching-info__icon {
+  background: #37423f;
+}
+
+.teacher-profile-teaching-info__item--experience
+  .teacher-profile-teaching-info__icon {
+  background: #eea12d;
+}
+
+.teacher-profile-teaching-info__tag.ant-tag {
+  margin: 0;
+  padding: 2px 7px;
+  color: var(--app-text-secondary);
+  background: var(--app-surface-secondary);
+  border: none;
+  border-radius: 6px;
+  font-size: 9px;
+  white-space: normal;
+  text-align: center;
+}
+
+.teacher-profile-teaching-info__item-content {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.teacher-profile-teaching-info__item-content strong {
+  color: var(--app-text);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.teacher-profile-teaching-info__item-content span {
+  color: var(--app-text-secondary);
+  font-size: 9px;
+  line-height: 1.8;
+}
+
+@media (max-width: 350px) {
+  .teacher-profile-teaching-info__grid {
+    gap: 7px;
+  }
+
+  .teacher-profile-teaching-info__item {
+    padding: 8px;
+  }
+
+  .teacher-profile-teaching-info__item-content strong {
+    font-size: 11px;
+  }
+}

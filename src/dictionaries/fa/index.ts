@@ -4,6 +4,8 @@ import auth from "./auth";
 import home from "./home";
 import categories from "./categories";
 import search from "./search";
+import teacher from "./teacher";
+import teachers from "./teachers";
 // import teacher from "./teacher";
 
 const fa = {
@@ -13,7 +15,8 @@ const fa = {
   home,
   categories,
   search,
-  // teacher
+  teacher,
+  teachers
 };
 
 export default fa;

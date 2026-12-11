@@ -1,100 +1,49 @@
 
-// import { Avatar, Rate, Tag, Typography } from "antd";
-// import {
-//   CheckCircleFilled,
-//   EyeOutlined,
-//   TeamOutlined,
-// } from "@ant-design/icons";
+import { Button, Typography } from "antd";
+import {
+  ArrowRightOutlined,
+  FlagOutlined,
+} from "@ant-design/icons";
 
-// import type { TeacherProfileDetails } from "../../teacher-profile.types";
-// import { dictionary } from "@/dictionaries";
+import { dictionary } from "@/dictionaries";
 
-// import "./TeacherProfileHeader.css";
+import "./TeacherProfileHeader.css";
 
-// const { Text, Title } = Typography;
+const { Text } = Typography;
 
-// interface TeacherProfileHeaderProps {
-//   teacher: TeacherProfileDetails;
-// }
+interface TeacherProfileHeaderProps {
+  onBack: () => void;
+  onReport: () => void;
+}
 
-// function TeacherProfileHeader({
-//   teacher,
-// }: TeacherProfileHeaderProps) {
-//   const labels = dictionary.teacher.;
+function TeacherProfileHeader({
+  onBack,
+  onReport,
+}: TeacherProfileHeaderProps) {
+  return (
+    <header className="teacher-profile-header" dir="rtl">
+      <button
+        type="button"
+        className="teacher-profile-header__back"
+        onClick={onBack}
+        aria-label={dictionary.common.back}
+      >
+        <ArrowRightOutlined />
+      </button>
 
-//   const fullName = `${teacher.firstName} ${teacher.lastName}`;
+      <div className="teacher-profile-header__title">
+        <Text>{dictionary.teacher.profile.pageTitle}</Text>
+      </div>
 
-//   return (
-//     <section className="teacher-profile-header" dir="rtl">
-//       <div className="teacher-profile-header__cover">
-//         {teacher.status === "approved" && (
-//           <Tag className="teacher-profile-header__verified">
-//             <CheckCircleFilled />
-//             {labels.verified}
-//           </Tag>
-//         )}
-//       </div>
+      <Button
+        type="text"
+        className="teacher-profile-header__report"
+        icon={<FlagOutlined />}
+        onClick={onReport}
+        aria-label={dictionary.teacher.profile.report}
+      />
+    </header>
+  );
+}
 
-//       <div className="teacher-profile-header__body">
-//         <div className="teacher-profile-header__identity">
-//           <Avatar
-//             src={teacher.avatar}
-//             size={96}
-//             className="teacher-profile-header__avatar"
-//           >
-//             {teacher.firstName.charAt(0)}
-//           </Avatar>
-
-//           <div className="teacher-profile-header__name">
-//             <Title level={4}>
-//               {fullName}
-
-//               {teacher.status === "approved" && (
-//                 <CheckCircleFilled className="teacher-profile-header__check" />
-//               )}
-//             </Title>
-
-//             <Text className="teacher-profile-header__skill">
-//               {teacher.skillTitle}
-//             </Text>
-//           </div>
-//         </div>
-
-//         <div className="teacher-profile-header__summary">
-//           <div className="teacher-profile-header__rating">
-//             <Rate
-//               disabled
-//               allowHalf
-//               value={teacher.rating}
-//             />
-//             <Text>{teacher.rating.toLocaleString("fa-IR")}</Text>
-//           </div>
-
-//           <Text className="teacher-profile-header__reviews">
-//             {teacher.reviewsCount.toLocaleString("fa-IR")} {labels.reviews}
-//           </Text>
-//         </div>
-
-//         <div className="teacher-profile-header__stats">
-//           <div className="teacher-profile-header__stat">
-//             <EyeOutlined />
-//             <Text>
-//               {teacher.stats.profileViews.toLocaleString("fa-IR")}
-//             </Text>
-//             <Text>{labels.profileViews}</Text>
-//           </div>
-
-//           <div className="teacher-profile-header__stat">
-//             <TeamOutlined />
-//             <Text>
-//               {teacher.stats.searchAppearances.toLocaleString("fa-IR")}
-//             </Text>
-//             <Text>{labels.searchAppearances}</Text>
-//           </div>
-//         </div>
-//       </div>
-//     </section>
-//   );
-// }
-
-// export default TeacherProfileHeader;
+export default TeacherProfileHeader;

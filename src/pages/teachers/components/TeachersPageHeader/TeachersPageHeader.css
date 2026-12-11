@@ -1,0 +1,52 @@
+
+.teachers-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 48px;
+  direction: rtl;
+}
+
+.teachers-page-header__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  min-width: 0;
+}
+
+.teachers-page-header__title.ant-typography {
+  margin: 0;
+  color: var(--app-text);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.teachers-page-header__description.ant-typography {
+  color: var(--app-text-secondary);
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.teachers-page-header__back.ant-btn {
+  display: grid;
+  flex: 0 0 30px;
+  place-items: center;
+  width: 30px;
+  height: 38px;
+  padding: 0;
+  color: var(--app-text);
+  border-radius: 9px;
+}
+
+.teachers-page-header__back.ant-btn:hover {
+  color: var(--app-primary);
+  background: var(--app-primary-soft);
+}
+
+.teachers-page-header__back .anticon {
+  font-size: 13px;
+}

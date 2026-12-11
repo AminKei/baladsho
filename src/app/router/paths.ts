@@ -1,6 +1,8 @@
+
 export const ROUTES = {
   HOME: "/",
   SEARCH: "/search",
+  TEACHERS: "/teachers",
   CATEGORIES: "/categories",
   CATEGORY_DETAIL: "/categories/:slug",
   TEACHER_PROFILE: "/teachers/:id",

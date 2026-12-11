@@ -1,0 +1,300 @@
+
+.teacher-profile-reviews {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  direction: rtl;
+  margin-top: 10px;
+}
+
+/* عنوان بخش */
+.teacher-profile-reviews__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.teacher-profile-reviews__title {
+  margin: 0 !important;
+  color: var(--app-text) !important;
+  font-size: 15px !important;
+  font-weight: 800 !important;
+  line-height: 1.8 !important;
+}
+
+.teacher-profile-reviews__subtitle {
+  display: block;
+  margin-top: 3px;
+  color: var(--app-text-secondary);
+  font-size: 10px;
+}
+
+/* کارت خلاصه امتیازها */
+.teacher-profile-reviews__summary.ant-card {
+  width: 100%;
+  border: 1px solid var(--app-border);
+  border-radius: 15px;
+  background: var(--app-surface);
+  box-shadow: none;
+}
+
+.teacher-profile-reviews__summary .ant-card-body {
+  padding: 14px;
+}
+
+.teacher-profile-reviews__summary-main {
+  display: grid;
+  grid-template-columns: 105px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+}
+
+/* میانگین امتیاز */
+.teacher-profile-reviews__average {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 0;
+  padding-left: 12px;
+  border-left: 1px solid var(--app-border);
+}
+
+.teacher-profile-reviews__average > strong {
+  color: var(--app-text);
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.teacher-profile-reviews__average .ant-rate {
+  font-size: 12px;
+  line-height: 1;
+}
+
+.teacher-profile-reviews__average-caption {
+  color: var(--app-text-secondary);
+  font-size: 9px;
+  text-align: center;
+}
+
+/* نمودار توزیع امتیاز */
+.teacher-profile-reviews__distribution {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.teacher-profile-reviews__distribution-row {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) 17px;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.teacher-profile-reviews__star-label {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--app-text-secondary);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.teacher-profile-reviews__star-label .anticon {
+  color: var(--app-warning);
+  font-size: 9px;
+}
+
+.teacher-profile-reviews__distribution-row .ant-progress {
+  margin: 0;
+  line-height: 1;
+}
+
+.teacher-profile-reviews__distribution-row .ant-progress-inner {
+  background: var(--app-surface-secondary);
+}
+
+.teacher-profile-reviews__distribution-row .ant-progress-bg {
+  border-radius: 10px;
+}
+
+.teacher-profile-reviews__distribution-count {
+  color: var(--app-text-secondary);
+  font-size: 9px;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+/* عنوان فهرست نظرات */
+.teacher-profile-reviews__list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 3px;
+}
+
+.teacher-profile-reviews__list-heading .ant-typography {
+  color: var(--app-text);
+  font-size: 12px;
+}
+
+.teacher-profile-reviews__list-count {
+  color: var(--app-text-secondary) !important;
+  font-size: 10px !important;
+}
+
+/* اسلایدر */
+.teacher-profile-reviews__slider {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  direction: rtl;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-inline: contain;
+}
+
+.teacher-profile-reviews__slider::-webkit-scrollbar {
+  display: none;
+}
+
+.teacher-profile-reviews__track {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 10px;
+  width: max-content;
+  padding-bottom: 3px;
+}
+
+/* کارت هر نظر */
+.teacher-profile-reviews__card.ant-card {
+  width: 270px;
+  min-width: 270px;
+  border: 1px solid var(--app-border);
+  border-radius: 15px;
+  background: var(--app-surface);
+  box-shadow: none;
+  scroll-snap-align: start;
+}
+
+.teacher-profile-reviews__card .ant-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  min-height: 132px;
+  padding: 13px;
+}
+
+/* سربرگ کارت نظر */
+.teacher-profile-reviews__card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.teacher-profile-reviews__user {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.teacher-profile-reviews__user .ant-avatar {
+  flex-shrink: 0;
+  background: var(--app-primary-soft);
+  color: var(--app-primary);
+}
+
+.teacher-profile-reviews__user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.teacher-profile-reviews__user-info .ant-typography {
+  overflow: hidden;
+  color: var(--app-text);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.teacher-profile-reviews__date {
+  color: var(--app-text-secondary) !important;
+  font-size: 9px !important;
+}
+
+.teacher-profile-reviews__review-rating {
+  flex-shrink: 0;
+  direction: ltr;
+}
+
+.teacher-profile-reviews__stars {
+  font-size: 10px;
+}
+
+/* متن نظر */
+.teacher-profile-reviews__comment {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0 !important;
+  color: var(--app-text-secondary) !important;
+  font-size: 11px;
+  line-height: 2;
+  text-align: right;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+/* حالت بدون نظر */
+.teacher-profile-reviews__empty.ant-card {
+  border: 1px solid var(--app-border);
+  border-radius: 15px;
+  background: var(--app-surface);
+}
+
+.teacher-profile-reviews__empty .ant-card-body {
+  padding: 22px 12px;
+}
+
+.teacher-profile-reviews__empty .ant-empty-description {
+  color: var(--app-text-secondary);
+  font-size: 11px;
+}
+
+/* موبایل کوچک */
+@media (max-width: 360px) {
+  .teacher-profile-reviews__summary .ant-card-body {
+    padding: 11px;
+  }
+
+  .teacher-profile-reviews__summary-main {
+    grid-template-columns: 90px minmax(0, 1fr);
+    gap: 11px;
+  }
+
+  .teacher-profile-reviews__average > strong {
+    font-size: 26px;
+  }
+
+  .teacher-profile-reviews__card.ant-card {
+    width: 245px;
+    min-width: 245px;
+  }
+}

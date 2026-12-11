@@ -1,183 +1,65 @@
 
 .teacher-profile-header {
   width: 100%;
-  overflow: hidden;
-  border: 1px solid var(--app-card-border);
-  border-radius: var(--app-radius-xl);
-  background: var(--app-card-bg);
-  color: var(--app-text);
-  box-shadow: var(--app-shadow-sm);
-}
-
-/* کاور سبز */
-
-.teacher-profile-header__cover {
-  position: relative;
-  height: 80px;
-  background: linear-gradient(
-    110deg,
-    var(--app-primary-active),
-    var(--app-primary)
-  );
-}
-
-.teacher-profile-header__verified {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  margin: 0;
-  padding: 5px 9px;
-  border: none;
-  border-radius: 20px;
-  background: rgb(255 255 255 / 15%);
-  color: #fff;
-  font-family: inherit;
-  font-size: 9px;
-}
-
-/* محتوای کارت */
-
-.teacher-profile-header__body {
-  padding: 0 14px 14px;
-}
-
-.teacher-profile-header__identity {
-  display: flex;
-  align-items: flex-end;
-  gap: 12px;
-  margin-top: -38px;
-}
-
-.teacher-profile-header__avatar.ant-avatar {
-  flex-shrink: 0;
-  border: 3px solid var(--app-card-bg);
-  border-radius: var(--app-radius-lg);
-  background: var(--app-primary-soft);
-  color: var(--app-primary);
-  font-size: 28px;
-  box-shadow: var(--app-shadow-sm);
-}
-
-.teacher-profile-header__name {
-  min-width: 0;
-  padding-bottom: 5px;
-}
-
-.teacher-profile-header__name h4.ant-typography {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 0 0 5px;
-  color: var(--app-text);
-  font-size: 15px;
-  font-weight: 800;
-}
-
-.teacher-profile-header__check {
-  color: var(--app-primary);
-  font-size: 15px;
-}
-
-.teacher-profile-header__skill.ant-typography {
-  color: var(--app-primary);
-  font-size: 11px;
-}
-
-/* امتیاز و نظرات */
-
-.teacher-profile-header__summary {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 9px;
-  margin-top: 15px;
-}
-
-.teacher-profile-header__rating {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 9px;
-  border-radius: 20px;
-  background: var(--app-primary-soft);
-}
-
-.teacher-profile-header__rating .ant-rate {
-  color: var(--app-warning);
-  font-size: 11px;
-}
-
-.teacher-profile-header__rating .ant-typography {
-  color: var(--app-text);
-  font-size: 10px;
-  font-weight: 700;
-}
-
-.teacher-profile-header__reviews.ant-typography {
-  padding: 5px 9px;
-  border-radius: 20px;
-  background: var(--app-surface-secondary);
-  color: var(--app-text-secondary);
-  font-size: 10px;
-}
-
-/* آمار */
-
-.teacher-profile-header__stats {
-  display: flex;
+  min-height: 58px;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 40px;
   align-items: center;
   gap: 8px;
-  margin-top: 12px;
-}
+  padding: 8px 16px;
 
-.teacher-profile-header__stat {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  min-width: 0;
-  padding: 7px 9px;
-  border-radius: var(--app-radius-md);
-  background: var(--app-surface-secondary);
-}
-
-.teacher-profile-header__stat .anticon {
-  color: var(--app-primary);
-  font-size: 12px;
-}
-
-.teacher-profile-header__stat .ant-typography {
-  color: var(--app-text-secondary);
-  font-size: 9px;
-}
-
-.teacher-profile-header__stat .ant-typography:nth-of-type(1) {
+  background: var(--app-surface);
+  border-bottom: 1px solid var(--app-border);
   color: var(--app-text);
+}
+
+.teacher-profile-header__back {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+
+  border: 1px solid var(--app-border);
+  border-radius: 11px;
+  background: var(--app-surface-secondary);
+  color: var(--app-text);
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.teacher-profile-header__back:hover {
+  background: var(--app-primary-soft);
+  border-color: var(--app-primary);
+  color: var(--app-primary);
+}
+
+.teacher-profile-header__title {
+  min-width: 0;
+  text-align: center;
+}
+
+.teacher-profile-header__title .ant-typography {
+  margin: 0;
+  color: var(--app-text);
+  font-size: 14px;
   font-weight: 700;
 }
 
-/* نمایشگرهای کوچک */
+.teacher-profile-header__report.ant-btn {
+  width: 36px;
+  height: 36px;
+  justify-self: end;
+  color: var(--app-text-secondary);
+  border-radius: 10px;
+}
 
-@media (max-width: 360px) {
-  .teacher-profile-header__body {
-    padding-inline: 10px;
-  }
+.teacher-profile-header__report.ant-btn:hover {
+  color: var(--app-error);
+  background: var(--app-error-soft);
+}
 
-  .teacher-profile-header__avatar.ant-avatar {
-    width: 84px;
-    height: 84px;
-    line-height: 78px;
-  }
-
-  .teacher-profile-header__stats {
-    gap: 5px;
-  }
-
-  .teacher-profile-header__stat {
-    gap: 4px;
-    padding-inline: 6px;
-  }
+.teacher-profile-header button:focus-visible {
+  outline: 2px solid var(--app-primary);
+  outline-offset: 3px;
 }

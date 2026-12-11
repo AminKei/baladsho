@@ -1,0 +1,207 @@
+
+.teacher-profile-info.ant-card {
+  width: 100%;
+  overflow: hidden;
+  direction: rtl;
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 17px;
+  box-shadow: none;
+}
+
+/* نوار بالایی */
+.teacher-profile-info__cover {
+  position: relative;
+  height: 80px;
+  background: linear-gradient(
+    110deg,
+    color-mix(in srgb, var(--app-primary) 75%, var(--app-text)),
+    var(--app-primary)
+  );
+}
+
+/* نشان تأیید هویت */
+.teacher-profile-info__verified-badge.ant-tag {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 5px 10px;
+  color: #fff;
+  background: rgb(255 255 255 / 16%);
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 20px;
+  font-size: 9px;
+}
+
+.teacher-profile-info__verified-badge .anticon {
+  font-size: 11px;
+}
+
+/* بدنه کارت */
+.teacher-profile-info__body {
+  position: relative;
+  padding: 0 15px 13px;
+}
+
+/* اطلاعات هویتی */
+.teacher-profile-info__identity {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: right;
+}
+
+/* تصویر مدرس */
+.teacher-profile-info__avatar.ant-avatar {
+  position: relative;
+  flex-shrink: 0;
+  width: 96px;
+  height: 96px;
+  margin-top: -38px;
+  margin-right: 0;
+  border: 3px solid var(--app-surface);
+  border-radius: 18px;
+  background: var(--app-surface-secondary);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 7%);
+}
+
+/* نام و تخصص */
+.teacher-profile-info__details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  margin-top: 7px;
+}
+
+.teacher-profile-info__name-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.teacher-profile-info__name {
+  margin: 0;
+  color: var(--app-text);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.8;
+}
+
+.teacher-profile-info__verified {
+  color: var(--app-primary);
+  font-size: 14px;
+}
+
+.teacher-profile-info__skill {
+  color: var(--app-primary);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* معرفی مدرس */
+.teacher-profile-info__introduction {
+  width: 100%;
+  margin: 10px 0 0;
+  color: var(--app-text-secondary);
+  font-size: 10px;
+  line-height: 2;
+  text-align: right;
+}
+
+/* آمار داخل کارت */
+.teacher-profile-info__stats {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.teacher-profile-info__stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 26px;
+  padding: 5px 9px;
+  color: var(--app-text-secondary);
+  background: var(--app-surface-secondary);
+  border-radius: 20px;
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.teacher-profile-info__stat .anticon {
+  font-size: 11px;
+}
+
+.teacher-profile-info__stat--primary {
+  color: var(--app-primary);
+  background: var(--app-primary-soft);
+}
+
+/* قیمت و زمان پاسخ‌گویی */
+.teacher-profile-info__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 13px;
+  padding-top: 11px;
+  border-top: 1px dashed var(--app-border);
+}
+
+.teacher-profile-info__price,
+.teacher-profile-info__response {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.teacher-profile-info__price-label,
+.teacher-profile-info__response-label {
+  color: var(--app-text-secondary);
+  font-size: 9px;
+}
+
+.teacher-profile-info__price strong,
+.teacher-profile-info__response strong {
+  color: var(--app-text);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.8;
+}
+
+.teacher-profile-info__response {
+  text-align: left;
+}
+
+/* موبایل کوچک */
+@media (max-width: 360px) {
+  .teacher-profile-info__body {
+    padding-right: 11px;
+    padding-left: 11px;
+  }
+
+  .teacher-profile-info__avatar.ant-avatar {
+    width: 88px;
+    height: 88px;
+  }
+
+  .teacher-profile-info__footer {
+    gap: 8px;
+  }
+
+  .teacher-profile-info__price strong,
+  .teacher-profile-info__response strong {
+    font-size: 10px;
+  }
+}

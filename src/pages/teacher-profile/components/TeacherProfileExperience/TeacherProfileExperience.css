@@ -1,0 +1,85 @@
+
+.teacher-profile-experience.ant-card {
+  width: 100%;
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 15px;
+  box-shadow: none;
+}
+
+.teacher-profile-experience .ant-card-body {
+  padding: 15px;
+}
+
+.teacher-profile-experience__title {
+  margin: 0 0 18px;
+  color: var(--app-text);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.teacher-profile-experience__timeline.ant-timeline {
+  margin: 0;
+  padding: 0;
+}
+
+.teacher-profile-experience__timeline .ant-timeline-item {
+  padding-bottom: 19px;
+}
+
+.teacher-profile-experience__timeline .ant-timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.teacher-profile-experience__timeline .ant-timeline-item-tail {
+  inset-inline-start: 4px;
+  border-inline-start: 1px dashed var(--app-border);
+}
+
+.teacher-profile-experience__timeline .ant-timeline-item-head {
+  width: 9px;
+  height: 9px;
+  margin-inline-start: 0;
+  border: 2px solid var(--app-primary);
+  background: var(--app-primary);
+}
+
+.teacher-profile-experience__timeline .ant-timeline-item-content {
+  inset-block-start: -5px;
+  margin-inline-start: 22px;
+}
+
+.teacher-profile-experience__item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.teacher-profile-experience__role {
+  color: var(--app-text);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.teacher-profile-experience__organization {
+  color: var(--app-text-secondary);
+  font-size: 10px;
+}
+
+.teacher-profile-experience__period {
+  color: var(--app-text-secondary);
+  font-size: 9px;
+}
+
+.teacher-profile-experience__description {
+  margin: 2px 0 0;
+  color: var(--app-text-secondary);
+  font-size: 10px;
+  line-height: 2;
+  text-align: justify;
+}
+
+.teacher-profile-experience .ant-empty-description {
+  color: var(--app-text-secondary);
+  font-size: 11px;
+}

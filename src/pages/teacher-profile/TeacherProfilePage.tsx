@@ -1,49 +1,99 @@
-// import TeacherProfileHeader from "./components/TeacherProfileHeader/TeacherProfileHeader";
-import { teacherProfile } from "./teacher-profile.data";
+
+import { useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+
+import TeacherProfileHeader from "./components/TeacherProfileHeader/TeacherProfileHeader";
+import TeacherProfileInfo from "./components/TeacherProfileInfo/TeacherProfileInfo";
+import TeacherProfileAbout from "./components/TeacherProfileAbout/TeacherProfileAbout";
+import TeacherProfileTeachingInfo from "./components/TeacherProfileTeachingInfo/TeacherProfileTeachingInfo";
+import TeacherProfileReviews from "./components/TeacherProfileReviews/TeacherProfileReviews";
+import TeacherProfileContact from "./components/TeacherProfileContact/TeacherProfileContact";
+import TeacherReportModal, {
+  type TeacherReportPayload,
+} from "./components/TeacherReportModal/TeacherReportModal";
+
+import { teacherProfileData } from "./teacher-profile.data";
 
 import "./TeacherProfilePage.css";
+import TeacherProfileDocuments from "./components/TeacherProfileDocuments.tsx/TeacherProfileDocuments";
 
 function TeacherProfilePage() {
-  const teacher = teacherProfile;
+  const navigate = useNavigate();
+  const { id } = useParams();
+
+  const [isFavorite, setIsFavorite] = useState(false);
+  const [isReportOpen, setIsReportOpen] = useState(false);
+
+  // اطلاعات آزمایشی مدرس؛ بعداً از API دریافت می‌شود.
+  const teacher =
+    teacherProfileData.id === id
+      ? teacherProfileData
+      : teacherProfileData;
+
+  const handleBack = () => {
+    navigate(-1);
+  };
+
+  const handleReport = () => {
+    setIsReportOpen(true);
+  };
+
+  const handleCloseReport = () => {
+    setIsReportOpen(false);
+  };
+
+  const handleReportSubmit = (payload: TeacherReportPayload) => {
+    // فعلاً فقط برای تست؛ پس از آماده‌شدن بک‌اند به API متصل می‌شود.
+    console.log("Teacher report:", {
+      teacherId: teacher.id,
+      ...payload,
+    });
+
+    setIsReportOpen(false);
+  };
+
+  const handleFavorite = () => {
+    setIsFavorite((prev) => !prev);
+  };
 
   return (
-    <main className="teacher-profile-page" dir="rtl">
+    <div className="teacher-profile-page" dir="rtl">
+      <TeacherProfileHeader
+        onBack={handleBack}
+        onReport={handleReport}
+      />
+
       <div className="teacher-profile-page__content">
-        {/* اطلاعات اصلی مدرس */}
-        <section className="teacher-profile-page__section">
-          {/* <TeacherProfileHeader teacher={teacher} /> */}
-        </section>
-        {/* شرایط و اطلاعات تدریس */}
-        <section className="teacher-profile-page__section">
-          {/* TeacherConditions */}
-        </section>
+        <TeacherProfileInfo teacher={teacher} />
 
-        {/* درباره مدرس */}
-        <section className="teacher-profile-page__section">
-          {/* TeacherAbout */}
-        </section>
+        <TeacherProfileTeachingInfo teacher={teacher} />
 
-        {/* سوابق تدریس و حرفه‌ای */}
-        <section className="teacher-profile-page__section">
-          {/* TeacherExperience */}
-        </section>
+        <TeacherProfileAbout teacher={teacher} />
 
-        {/* مدارک و تأییدیه‌ها */}
-        <section className="teacher-profile-page__section">
-          {/* TeacherCertificates */}
-        </section>
+        <TeacherProfileDocuments
+          documents={teacher.documents}
+        />
 
-        {/* نظرات هنرجویان */}
-        <section className="teacher-profile-page__section">
-          {/* TeacherReviews */}
-        </section>
+        <TeacherProfileReviews
+          reviews={teacher.reviews}
+          rating={teacher.rating}
+          reviewsCount={teacher.reviewsCount}
+        />
+
+        <TeacherProfileContact
+          phoneNumber={teacher.phoneNumber}
+          isFavorite={isFavorite}
+          onReport={handleReport}
+          onFavorite={handleFavorite}
+        />
       </div>
 
-      {/* نوار ثابت پایین صفحه */}
-      <div className="teacher-profile-page__actions">
-        {/* TeacherProfileActions */}
-      </div>
-    </main>
+      <TeacherReportModal
+        open={isReportOpen}
+        onClose={handleCloseReport}
+        onSubmit={handleReportSubmit}
+      />
+    </div>
   );
 }
 

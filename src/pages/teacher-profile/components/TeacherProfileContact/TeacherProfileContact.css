@@ -1,0 +1,147 @@
+
+.teacher-profile-contact {
+  position: fixed;
+  z-index: 100;
+  bottom: 0;
+  left: 50%;
+  width: min(100%, 430px);
+  transform: translateX(-50%);
+  padding: 18px 16px calc(12px + env(safe-area-inset-bottom));
+  background: var(--app-surface);
+  border-top: 1px solid var(--app-border);
+  box-shadow: 0 -4px 20px rgb(0 0 0 / 6%);
+  
+}
+.teacher-profile-contact__inner {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  direction: rtl;
+}
+
+.teacher-profile-contact__actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+  order: 0;
+}
+
+.teacher-profile-contact__main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  order: 1;
+}
+
+.teacher-profile-contact__button {
+  width: 100%;
+  height: 44px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--app-primary);
+  box-shadow: none;
+}
+
+.teacher-profile-contact__icon-button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 44px;
+  padding: 0;
+  border-color: var(--app-border);
+  color: var(--app-text-secondary);
+  background: var(--app-surface);
+  border-radius: 12px;
+}
+
+.teacher-profile-contact__icon-button .anticon {
+  font-size: 17px;
+}
+
+.teacher-profile-contact__icon-button:has(.anticon-heart) {
+  color: var(--app-error);
+}
+
+.teacher-profile-contact__main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.teacher-profile-contact__button {
+  height: 44px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--app-primary);
+  box-shadow: none;
+}
+
+.teacher-profile-contact__button:hover {
+  background: var(--app-primary);
+  opacity: 0.9;
+}
+
+.teacher-profile-contact__hint {
+  color: var(--app-text-secondary);
+  font-size: 10px;
+  text-align: center;
+}
+
+.teacher-profile-contact__phone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  background: var(--app-primary-soft);
+  color: var(--app-primary);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.teacher-profile-contact__phone:hover {
+  color: var(--app-primary);
+  opacity: 0.85;
+}
+
+.teacher-profile-contact__phone .anticon {
+  font-size: 17px;
+}
+
+@media (max-width: 350px) {
+  .teacher-profile-contact {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .teacher-profile-contact__inner {
+    gap: 8px;
+  }
+
+  .teacher-profile-contact__actions {
+    gap: 5px;
+  }
+
+  .teacher-profile-contact__icon-button {
+    width: 38px;
+    height: 40px;
+  }
+
+  .teacher-profile-contact__button {
+    font-size: 11px;
+  }
+}

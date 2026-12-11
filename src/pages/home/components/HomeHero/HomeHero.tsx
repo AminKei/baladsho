@@ -67,11 +67,9 @@ function HomeHero() {
 
           <Button
             type="primary"
-            icon={<SearchOutlined />}
             className="home-hero__search-button"
             onClick={() => handleSearch()}
-            aria-label={dictionary.common.search}
-          />
+          >{dictionary.common.viewAllTeacher}</Button>
         </div>
 
         <div className="home-hero__suggestions">

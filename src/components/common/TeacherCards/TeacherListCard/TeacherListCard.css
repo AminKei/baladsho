@@ -13,7 +13,6 @@
   border: 1px solid var(--app-card-border);
   border-radius: var(--app-radius-lg);
 
-  box-shadow: var(--app-shadow-sm);
 
   cursor: pointer;
   transition:
@@ -24,7 +23,6 @@
 
 .teacher-list-card:hover {
   border-color: var(--app-primary);
-  box-shadow: var(--app-shadow-md);
 }
 
 .teacher-list-card:active {

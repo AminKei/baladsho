@@ -1,0 +1,164 @@
+
+.teacher-profile-similar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+
+.teacher-profile-similar__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.teacher-profile-similar__header > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.teacher-profile-similar__title {
+  color: var(--app-text);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.teacher-profile-similar__subtitle {
+  color: var(--app-text-secondary);
+  font-size: 11px;
+}
+
+.teacher-profile-similar__slider {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  direction: rtl;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.teacher-profile-similar__slider::-webkit-scrollbar {
+  display: none;
+}
+
+.teacher-profile-similar__track {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  width: max-content;
+  padding-bottom: 3px;
+}
+
+.teacher-profile-similar__card {
+  width: 255px;
+  min-width: 255px;
+  border: 1px solid var(--app-border) !important;
+  border-radius: 16px !important;
+  background: var(--app-surface) !important;
+  scroll-snap-align: start;
+}
+
+.teacher-profile-similar__card .ant-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 14px !important;
+}
+
+.teacher-profile-similar__top {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.teacher-profile-similar__identity {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.teacher-profile-similar__name {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.teacher-profile-similar__name .ant-typography {
+  overflow: hidden;
+  color: var(--app-text);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.teacher-profile-similar__verified {
+  flex-shrink: 0;
+  color: var(--app-primary);
+  font-size: 13px;
+}
+
+.teacher-profile-similar__skill {
+  overflow: hidden;
+  color: var(--app-text-secondary);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.teacher-profile-similar__rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  direction: ltr;
+}
+
+.teacher-profile-similar__rating .ant-rate {
+  font-size: 12px;
+}
+
+.teacher-profile-similar__rating > .ant-typography {
+  color: var(--app-text);
+  font-size: 11px;
+}
+
+.teacher-profile-similar__reviews {
+  color: var(--app-text-secondary) !important;
+}
+
+.teacher-profile-similar__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.teacher-profile-similar__footer .ant-tag {
+  margin: 0;
+  border-color: var(--app-border);
+  border-radius: 8px;
+  background: var(--app-surface-secondary);
+  color: var(--app-text-secondary);
+  font-size: 10px;
+}
+
+.teacher-profile-similar__city {
+  overflow: hidden;
+  color: var(--app-text-secondary);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 360px) {
+  .teacher-profile-similar__card {
+    width: 235px;
+    min-width: 235px;
+  }
+}

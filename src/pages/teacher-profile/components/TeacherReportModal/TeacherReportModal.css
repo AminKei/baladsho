@@ -1,0 +1,250 @@
+
+.teacher-report-modal__overlay {
+  position: fixed;
+  z-index: 1200;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: min(100%, 430px);
+  height: 100dvh;
+  margin-inline: auto;
+  background: rgb(0 0 0 / 42%);
+  direction: rtl;
+}
+
+.teacher-report-modal {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: 85dvh;
+  padding: 10px 15px calc(15px + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  background: var(--app-surface);
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -5px 25px rgb(0 0 0 / 10%);
+  animation: teacher-report-modal-enter 220ms ease-out;
+}
+
+@keyframes teacher-report-modal-enter {
+  from {
+    transform: translateY(35px);
+    opacity: 0.7;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* دستگیره بالای پنجره */
+.teacher-report-modal__handle {
+  flex-shrink: 0;
+  width: 40px;
+  height: 4px;
+  margin: 0 auto 13px;
+  background: var(--app-border);
+  border-radius: 10px;
+}
+
+/* سربرگ */
+.teacher-report-modal__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 17px;
+}
+
+.teacher-report-modal__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.teacher-report-modal__title {
+  margin: 0 !important;
+  color: var(--app-text) !important;
+  font-size: 15px !important;
+  font-weight: 800 !important;
+}
+
+.teacher-report-modal__subtitle {
+  color: var(--app-text-secondary);
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+.teacher-report-modal__close {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  color: var(--app-text-secondary);
+  background: var(--app-surface-secondary);
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* محتوای پنجره */
+.teacher-report-modal__content {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.teacher-report-modal__reasons {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: 100%;
+}
+
+.teacher-report-modal__reason.ant-radio-wrapper {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 37px;
+  margin: 0;
+  padding: 8px 11px;
+  color: var(--app-text);
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 10px;
+  font-size: 10px;
+  line-height: 1.8;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+
+.teacher-report-modal__reason.ant-radio-wrapper:hover {
+  border-color: var(--app-primary);
+}
+
+.teacher-report-modal__reason .ant-radio {
+  order: 1;
+  margin-inline-start: auto;
+}
+
+.teacher-report-modal__reason .ant-radio + span {
+  padding-inline-start: 0;
+}
+
+.teacher-report-modal__reason.ant-radio-wrapper-checked {
+  color: var(--app-primary);
+  background: var(--app-primary-soft);
+  border-color: var(--app-primary);
+}
+
+/* توضیحات تکمیلی */
+.teacher-report-modal__description {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.teacher-report-modal__description-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.teacher-report-modal__description-header .ant-typography {
+  color: var(--app-text);
+  font-size: 11px;
+}
+
+.teacher-report-modal__optional {
+  color: var(--app-text-secondary) !important;
+  font-size: 9px !important;
+}
+
+.teacher-report-modal__textarea.ant-input {
+  width: 100%;
+  min-height: 104px;
+  padding: 11px;
+  color: var(--app-text);
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 13px;
+  font-size: 11px;
+  line-height: 2;
+  resize: none;
+  box-shadow: none;
+}
+
+.teacher-report-modal__textarea.ant-input::placeholder {
+  color: var(--app-text-secondary);
+}
+
+.teacher-report-modal__textarea.ant-input:hover,
+.teacher-report-modal__textarea.ant-input:focus {
+  border-color: var(--app-primary);
+  box-shadow: none;
+}
+
+.teacher-report-modal__counter {
+  color: var(--app-text-secondary);
+  font-size: 9px;
+  text-align: left;
+}
+
+/* دکمه‌ها */
+.teacher-report-modal__footer {
+  display: flex;
+  flex-direction: row;
+  gap: 9px;
+  margin-top: 17px;
+}
+
+.teacher-report-modal__footer .ant-btn {
+  flex: 1;
+  height: 40px;
+  border-radius: 11px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.teacher-report-modal__submit.ant-btn-primary {
+  color: #fff;
+  background: var(--app-primary);
+  border-color: var(--app-primary);
+  box-shadow: none;
+}
+
+.teacher-report-modal__submit.ant-btn-primary:disabled {
+  color: #fff;
+  background: var(--app-primary);
+  border-color: var(--app-primary);
+  opacity: 0.48;
+}
+
+.teacher-report-modal__cancel {
+  color: var(--app-text-secondary);
+  background: var(--app-surface);
+  border-color: var(--app-border);
+}
+
+/* صفحه‌های کوتاه */
+@media (max-height: 650px) {
+  .teacher-report-modal {
+    max-height: 92dvh;
+  }
+
+  .teacher-report-modal__textarea.ant-input {
+    min-height: 75px;
+  }
+
+  .teacher-report-modal__header {
+    margin-bottom: 10px;
+  }
+
+  .teacher-report-modal__content {
+    gap: 10px;
+  }
+}

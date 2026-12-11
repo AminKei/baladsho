@@ -1,12 +1,243 @@
-// const teacher = [
-//     teacherProfile: {
-//       header: {
-//         verified: "هویت تأیید شده",
-//         reviews: "نظر",
-//         profileViews: "بازدید پروفایل",
-//         searchAppearances: "نمایش در جستجو",
-//       }
-//     }
+const teacher = {
+  // احراز هویت مدرس
+  auth: {
+    loginTitle: "ورود مدرس",
+    loginDescription: "برای ورود به حساب مدرس خود شماره موبایلت را وارد کن.",
+    registerTitle: "ثبت‌نام مدرس",
+    registerDescription: "برای شروع فعالیت آموزشی، اطلاعات خود را وارد کن.",
+    phoneNumber: "شماره موبایل",
+    phonePlaceholder: "مثلاً 09123456789",
+    sendCode: "دریافت کد تأیید",
+    verifyTitle: "تأیید شماره موبایل",
+    verifyDescription: "کد ارسال‌شده به شماره موبایل خود را وارد کن.",
+    verificationCode: "کد تأیید",
+    verify: "تأیید و ادامه",
+    resendCode: "ارسال مجدد کد",
+    changePhone: "تغییر شماره موبایل",
+    loginSuccess: "ورود با موفقیت انجام شد.",
+    registerSuccess: "ثبت‌نام با موفقیت انجام شد.",
+  },
 
-// ]
-// export default teacher
+  // ثبت‌نام و تکمیل اطلاعات
+  registration: {
+    title: "تکمیل اطلاعات مدرس",
+    personalInfo: "اطلاعات شخصی",
+    firstName: "نام",
+    lastName: "نام خانوادگی",
+    profileImage: "تصویر پروفایل",
+    professionalInfo: "اطلاعات تخصصی",
+    category: "دسته‌بندی اصلی",
+    skill: "مهارت تخصصی",
+    experience: "سابقه تدریس",
+    experiencePlaceholder: "تعداد سال سابقه",
+    introduction: "معرفی کوتاه",
+    introductionPlaceholder: "خودت و زمینه فعالیتت را معرفی کن.",
+    about: "درباره من",
+    aboutPlaceholder: "توضیحات کامل‌تری درباره سوابق و روش تدریست بنویس.",
+    education: "تحصیلات",
+    specialties: "تخصص‌ها",
+    teachingMode: "شیوه تدریس",
+    online: "آنلاین",
+    inPerson: "حضوری",
+    both: "آنلاین و حضوری",
+    location: "محدوده فعالیت",
+    city: "شهر",
+    address: "آدرس",
+    instituteName: "نام آموزشگاه",
+    contactInfo: "اطلاعات تماس",
+    phoneNumber: "شماره تماس",
+    documents: "مدارک و مستندات",
+    submit: "ثبت اطلاعات و ارسال برای بررسی",
+    submitSuccess: "اطلاعات شما با موفقیت ثبت شد.",
+    required: "تکمیل این فیلد الزامی است.",
+  },
+
+  // وضعیت ثبت‌نام
+  registrationResult: {
+    title: "وضعیت ثبت‌نام",
+    pendingTitle: "اطلاعات شما در حال بررسی است",
+    pendingDescription:
+      "پس از بررسی اطلاعات، نتیجه از طریق پیامک به شما اطلاع داده می‌شود.",
+    approvedTitle: "حساب مدرس شما تأیید شد",
+    approvedDescription: "اکنون می‌توانید فعالیت خود را در بلدشو آغاز کنید.",
+    rejectedTitle: "درخواست شما تأیید نشد",
+    rejectedDescription: "لطفاً اطلاعات خود را بررسی و اصلاح کنید.",
+    backToDashboard: "ورود به پنل مدرس",
+    editInformation: "ویرایش اطلاعات",
+  },
+
+  // پروفایل عمومی مدرس
+  profile: {
+    averageRating: "میانگین امتیاز",
+    reviewsListTitle: "دیدگاه هنرجویان",
+    verifiedIdentity: "هویت تأیید شده",
+    similarTeachers: "مدرس‌های مشابه",
+    similarTeachersDescription: "مدرس‌های دیگری که ممکن است بپسندید",
+    reviewsTitle: "نظرات هنرجویان",
+    favorite: "افزودن به علاقه‌مندی‌ها",
+    report: "گزارش مدرس",
+    showPhone: "نمایش شماره تماس",
+    loginToShowPhone: "برای دیدن شماره ابتدا وارد شوید",
+    loginRequiredForPhone:
+      "برای مشاهده اطلاعات تماس، ابتدا وارد حساب کاربری شوید",
+    pageTitle: "پروفایل مدرس",
+    verified: "مدرس تأیید شده",
+    unverified: "مدرس تأیید نشده",
+    popular: "مدرس محبوب",
+    experience: "سال سابقه تدریس",
+    professionalHistory: "سوابق تدریس و حرفه‌ای",
+    noExperience: "سابقه‌ای ثبت نشده است",
+    online: "تدریس آنلاین",
+    inPerson: "تدریس حضوری",
+    both: "تدریس آنلاین و حضوری",
+    about: "درباره مدرس",
+    education: "تحصیلات",
+    specialties: "تخصص‌ها و مهارت‌ها",
+    teachingMethod: "شیوه تدریس",
+    contact: "اطلاعات تماس",
+    hidePhone: "مخفی کردن شماره تماس",
+    callTeacher: "تماس با مدرس",
+    price: "هزینه هر جلسه",
+    priceUnavailable: "هزینه اعلام نشده",
+    reviews: "نظرات هنرجویان",
+    reviewsCount: "نظر",
+    noReviews: "هنوز نظری برای این مدرس ثبت نشده است.",
+    noEducation: "اطلاعات تحصیلی ثبت نشده است.",
+    noSpecialties: "تخصصی ثبت نشده است.",
+    noIntroduction: "توضیحاتی برای این مدرس ثبت نشده است.",
+    reportSuccess: "گزارش شما ثبت شد.",
+    reportDescription:
+      "در صورت مشاهده تخلف یا اطلاعات نادرست، موضوع را گزارش کنید.",
+    reportReason: "دلیل گزارش",
+    reportPlaceholder: "دلیل گزارش خود را بنویسید.",
+    submitReport: "ارسال گزارش",
+    cancelReport: "انصراف",
+    contactDescription:
+      "برای ارتباط مستقیم با مدرس، شماره تماس او را مشاهده کنید.",
+    studentsCount: "هنرجو",
+    responseTime: "زمان پاسخ‌گویی",
+    teachingConditions: "شرایط و اطلاعات تدریس",
+    teachingLocation: "محدوده تدریس",
+    locationUnavailable: "محدوده ثبت نشده",
+    teachingModeDescription: "نحوه برگزاری کلاس‌ها",
+    locationDescription: "محل برگزاری کلاس حضوری",
+    viewsUnit: "بازدید",
+    viewsDescription: "تعداد بازدیدکنندگان پروفایل",
+    experienceUnit: "سال تجربه",
+    experienceDescription: "سابقه فعالیت آموزشی",
+    lastUpdated: "بر اساس آخرین به‌روزرسانی",
+    documentsTitle: "مدارک و تأییدیه‌ها",
+    documentsVerified: "بررسی‌شده",
+    documentsUnderReview: "در حال بررسی",
+    documentApproved: "مدرک تأیید شده",
+    documentPending: "مدرک در انتظار بررسی",
+    documentRejected: "مدرک رد شده",
+    noDocuments: "مدرکی ثبت نشده است",
+  },
+
+  // هدر پروفایل مدرس
+  header: {
+    verified: "هویت تأیید شده",
+    reviews: "نظر",
+    profileViews: "بازدید پروفایل",
+    searchAppearances: "نمایش در جستجو",
+  },
+
+  // پنل مدرس
+  dashboard: {
+    title: "پنل مدرس",
+    welcome: "خوش آمدید",
+    overview: "نمای کلی",
+    profileCompletion: "تکمیل پروفایل",
+    profileViews: "بازدید پروفایل",
+    searchAppearances: "نمایش در جستجو",
+    reviews: "نظرات",
+    verificationStatus: "وضعیت تأیید حساب",
+    pending: "در انتظار بررسی",
+    approved: "تأیید شده",
+    rejected: "رد شده",
+    suspended: "تعلیق شده",
+    completeProfile: "تکمیل پروفایل",
+    viewPublicProfile: "مشاهده پروفایل عمومی",
+  },
+
+  // مدیریت پروفایل
+  profileManagement: {
+    title: "مدیریت پروفایل",
+    edit: "ویرایش پروفایل",
+    save: "ذخیره تغییرات",
+    saveSuccess: "تغییرات با موفقیت ذخیره شد.",
+    cancel: "انصراف",
+    deleteImage: "حذف تصویر",
+    changeImage: "تغییر تصویر",
+    updateSuccess: "پروفایل با موفقیت به‌روزرسانی شد.",
+  },
+
+  // نظرات
+  reviews: {
+    title: "نظرات هنرجویان",
+    empty: "هنوز نظری برای شما ثبت نشده است.",
+    rating: "امتیاز",
+    comment: "متن نظر",
+    date: "تاریخ ثبت",
+    report: "گزارش نظر",
+  },
+
+  // مدارک
+  documents: {
+    title: "مدارک و مستندات",
+    upload: "بارگذاری مدرک",
+    uploadDescription:
+      "مدارک مرتبط با سوابق تحصیلی و تخصصی خود را بارگذاری کنید.",
+    fileName: "نام فایل",
+    fileType: "نوع فایل",
+    status: "وضعیت بررسی",
+    pending: "در انتظار بررسی",
+    approved: "تأیید شده",
+    rejected: "رد شده",
+    delete: "حذف مدرک",
+    uploadSuccess: "مدرک با موفقیت بارگذاری شد.",
+  },
+
+  // تنظیمات
+  settings: {
+    title: "تنظیمات حساب مدرس",
+    account: "اطلاعات حساب",
+    notifications: "اعلان‌ها",
+    smsNotifications: "دریافت اطلاع‌رسانی پیامکی",
+    privacy: "حریم خصوصی",
+    deleteAccount: "حذف حساب مدرس",
+    deleteAccountDescription:
+      "با حذف حساب، اطلاعات مربوط به حساب مدرس شما حذف خواهد شد.",
+    deleteAccountConfirm: "آیا از حذف حساب مدرس خود اطمینان دارید؟",
+    deleteAccountSuccess: "درخواست حذف حساب ثبت شد.",
+  },
+
+  // پیام‌ها و خطاها
+  messages: {
+    loading: "در حال دریافت اطلاعات مدرس...",
+    notFound: "مدرس موردنظر پیدا نشد.",
+    unavailable: "پروفایل این مدرس در حال حاضر در دسترس نیست.",
+    updateError: "ذخیره تغییرات با خطا مواجه شد.",
+    uploadError: "بارگذاری فایل انجام نشد.",
+    generalError: "مشکلی پیش آمده است. لطفاً دوباره تلاش کنید.",
+  },
+  reportModal: {
+    title: "گزارش پروفایل",
+    subtitle: "گزارش شما محرمانه بررسی می‌شود.",
+    close: "بستن پنجره گزارش",
+    incorrectInformation: "اطلاعات پروفایل نادرست است",
+    inappropriateContent: "محتوای نامناسب یا توهین‌آمیز",
+    differentConditions: "قیمت یا شرایط متفاوت از پروفایل",
+    unwantedContact: "مزاحمت یا تماس نامناسب",
+    other: "سایر موارد",
+    descriptionLabel: "توضیح تکمیلی",
+    optional: "(اختیاری)",
+    descriptionPlaceholder: "جزئیات بیشتری بنویسید تا سریع‌تر بررسی کنیم...",
+    characterCount: "از ۵۰۰",
+    submit: "ارسال گزارش",
+    cancel: "انصراف",
+  },
+};
+
+export default teacher;

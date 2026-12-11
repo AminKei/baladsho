@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import type { KeyboardEvent, MouseEvent } from "react";
+import { useNavigate } from "react-router-dom";
 import { Avatar } from "antd";
 import {
   CheckCircleFilled,
@@ -15,6 +16,7 @@ import {
 } from "@ant-design/icons";
 
 import type { TeacherCardData } from "@/features/teachers/types/teacher-card.types";
+import { ROUTES } from "@/app/router/paths";
 import { dictionary } from "@/dictionaries";
 
 import "./TeacherListCard.css";
@@ -32,6 +34,8 @@ function TeacherListCard({
   onFavoriteToggle,
   isFavorite = false,
 }: TeacherListCardProps) {
+  const navigate = useNavigate();
+
   const [internalFavorite, setInternalFavorite] = useState(isFavorite);
 
   const favorite = onFavoriteToggle ? isFavorite : internalFavorite;
@@ -56,12 +60,18 @@ function TeacherListCard({
   };
 
   const handleCardClick = () => {
-    onClick?.(teacher.id);
+    if (onClick) {
+      onClick(teacher.id);
+      return;
+    }
+
+    navigate(
+      ROUTES.TEACHER_PROFILE.replace(":id", teacher.id)
+    );
   };
 
   const handleCardKeyDown = (event: KeyboardEvent<HTMLElement>) => {
     if (
-      onClick &&
       (event.key === "Enter" || event.key === " ") &&
       event.target === event.currentTarget
     ) {
@@ -75,9 +85,9 @@ function TeacherListCard({
       className="teacher-list-card"
       onClick={handleCardClick}
       onKeyDown={handleCardKeyDown}
-      role={onClick ? "button" : undefined}
-      tabIndex={onClick ? 0 : undefined}
-      aria-label={onClick ? fullName : undefined}
+      role="button"
+      tabIndex={0}
+      aria-label={`${dictionary.teacher.profile.pageTitle} ${fullName}`}
       dir="rtl"
     >
       <div className="teacher-list-card__main">
