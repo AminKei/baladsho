@@ -2,7 +2,14 @@
 import { useState } from "react";
 import type { MouseEvent, KeyboardEvent } from "react";
 
-import { Avatar, Tooltip } from "antd";
+import {
+  Avatar,
+  Button,
+  Card,
+  Flex,
+  Tooltip,
+  Typography,
+} from "antd";
 
 import {
   HeartFilled,
@@ -18,6 +25,8 @@ import type { TeacherCardData } from "@/features/teachers/types/teacher-card.typ
 import { dictionary } from "@/dictionaries";
 
 import "./TeacherCard.css";
+
+const { Text } = Typography;
 
 interface TeacherCardProps {
   teacher: TeacherCardData;
@@ -36,18 +45,14 @@ function TeacherCard({
 }: TeacherCardProps) {
   const [internalFavorite, setInternalFavorite] = useState(isFavorite);
 
-  const favorite = onFavoriteToggle
-    ? isFavorite
-    : internalFavorite;
+  const favorite = onFavoriteToggle ? isFavorite : internalFavorite;
 
   const fullName = `${teacher.firstName} ${teacher.lastName}`;
 
   const rating = teacher.rating ?? 0;
   const reviewsCount = teacher.reviewsCount ?? 0;
 
-  const handleFavoriteClick = (
-    event: MouseEvent<HTMLButtonElement>,
-  ) => {
+  const handleFavoriteClick = (event: MouseEvent<HTMLElement>) => {
     event.stopPropagation();
 
     const nextValue = !favorite;
@@ -63,7 +68,7 @@ function TeacherCard({
     onClick?.(teacher.id);
   };
 
-  const handleKeyDown = (event: KeyboardEvent<HTMLElement>) => {
+  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.target !== event.currentTarget) return;
 
     if (event.key === "Enter" || event.key === " ") {
@@ -73,9 +78,10 @@ function TeacherCard({
   };
 
   return (
-    <article
+    <Card
       className="teacher-card"
-      onClick={handleCardClick}
+      hoverable={Boolean(onClick)}
+      onClick={onClick ? handleCardClick : undefined}
       onKeyDown={handleKeyDown}
       role={onClick ? "button" : undefined}
       tabIndex={onClick ? 0 : undefined}
@@ -86,8 +92,8 @@ function TeacherCard({
       }
       dir="rtl"
     >
-      <div className="teacher-card__header">
-        <div className="teacher-card__identity">
+      <Flex className="teacher-card__header" align="start" justify="between" gap={5}>
+        <Flex className="teacher-card__identity" align="center" gap={7}>
           <Avatar
             className="teacher-card__avatar"
             size={46}
@@ -95,85 +101,84 @@ function TeacherCard({
             icon={<UserOutlined />}
           />
 
-          <div className="teacher-card__name-wrapper">
-            <div className="teacher-card__name-row">
-              <span className="teacher-card__name">
+          <Flex className="teacher-card__name-wrapper" vertical gap={4}>
+            <Flex className="teacher-card__name-row" align="center" gap={4}>
+              <Text className="teacher-card__name" strong>
                 {fullName}
-              </span>
+              </Text>
 
               {teacher.isVerified && (
                 <Tooltip title={dictionary.home.topTeachers.verifiedTeacher}>
                   <CheckCircleFilled className="teacher-card__verified" />
                 </Tooltip>
               )}
-            </div>
+            </Flex>
 
-            <span className="teacher-card__skill">
+            <Text className="teacher-card__skill">
               {teacher.skill}
-            </span>
+            </Text>
 
             {badgeLabel && (
-              <span className="teacher-card__badge">
+              <Text className="teacher-card__badge">
                 {badgeLabel}
-              </span>
+              </Text>
             )}
-          </div>
-        </div>
+          </Flex>
+        </Flex>
 
-        <button
-          type="button"
+        <Button
           className={`teacher-card__favorite ${
             favorite ? "teacher-card__favorite--active" : ""
           }`}
+          type="default"
+          icon={favorite ? <HeartFilled /> : <HeartOutlined />}
           onClick={handleFavoriteClick}
           aria-label={
             favorite
               ? dictionary.home.topTeachers.removeFavorite
               : dictionary.home.topTeachers.addFavorite
           }
-        >
-          {favorite ? <HeartFilled /> : <HeartOutlined />}
-        </button>
-      </div>
+        />
+      </Flex>
 
-      <p className="teacher-card__description">
+      <Text className="teacher-card__description">
         {teacher.introduction || teacher.skill}
-      </p>
+      </Text>
 
-      <div className="teacher-card__meta">
-        <div className="teacher-card__rating">
+      <Flex className="teacher-card__meta" align="center" justify="between" gap={5}>
+        <Flex className="teacher-card__rating" align="center" gap={3}>
           <StarFilled />
-          <strong>{rating.toFixed(1)}</strong>
-          <span>({reviewsCount.toLocaleString("fa-IR")})</span>
-        </div>
+          <Text strong>{rating.toFixed(1)}</Text>
+          <Text>
+            ({reviewsCount.toLocaleString("fa-IR")})
+          </Text>
+        </Flex>
 
         {teacher.city && (
-          <div className="teacher-card__city">
+          <Flex className="teacher-card__city" align="center" gap={3}>
             <EnvironmentOutlined />
-            <span>{teacher.city}</span>
-          </div>
+            <Text>{teacher.city}</Text>
+          </Flex>
         )}
-      </div>
+      </Flex>
 
-      <div className="teacher-card__footer">
+      <Flex className="teacher-card__footer" align="center" justify="between">
         {teacher.pricePerSession != null ? (
-          <div className="teacher-card__price">
-            <strong>
+          <Flex className="teacher-card__price" align="baseline" gap={3}>
+            <Text strong>
               {teacher.pricePerSession.toLocaleString("fa-IR")}
-            </strong>
-            <span>
-              {dictionary.home.topTeachers.priceUnit}
-            </span>
-          </div>
+            </Text>
+            <Text>{dictionary.home.topTeachers.priceUnit}</Text>
+          </Flex>
         ) : (
-          <span className="teacher-card__price-unavailable">
+          <Text className="teacher-card__price-unavailable">
             {dictionary.home.priceUnavailable}
-          </span>
+          </Text>
         )}
 
         <LeftOutlined className="teacher-card__arrow" />
-      </div>
-    </article>
+      </Flex>
+    </Card>
   );
 }
 

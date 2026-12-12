@@ -1,3 +1,4 @@
+import { Flex, Typography } from "antd";
 
 import {
   HomeOutlined,
@@ -37,35 +38,59 @@ const navigationItems = [
   },
 ];
 
-function BottomNavigation() {
+const BottomNavigation = () => {
   return (
     <nav
       className="bottom-navigation"
       aria-label={dictionary.navigation.mainNavigation}
       dir="rtl"
     >
-      {navigationItems.map((item) => (
-        <NavLink
-          key={item.to}
-          to={item.to}
-          end={item.end}
-          className={({ isActive }) =>
-            `bottom-navigation__item ${
-              isActive ? "bottom-navigation__item--active" : ""
-            }`
-          }
-        >
-          <span className="bottom-navigation__icon">
-            {item.icon}
-          </span>
+      <Flex
+        align="center"
+        justify="space-around"
+        style={{ width: "100%", height: "100%" }}
+      >
+        {navigationItems.map((item) => (
+          <NavLink
+            key={item.to}
+            to={item.to}
+            end={item.end}
+            className="bottom-navigation__item"
+            style={({ isActive }) => ({
+              color: isActive
+                ? "var(--app-primary)"
+                : "var(--app-text-tertiary)",
+              fontWeight: isActive ? 700 : 500,
+            })}
+          >
+            <Flex
+              vertical
+              align="center"
+              justify="center"
+              gap={1}
+              style={{
+                minWidth: 0,
+                minHeight: 48,
+              }}
+            >
+              <span className="bottom-navigation__icon">{item.icon}</span>
 
-          <span className="bottom-navigation__label">
-            {item.label}
-          </span>
-        </NavLink>
-      ))}
+              <Typography.Text
+                style={{
+                  color: "inherit",
+                  fontSize: 11,
+                  fontWeight: "inherit",
+                  whiteSpace: "nowrap",
+                }}
+              >
+                {item.label}
+              </Typography.Text>
+            </Flex>
+          </NavLink>
+        ))}
+      </Flex>
     </nav>
   );
-}
+};
 
 export default BottomNavigation;

@@ -1,11 +1,6 @@
-
 import { useState } from "react";
 import { Button, Input } from "antd";
-import {
-  SearchOutlined,
-  HeartFilled,
-  FireFilled,
-} from "@ant-design/icons";
+import { SearchOutlined, HeartFilled, FireFilled } from "@ant-design/icons";
 import { useNavigate } from "react-router-dom";
 
 import { dictionary } from "@/dictionaries";
@@ -22,9 +17,7 @@ function HomeHero() {
 
     if (!normalizedQuery) return;
 
-    navigate(
-      `${ROUTES.SEARCH}?q=${encodeURIComponent(normalizedQuery)}`,
-    );
+    navigate(`${ROUTES.SEARCH}?q=${encodeURIComponent(normalizedQuery)}`);
   };
 
   const handleSuggestionClick = (value: string) => {
@@ -35,9 +28,7 @@ function HomeHero() {
   return (
     <section className="home-hero" dir="rtl">
       <div className="home-hero__top">
-        <span className="home-hero__welcome">
-          {dictionary.home.welcome}
-        </span>
+        <span className="home-hero__welcome">{dictionary.home.welcome}</span>
 
         <button
           type="button"
@@ -50,9 +41,7 @@ function HomeHero() {
       </div>
 
       <div className="home-hero__content">
-        <h1 className="home-hero__title">
-          {dictionary.home.heroTitle}
-        </h1>
+        <h1 className="home-hero__title">{dictionary.home.heroTitle}</h1>
 
         <div className="home-hero__search">
           <Input
@@ -67,9 +56,10 @@ function HomeHero() {
 
           <Button
             type="primary"
+            icon={<SearchOutlined />}
             className="home-hero__search-button"
             onClick={() => handleSearch()}
-          >{dictionary.common.viewAllTeacher}</Button>
+          />
         </div>
 
         <div className="home-hero__suggestions">

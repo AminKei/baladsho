@@ -1,6 +1,6 @@
 
 import type { ReactNode } from "react";
-import { Empty } from "antd";
+import { Empty, Flex, Typography } from "antd";
 
 import { dictionary } from "@/dictionaries";
 
@@ -12,30 +12,54 @@ interface EmptyStateProps {
   action?: ReactNode;
 }
 
-function EmptyState({
+const EmptyState = ({
   title = dictionary.common.emptyTitle,
   description = dictionary.common.emptyDescription,
   action,
-}: EmptyStateProps) {
+}: EmptyStateProps) => {
   return (
-    <div className="empty-state" dir="rtl">
+    <Flex
+      className="empty-state"
+      vertical
+      align="center"
+      justify="center"
+      dir="rtl"
+    >
       <Empty
         image={Empty.PRESENTED_IMAGE_SIMPLE}
         description={
-          <div className="empty-state__text">
-            <strong>{title}</strong>
-            <span>{description}</span>
-          </div>
+          <Flex vertical align="center" gap={1}>
+            <Typography.Text
+              strong
+              style={{
+                color: "var(--app-text)",
+                fontSize: 14,
+                textAlign: "center",
+              }}
+            >
+              {title}
+            </Typography.Text>
+
+            <Typography.Text
+              style={{
+                color: "var(--app-text-secondary)",
+                fontSize: 12,
+                textAlign: "center",
+              }}
+            >
+              {description}
+            </Typography.Text>
+          </Flex>
         }
       >
         {action && (
-          <div className="empty-state__action">
+          <Flex justify="center" style={{ marginTop: 16 }}>
             {action}
-          </div>
+          </Flex>
         )}
       </Empty>
-    </div>
+    </Flex>
   );
-}
+};
 
 export default EmptyState;

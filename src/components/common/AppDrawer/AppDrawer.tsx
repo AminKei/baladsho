@@ -1,5 +1,4 @@
-
-import { Drawer, Switch } from "antd";
+import { Button, Card, Drawer, Flex, Switch, Typography } from "antd";
 import {
   HomeOutlined,
   SearchOutlined,
@@ -23,11 +22,35 @@ import { useThemeStore } from "@/store/theme.store";
 
 import "./AppDrawer.css";
 
+const { Text } = Typography;
+
 interface AppDrawerProps {
   open: boolean;
   onClose: () => void;
   container: HTMLElement | null;
 }
+
+const menuItems = [
+  { label: "صفحه اصلی", icon: <HomeOutlined />, path: ROUTES.HOME },
+  { label: "جستجوی مدرس", icon: <SearchOutlined />, path: ROUTES.SEARCH },
+  {
+    label: "دسته‌بندی مهارت‌ها",
+    icon: <AppstoreOutlined />,
+    path: ROUTES.CATEGORIES,
+  },
+  {
+    label: "علاقه‌مندی‌های من",
+    icon: <HeartOutlined />,
+    path: ROUTES.FAVORITES,
+  },
+  { label: "حساب کاربری", icon: <UserOutlined />, path: ROUTES.USER_PROFILE },
+  {
+    label: "پشتیبانی",
+    icon: <CustomerServiceOutlined />,
+    path: ROUTES.SUPPORT,
+  },
+  { label: "شرایط استفاده", icon: <FileTextOutlined />, path: ROUTES.TERMS },
+];
 
 function AppDrawer({ open, onClose, container }: AppDrawerProps) {
   const navigate = useNavigate();
@@ -46,18 +69,57 @@ function AppDrawer({ open, onClose, container }: AppDrawerProps) {
     setMode(checked ? "dark" : "light");
   };
 
+  const renderMenuButton = (
+    label: string,
+    icon: React.ReactNode,
+    path: string,
+  ) => (
+    <Button
+      key={path}
+      type="text"
+      block
+      onClick={() => go(path)}
+      icon={icon}
+      style={{
+        height: 46,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "flex-start",
+        gap: 12,
+        paddingInline: 8,
+        color: "var(--app-text-secondary)",
+        fontFamily: "inherit",
+        fontSize: 12,
+        textAlign: "right",
+      }}
+    >
+      {label}
+    </Button>
+  );
+
   return (
     <Drawer
       title={
-        <div className="drawer-title" dir="rtl">
-          <span className="drawer-title-icon">
+        <Flex align="center" gap={2} dir="rtl">
+          <Flex
+            align="center"
+            justify="center"
+            style={{
+              width: 34,
+              height: 34,
+              borderRadius: 10,
+              background: "var(--app-primary)",
+              color: "#fff",
+              fontSize: 17,
+            }}
+          >
             <ReadOutlined />
-          </span>
+          </Flex>
 
-          <span className="drawer-title-text">
+          <Text strong style={{ color: "var(--app-text)", fontSize: 17 }}>
             {dictionary.common.appName}
-          </span>
-        </div>
+          </Text>
+        </Flex>
       }
       placement="right"
       open={open}
@@ -67,133 +129,186 @@ function AppDrawer({ open, onClose, container }: AppDrawerProps) {
       rootStyle={{ position: "absolute" }}
       rootClassName="app-drawer-root"
       className="app-drawer"
-      closeIcon={<span className="drawer-close-icon">×</span>}
+      closeIcon={<span style={{ fontSize: 22 }}>×</span>}
     >
-      <div className="app-drawer__inner" dir="rtl">
-        {/* محتوای قابل اسکرول */}
-        <div className="app-drawer__scroll">
-          <button
-            type="button"
-            className="drawer-login-card"
+      <Flex
+        vertical
+        dir="rtl"
+        style={{
+          minHeight: "100%",
+          padding: "14px 18px 16px",
+          background: "var(--app-surface)",
+        }}
+      >
+        <Flex vertical flex={1} gap={2}>
+          <Card
+            hoverable
             onClick={() => go(ROUTES.USER_LOGIN)}
+            styles={{
+              body: { padding: 14 },
+            }}
+            style={{
+              marginBottom: 8,
+              borderColor: "var(--app-primary-soft)",
+              borderRadius: 13,
+              background: "var(--app-primary-soft)",
+              cursor: "pointer",
+            }}
           >
-            <div className="drawer-login-card__content">
-              <div className="drawer-login-card__title">
-                ورود به حساب کاربری
-              </div>
+            <Flex align="center" justify="space-between">
+              <Flex vertical gap={1}>
+                <Text
+                  strong
+                  style={{ color: "var(--app-primary)", fontSize: 13 }}
+                >
+                  ورود به حساب کاربری
+                </Text>
 
-              <div className="drawer-login-card__subtitle">
-                مدرس‌ها رو ذخیره و دنبال کن
-              </div>
-            </div>
+                <Text type="secondary" style={{ fontSize: 11 }}>
+                  مدرس‌ها رو ذخیره و دنبال کن
+                </Text>
+              </Flex>
 
-            <LeftOutlined className="drawer-login-card__arrow" />
-          </button>
+              <LeftOutlined style={{ color: "var(--app-primary)" }} />
+            </Flex>
+          </Card>
 
-          <nav className="drawer-menu">
-            <button type="button" className="drawer-menu-item" onClick={() => go(ROUTES.HOME)}>
-              <span className="drawer-menu-item__icon"><HomeOutlined /></span>
-              <span>صفحه اصلی</span>
-            </button>
+          <Flex vertical gap={2}>
+            {menuItems.map((item) =>
+              renderMenuButton(item.label, item.icon, item.path),
+            )}
+          </Flex>
 
-            <button type="button" className="drawer-menu-item" onClick={() => go(ROUTES.SEARCH)}>
-              <span className="drawer-menu-item__icon"><SearchOutlined /></span>
-              <span>جستجوی مدرس</span>
-            </button>
-
-            <button type="button" className="drawer-menu-item" onClick={() => go(ROUTES.CATEGORIES)}>
-              <span className="drawer-menu-item__icon"><AppstoreOutlined /></span>
-              <span>دسته‌بندی مهارت‌ها</span>
-            </button>
-
-            <button type="button" className="drawer-menu-item" onClick={() => go(ROUTES.FAVORITES)}>
-              <span className="drawer-menu-item__icon"><HeartOutlined /></span>
-              <span>علاقه‌مندی‌های من</span>
-            </button>
-
-            <button type="button" className="drawer-menu-item" onClick={() => go(ROUTES.USER_PROFILE)}>
-              <span className="drawer-menu-item__icon"><UserOutlined /></span>
-              <span>حساب کاربری</span>
-            </button>
-
-            <button type="button" className="drawer-menu-item" onClick={() => go(ROUTES.SUPPORT)}>
-              <span className="drawer-menu-item__icon"><CustomerServiceOutlined /></span>
-              <span>پشتیبانی</span>
-            </button>
-
-            <button type="button" className="drawer-menu-item" onClick={() => go(ROUTES.TERMS)}>
-              <span className="drawer-menu-item__icon"><FileTextOutlined /></span>
-              <span>شرایط استفاده</span>
-            </button>
-          </nav>
-
-          <section className="drawer-teacher-section">
-            <div className="drawer-teacher-section__title">
+          <Flex
+            vertical
+            gap={2}
+            style={{
+              paddingTop: 14,
+              marginTop: 8,
+              borderTop: "1px solid var(--app-border)",
+            }}
+          >
+            <Text
+              type="secondary"
+              style={{ fontSize: 10, paddingInline: 3, marginBottom: 5 }}
+            >
               فضای مدرسان (مستقل از حساب کاربری)
-            </div>
+            </Text>
 
-            <button
-              type="button"
-              className="drawer-teacher-item"
+            <Button
+              type="text"
+              block
               onClick={() => go(ROUTES.TEACHER_LOGIN)}
+              style={{ height: 54, paddingInline: 5, textAlign: "right" }}
             >
-              <div className="drawer-teacher-item__content">
-                <div className="drawer-teacher-item__title">ورود مدرسان</div>
-                <div className="drawer-teacher-item__subtitle">
-                  مخصوص مدرسان تأییدشده
-                </div>
-              </div>
+              <Flex
+                align="center"
+                justify="space-between"
+                style={{ width: "100%" }}
+              >
+                <Flex vertical align="flex-start" gap={1}>
+                  <Text
+                    style={{
+                      color: "var(--app-text)",
+                      fontSize: 12,
+                      fontWeight: 600,
+                    }}
+                  >
+                    ورود مدرسان
+                  </Text>
+                  <Text type="secondary" style={{ fontSize: 10 }}>
+                    مخصوص مدرسان تأییدشده
+                  </Text>
+                </Flex>
+                <LoginOutlined
+                  style={{ color: "var(--app-primary)", fontSize: 16 }}
+                />
+              </Flex>
+            </Button>
 
-              <span className="drawer-teacher-item__icon">
-                <LoginOutlined />
-              </span>
-            </button>
-
-            <button
-              type="button"
-              className="drawer-teacher-item"
+            <Button
+              type="text"
+              block
               onClick={() => go(ROUTES.TEACHER_REGISTER)}
+              style={{ height: 54, paddingInline: 5, textAlign: "right" }}
             >
-              <div className="drawer-teacher-item__content">
-                <div className="drawer-teacher-item__title">ثبت‌نام مدرس</div>
-                <div className="drawer-teacher-item__subtitle">
-                  ساخت پروفایل تدریس جدید
-                </div>
-              </div>
+              <Flex
+                align="center"
+                justify="space-between"
+                style={{ width: "100%" }}
+              >
+                <Flex vertical align="flex-start" gap={1}>
+                  <Text
+                    style={{
+                      color: "var(--app-text)",
+                      fontSize: 12,
+                      fontWeight: 600,
+                    }}
+                  >
+                    ثبت‌نام مدرس
+                  </Text>
+                  <Text type="secondary" style={{ fontSize: 10 }}>
+                    ساخت پروفایل تدریس جدید
+                  </Text>
+                </Flex>
+                <UserAddOutlined
+                  style={{ color: "var(--app-primary)", fontSize: 16 }}
+                />
+              </Flex>
+            </Button>
 
-              <span className="drawer-teacher-item__icon">
-                <UserAddOutlined />
-              </span>
-            </button>
-          </section>
-        </div>
+            <Card
+              styles={{ body: { padding: "9px 12px" } }}
+              style={{
+                marginTop: 12,
+                borderColor: "var(--app-border)",
+                borderRadius: 12,
+                background: "var(--app-surface-secondary)",
+              }}
+            >
+              <Flex align="center" justify="space-between" gap={2}>
+                <Flex align="center" gap={2}>
+                  <Flex
+                    align="center"
+                    justify="center"
+                    style={{
+                      width: 34,
+                      height: 34,
+                      borderRadius: 9,
+                      background: "var(--app-primary-soft)",
+                      color: "var(--app-primary)",
+                    }}
+                  >
+                    {isDark ? <MoonOutlined /> : <SunOutlined />}
+                  </Flex>
 
-        {/* بخش ثابت تغییر تم */}
-        <div className="drawer-theme">
-          <div className="drawer-theme__info">
-            <span className="drawer-theme__icon">
-              {isDark ? <MoonOutlined /> : <SunOutlined />}
-            </span>
+                  <Flex vertical gap={0}>
+                    <Text
+                      style={{
+                        color: "var(--app-text)",
+                        fontSize: 11,
+                        fontWeight: 600,
+                      }}
+                    >
+                      {isDark ? "حالت تاریک" : "حالت روشن"}
+                    </Text>
+                    <Text type="secondary" style={{ fontSize: 10 }}>
+                      تغییر ظاهر برنامه
+                    </Text>
+                  </Flex>
+                </Flex>
 
-            <div className="drawer-theme__text">
-              <span className="drawer-theme__title">
-                {isDark ? "حالت تاریک" : "حالت روشن"}
-              </span>
-
-              <span className="drawer-theme__description">
-                تغییر ظاهر برنامه
-              </span>
-            </div>
-          </div>
-
-          <Switch
-            checked={isDark}
-            onChange={handleThemeChange}
-            size="small"
-            aria-label="تغییر حالت نمایش"
-          />
-        </div>
-      </div>
+                <Switch
+                  checked={isDark}
+                  onChange={handleThemeChange}
+                  size="small"
+                  aria-label="تغییر حالت نمایش"
+                />
+              </Flex>
+            </Card>
+          </Flex>
+        </Flex>
+      </Flex>
     </Drawer>
   );
 }

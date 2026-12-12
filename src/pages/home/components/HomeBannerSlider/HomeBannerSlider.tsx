@@ -18,19 +18,22 @@ const banners = [
     id: 1,
     title: dictionary.home.banner.firstTitle,
     description: dictionary.home.banner.firstDescription,
-    image: undefined as string | undefined,
+    // image: undefined as string | undefined,
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4MhRj6NNtblGe3y-MTpx7FFFvjD3jK2Vm6daMqwrDrMD9ihR7umoa1KY&s=10",
   },
   {
     id: 2,
     title: dictionary.home.banner.secondTitle,
     description: dictionary.home.banner.secondDescription,
-    image: undefined as string | undefined,
+    // image: undefined as string | undefined,
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7mZgsioHB7hpgYv_S7ngFBehalCzqH48RDJiK2LYlHg&s=10",
   },
   {
     id: 3,
     title: dictionary.home.banner.thirdTitle,
     description: dictionary.home.banner.thirdDescription,
-    image: undefined as string | undefined,
+    // image: undefined as string | undefined,
+    image: "https://static.cdn.asset.aparat.com/avt/70517464-1571-l__8519.jpg?width=900&quality=90&secret=TkBEqR8dtuTeiyf74gV6Lw",
   },
 ];
 

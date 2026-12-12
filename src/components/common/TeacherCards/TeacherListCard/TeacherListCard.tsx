@@ -1,8 +1,7 @@
-
 import { useState } from "react";
 import type { KeyboardEvent, MouseEvent } from "react";
 import { useNavigate } from "react-router-dom";
-import { Avatar } from "antd";
+import { Avatar, Button, Card, Flex, Tag, Typography } from "antd";
 import {
   CheckCircleFilled,
   ClockCircleOutlined,
@@ -20,6 +19,8 @@ import { ROUTES } from "@/app/router/paths";
 import { dictionary } from "@/dictionaries";
 
 import "./TeacherListCard.css";
+
+const { Text } = Typography;
 
 interface TeacherListCardProps {
   teacher: TeacherCardData;
@@ -47,7 +48,7 @@ function TeacherListCard({
     both: dictionary.categories.onlineAndInPerson,
   }[teacher.teachingMode];
 
-  const handleFavoriteClick = (event: MouseEvent<HTMLButtonElement>) => {
+  const handleFavoriteClick = (event: MouseEvent<HTMLElement>) => {
     event.stopPropagation();
 
     const nextValue = !favorite;
@@ -65,12 +66,10 @@ function TeacherListCard({
       return;
     }
 
-    navigate(
-      ROUTES.TEACHER_PROFILE.replace(":id", teacher.id)
-    );
+    navigate(ROUTES.TEACHER_PROFILE.replace(":id", teacher.id));
   };
 
-  const handleCardKeyDown = (event: KeyboardEvent<HTMLElement>) => {
+  const handleCardKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (
       (event.key === "Enter" || event.key === " ") &&
       event.target === event.currentTarget
@@ -81,7 +80,8 @@ function TeacherListCard({
   };
 
   return (
-    <article
+    <Card
+      
       className="teacher-list-card"
       onClick={handleCardClick}
       onKeyDown={handleCardKeyDown}
@@ -90,110 +90,123 @@ function TeacherListCard({
       aria-label={`${dictionary.teacher.profile.pageTitle} ${fullName}`}
       dir="rtl"
     >
-      <div className="teacher-list-card__main">
+      <Flex className="teacher-list-card__main" align="start" gap={10}>
         <Avatar
           className="teacher-list-card__avatar"
-          size={66}
+          size={60}
           src={teacher.avatar}
           icon={<UserOutlined />}
         />
 
-        <div className="teacher-list-card__content">
-          <div className="teacher-list-card__identity">
-            <h3 className="teacher-list-card__name">{fullName}</h3>
+        <Flex className="teacher-list-card__content" vertical gap={4}>
+          <Flex className="teacher-list-card__identity" align="center" gap={5}>
+            <Text className="teacher-list-card__name" strong>
+              {fullName}
+            </Text>
 
             {teacher.isVerified && (
               <CheckCircleFilled className="teacher-list-card__verified" />
             )}
-          </div>
+          </Flex>
 
-          <span className="teacher-list-card__skill">
-            {teacher.skill}
-          </span>
+          <Text className="teacher-list-card__skill">{teacher.skill}</Text>
 
           {teacher.introduction && (
-            <p className="teacher-list-card__description">
+            <Text className="teacher-list-card__description">
               {teacher.introduction}
-            </p>
+            </Text>
           )}
 
-          <div className="teacher-list-card__meta">
-            <div className="teacher-list-card__rating">
+          <Flex
+            className="teacher-list-card__meta"
+            align="center"
+            wrap="wrap"
+            gap={8}
+          >
+            <Flex className="teacher-list-card__rating" align="center" gap={4}>
               <StarFilled />
-              <strong>
+              <Text strong>
                 {teacher.rating?.toLocaleString("fa-IR", {
                   minimumFractionDigits: 1,
                   maximumFractionDigits: 1,
                 }) ?? "—"}
-              </strong>
-              <span>
+              </Text>
+              <Text>
                 ({teacher.reviewsCount?.toLocaleString("fa-IR") ?? "۰"})
-              </span>
-            </div>
+              </Text>
+            </Flex>
 
             {teacher.city && (
-              <div className="teacher-list-card__city">
+              <Flex className="teacher-list-card__city" align="center" gap={4}>
                 <EnvironmentOutlined />
-                <span>{teacher.city}</span>
-              </div>
+                <Text>{teacher.city}</Text>
+              </Flex>
             )}
 
-            <span className="teacher-list-card__mode">
-              {teachingModeLabel}
-            </span>
-          </div>
-        </div>
+            <Text className="teacher-list-card__mode">{teachingModeLabel}</Text>
+          </Flex>
+        </Flex>
 
-        <button
-          type="button"
+        <Button
           className={`teacher-list-card__favorite ${
             favorite ? "is-active" : ""
           }`}
+          type="default"
+          icon={favorite ? <HeartFilled /> : <HeartOutlined />}
           onClick={handleFavoriteClick}
           aria-label={
             favorite
               ? dictionary.home.favoriteRemove
               : dictionary.home.favoriteAdd
           }
-        >
-          {favorite ? <HeartFilled /> : <HeartOutlined />}
-        </button>
-      </div>
+        />
+      </Flex>
 
-      <div className="teacher-list-card__footer">
-        <div className="teacher-list-card__price">
+      <Flex
+        className="teacher-list-card__footer"
+        align="center"
+        justify="between"
+        wrap="wrap"
+        gap={8}
+      >
+        <Flex className="teacher-list-card__price" align="center" gap={4}>
           {teacher.pricePerSession != null ? (
             <>
-              <strong>
+              <Text strong>
                 {teacher.pricePerSession.toLocaleString("fa-IR")}
-              </strong>
-              <span>{dictionary.home.pricePerSessionLabel}</span>
+              </Text>
+              <Text>{dictionary.home.pricePerSessionLabel}</Text>
             </>
           ) : (
-            <span>{dictionary.home.priceUnavailable}</span>
+            <Text>{dictionary.home.priceUnavailable}</Text>
           )}
 
           <LeftOutlined className="teacher-list-card__arrow" />
-        </div>
+        </Flex>
 
-        <div className="teacher-list-card__badges">
+        <Flex
+          className="teacher-list-card__badges"
+          align="center"
+          wrap="wrap"
+          gap={5}
+        >
           {teacher.experienceYears != null && (
-            <span className="teacher-list-card__badge teacher-list-card__experience">
+            <Tag className="teacher-list-card__badge teacher-list-card__experience">
               <ClockCircleOutlined />
               {teacher.experienceYears.toLocaleString("fa-IR")}{" "}
               {dictionary.home.topTeachers.experience}
-            </span>
+            </Tag>
           )}
 
           {teacher.isPopular && (
-            <span className="teacher-list-card__badge teacher-list-card__popular">
+            <Tag className="teacher-list-card__badge teacher-list-card__popular">
               <FireFilled />
               {dictionary.home.popularTeacher}
-            </span>
+            </Tag>
           )}
-        </div>
-      </div>
-    </article>
+        </Flex>
+      </Flex>
+    </Card>
   );
 }
 

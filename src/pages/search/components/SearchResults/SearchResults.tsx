@@ -1,14 +1,12 @@
 
-import { Empty } from "antd";
-
 import { dictionary } from "@/dictionaries";
 import EmptyState from "@/components/common/EmptyState/EmptyState";
 
+import type { TeacherCardData } from "@/features/teachers/types/teacher-card.types";
 import type { SearchTeacher } from "../../search.types";
 
-import SearchTeacherCard from "../SearchTeacherCard/SearchTeacherCard";
-
 import "./SearchResults.css";
+import TeacherListCard from "@/components/common/TeacherCards/TeacherListCard/TeacherListCard";
 
 interface SearchResultsProps {
   teachers: SearchTeacher[];
@@ -32,13 +30,20 @@ const SearchResults = ({
 
   return (
     <div className="search-results">
-      {teachers.map((teacher) => (
-        <SearchTeacherCard
-          key={teacher.id}
-          teacher={teacher}
-          onViewProfile={onViewProfile}
-        />
-      ))}
+      {teachers.map((teacher) => {
+        const cardTeacher = {
+          ...teacher,
+          skill: teacher.skillTitle,
+        } as TeacherCardData;
+
+        return (
+          <TeacherListCard
+            key={teacher.id}
+            teacher={cardTeacher}
+            onClick={onViewProfile}
+          />
+        );
+      })}
     </div>
   );
 };

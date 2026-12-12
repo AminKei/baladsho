@@ -1,5 +1,4 @@
-
-import { Button, Typography } from "antd";
+import { Button, Flex, Typography } from "antd";
 
 import {
   MenuOutlined,
@@ -26,35 +25,69 @@ function AppHeader({ onMenuClick }: AppHeaderProps) {
         icon={<MenuOutlined />}
         aria-label={dictionary.navigation.menu}
         onClick={onMenuClick}
-        className="app-header__menu-button"
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          width: 34,
+          height: 34,
+          padding: 0,
+          color: "var(--app-text)",
+          fontSize: 18,
+          borderRadius: 8,
+        }}
       />
 
       <Link to={ROUTES.HOME} className="app-header__logo">
-        <span className="app-header__logo-icon">
-          <ReadOutlined />
-        </span>
+        <Flex align="center" gap={3} style={{ marginRight: "-60px" }}>
+          <Flex
+            align="center"
+            justify="center"
+            style={{
+              width: 34,
+              height: 34,
+              flexShrink: 0,
+              borderRadius: 10,
+              color: "#fff",
+              background: "var(--app-primary)",
+              fontSize: 18,
+            }}
+          >
+            <ReadOutlined />
+          </Flex>
 
-        <span className="app-header__logo-content">
-          <Typography.Text strong className="app-header__logo-title">
-            بلدشو
-          </Typography.Text>
+          <Flex vertical gap={0}>
+            <Typography.Text
+              strong
+              style={{
+                color: "var(--app-text)",
+                fontSize: 16,
+                lineHeight: 1.5,
+              }}
+            >
+              {dictionary.common.appName}
+            </Typography.Text>
 
-          <Typography.Text className="app-header__logo-description">
-            {dictionary.common.brandDescription}
-          </Typography.Text>
-        </span>
+            <Typography.Text
+              style={{
+                color: "var(--app-text-secondary)",
+                fontSize: 9,
+                lineHeight: 1.5,
+                whiteSpace: "nowrap",
+              }}
+            >
+              {dictionary.common.brandDescription}
+            </Typography.Text>
+          </Flex>
+        </Flex>
       </Link>
 
-      <div className="app-header__actions">
-        <Link
-          to={ROUTES.TEACHER_LOGIN}
-          className="app-header__teacher-link"
-        >
+      <Flex align="center" justify="flex-end">
+        <Link to={ROUTES.TEACHER_LOGIN} className="app-header__teacher-link">
           <UsergroupAddOutlined />
-
           <span>{dictionary.navigation.teacherEntry}</span>
         </Link>
-      </div>
+      </Flex>
     </header>
   );
 }

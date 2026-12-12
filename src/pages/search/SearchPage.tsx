@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Button } from "antd";
 import { FilterOutlined } from "@ant-design/icons";
@@ -11,7 +10,6 @@ import { useTeacherSearch } from "./hooks/useTeacherSearch";
 
 import SearchHeader from "./components/SearchHeader/SearchHeader";
 import SearchInput from "./components/SearchInput/SearchInput";
-import SearchFilters from "./components/SearchFilters/SearchFilters";
 import SearchFilterDrawer from "./components/SearchFilterDrawer/SearchFilterDrawer";
 import SearchSort from "./components/SearchSort/SearchSort";
 import SearchResults from "./components/SearchResults/SearchResults";
@@ -24,57 +22,42 @@ const SearchPage = () => {
 
   const initialQuery = searchParams.get("q") ?? "";
 
-  const {
-    filters,
-    results,
-    totalResults,
-    updateFilters,
-    resetFilters,
-  } = useTeacherSearch(initialQuery);
+  const { filters, results, totalResults, updateFilters, resetFilters } =
+    useTeacherSearch(initialQuery);
 
   const [isFilterDrawerOpen, setIsFilterDrawerOpen] = useState(false);
 
   const handleViewProfile = (teacherId: string) => {
     navigate(
-      ROUTES.TEACHER_PROFILE.replace(
-        ":id",
-        encodeURIComponent(teacherId),
-      ),
+      ROUTES.TEACHER_PROFILE.replace(":id", encodeURIComponent(teacherId)),
     );
   };
 
   return (
     <main className="search-page">
-      <SearchHeader totalResults={totalResults} />
+      <SearchHeader />
+      <div className="search-page__search-row">
+        <SearchInput
+          value={filters.query}
+          onChange={(value) => updateFilters({ query: value })}
+        />
 
-      <SearchInput
-        value={filters.query}
-        onChange={(value) => updateFilters({ query: value })}
-      />
-
-      <SearchFilters
-        filters={filters}
-        onChange={updateFilters}
-      />
-
-      <div className="search-page__toolbar">
         <Button
+          className="search-page__filter-button"
           icon={<FilterOutlined />}
           onClick={() => setIsFilterDrawerOpen(true)}
-        >
-          {dictionary.search.filterButton}
-        </Button>
-
+          aria-label={dictionary.search.filterButton}
+        />
+      </div>
+      <div className="search-page__toolbar">
         <SearchSort
           value={filters.sortBy}
+          totalResults={totalResults}
           onChange={(value) => updateFilters({ sortBy: value })}
         />
       </div>
 
-      <SearchResults
-        teachers={results}
-        onViewProfile={handleViewProfile}
-      />
+      <SearchResults teachers={results} onViewProfile={handleViewProfile} />
 
       <SearchFilterDrawer
         open={isFilterDrawerOpen}

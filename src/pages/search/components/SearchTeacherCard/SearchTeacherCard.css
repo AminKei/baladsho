@@ -1,76 +1,226 @@
+
 .search-teacher-card {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 16px;
-  background: #fff;
-  border: 1px solid #edf1f0;
-  border-radius: 16px;
-  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  direction: rtl;
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 15px;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
 }
 
 .search-teacher-card:hover {
-  border-color: rgba(22, 160, 133, 0.35);
-  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.04);
+  border-color: var(--app-primary);
 }
 
-.search-teacher-card__header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+.search-teacher-card__main {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) 64px;
+  align-items: start;
+  gap: 9px;
+  min-width: 0;
+}
+
+.search-teacher-card__favorite.ant-btn {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  color: var(--app-text-secondary);
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 9px;
+  box-shadow: none;
+}
+
+.search-teacher-card__favorite.ant-btn:hover,
+.search-teacher-card__favorite.ant-btn.is-favorite {
+  color: var(--app-error);
+  background: var(--app-error-soft);
+  border-color: var(--app-error-soft);
 }
 
 .search-teacher-card__identity {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  align-items: flex-start;
+  gap: 4px;
   min-width: 0;
+  padding-top: 2px;
 }
 
 .search-teacher-card__name {
   display: flex;
   align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
+  gap: 5px;
+  max-width: 100%;
+}
+
+.search-teacher-card__name .ant-typography {
+  overflow: hidden;
+  color: var(--app-text);
+  font-size: 12px;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .search-teacher-card__verified {
-  color: #16a085;
-  font-size: 15px;
-}
-
-.search-teacher-card__introduction {
-  margin: 0 !important;
-  color: #666;
+  flex-shrink: 0;
+  color: var(--app-primary);
   font-size: 13px;
-  line-height: 1.9;
 }
 
-.search-teacher-card__rating {
+.search-teacher-card__skill {
+  color: var(--app-primary) !important;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.search-teacher-card__introduction.ant-typography {
+  width: 100%;
+  margin: 2px 0 0;
+  color: var(--app-text-secondary);
+  font-size: 9px;
+  line-height: 1.8;
+}
+
+.search-teacher-card__avatar.ant-avatar {
+  width: 64px;
+  height: 64px;
+  overflow: hidden;
+  background: var(--app-surface-secondary);
+  border-radius: 13px;
+}
+
+.search-teacher-card__avatar img {
+  object-fit: cover;
+}
+
+.search-teacher-card__meta {
   display: flex;
   align-items: center;
-  gap: 7px;
   flex-wrap: wrap;
+  gap: 6px 10px;
+  width: 100%;
+  margin-top: 3px;
+  color: var(--app-text-secondary);
+  font-size: 9px;
 }
 
-.search-teacher-card__rating .ant-rate {
-  font-size: 13px;
+.search-teacher-card__meta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
 }
 
-.search-teacher-card__details {
+.search-teacher-card__meta .anticon {
+  font-size: 10px;
+}
+
+.search-teacher-card__rating .anticon {
+  color: #e9a52d;
+}
+
+.search-teacher-card__rating strong {
+  color: var(--app-text);
+  font-size: 10px;
+}
+
+.search-teacher-card__rating small {
+  color: var(--app-text-secondary);
+  font-size: 9px;
+}
+
+.search-teacher-card__footer {
   display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 34px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--app-border);
+}
+
+.search-teacher-card__price {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  color: var(--app-primary);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.search-teacher-card__price span {
+  display: none;
+}
+
+.search-teacher-card__price strong {
+  overflow: hidden;
+  color: var(--app-text);
+  font-size: 11px;
+  font-weight: 800;
+  text-overflow: ellipsis;
+}
+
+.search-teacher-card__badges {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 5px;
+  min-width: 0;
 }
 
-.search-teacher-card__details .ant-tag {
-  margin-inline-end: 0;
-  border-radius: 8px;
+.search-teacher-card__badges .ant-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 3px 7px;
+  color: var(--app-text-secondary);
+  background: var(--app-surface-secondary);
+  border: 0;
+  border-radius: 20px;
+  font-size: 9px;
+  line-height: 1.6;
 }
 
-.search-teacher-card__footer .ant-btn {
-  height: 40px;
-  border-radius: 10px;
-  background: #16a085;
-  box-shadow: none;
+.search-teacher-card__badges .ant-tag-gold {
+  color: var(--app-warning);
+  background: var(--app-warning-soft);
+}
+
+@media (max-width: 360px) {
+  .search-teacher-card {
+    padding: 10px;
+  }
+
+  .search-teacher-card__main {
+    grid-template-columns: 28px minmax(0, 1fr) 56px;
+    gap: 7px;
+  }
+
+  .search-teacher-card__avatar.ant-avatar {
+    width: 56px;
+    height: 56px;
+  }
+
+  .search-teacher-card__meta {
+    gap: 5px 7px;
+    font-size: 8px;
+  }
+
+  .search-teacher-card__badges .ant-tag {
+    padding-inline: 5px;
+    font-size: 8px;
+  }
 }

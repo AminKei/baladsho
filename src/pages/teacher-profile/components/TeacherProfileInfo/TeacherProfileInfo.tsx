@@ -1,4 +1,3 @@
-
 import { Avatar, Card, Tag, Typography } from "antd";
 import {
   CheckCircleFilled,
@@ -47,9 +46,7 @@ function TeacherProfileInfo({ teacher }: TeacherProfileInfoProps) {
 
           <div className="teacher-profile-info__details">
             <div className="teacher-profile-info__name-row">
-              <h2 className="teacher-profile-info__name">
-                {fullName}
-              </h2>
+              <h2 className="teacher-profile-info__name">{fullName}</h2>
 
               {teacher.isVerified && (
                 <CheckCircleFilled className="teacher-profile-info__verified" />
@@ -60,21 +57,20 @@ function TeacherProfileInfo({ teacher }: TeacherProfileInfoProps) {
               {teacher.skillTitle}
             </Text>
           </div>
-
-          {teacher.introduction && (
-            <p className="teacher-profile-info__introduction">
-              {teacher.introduction}
-            </p>
-          )}
         </div>
+
+        {teacher.introduction && (
+          <p className="teacher-profile-info__introduction">
+            {teacher.introduction}
+          </p>
+        )}
 
         <div className="teacher-profile-info__stats">
           {teacher.profileViews !== undefined && (
             <div className="teacher-profile-info__stat teacher-profile-info__stat--primary">
               <EyeOutlined />
               <span>
-                {teacher.profileViews.toLocaleString("fa-IR")}
-                {" "}
+                {teacher.profileViews.toLocaleString("fa-IR")}{" "}
                 {dictionary.teacher.header.profileViews}
               </span>
             </div>
@@ -84,8 +80,7 @@ function TeacherProfileInfo({ teacher }: TeacherProfileInfoProps) {
             <div className="teacher-profile-info__stat">
               <TeamOutlined />
               <span>
-                {teacher.studentsCount.toLocaleString("fa-IR")}
-                {" "}
+                {teacher.studentsCount.toLocaleString("fa-IR")}{" "}
                 {dictionary.teacher.profile.studentsCount}
               </span>
             </div>

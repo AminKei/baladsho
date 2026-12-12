@@ -1,7 +1,10 @@
+
 .search-results {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
 }
 
 .search-results__empty {

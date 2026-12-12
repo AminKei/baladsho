@@ -15,77 +15,18 @@
 
   background: var(--app-surface);
   border-bottom: 1px solid var(--app-border);
-
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease;
 }
 
-/* لوگو */
-
 .app-header__logo {
-  display: flex;
-  align-items: center;
   justify-self: center;
-  gap: 9px;
-
   min-width: 0;
-
   color: var(--app-text);
   text-decoration: none;
-  flex-shrink: 0;
 }
 
 .app-header__logo:hover {
   color: var(--app-text);
 }
-
-.app-header__logo-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 34px;
-  height: 34px;
-
-  flex-shrink: 0;
-  border-radius: 10px;
-
-  color: #fff;
-  background: var(--app-primary);
-
-  font-size: 18px;
-}
-
-.app-header__logo-content {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-}
-
-.app-header__logo-title {
-  color: var(--app-text) !important;
-  font-size: 16px;
-  line-height: 1.5;
-}
-
-.app-header__logo-description {
-  color: var(--app-text-secondary) !important;
-  font-size: 9px;
-  line-height: 1.5;
-  white-space: nowrap;
-}
-
-/* دکمه‌های سمت چپ */
-
-.app-header__actions {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 10px;
-}
-
-/* ورود مدرس */
 
 .app-header__teacher-link {
   display: inline-flex;
@@ -105,9 +46,9 @@
   font-size: 11px;
   font-weight: 500;
   text-decoration: none;
+  white-space: nowrap;
 
   transition: all 0.2s ease;
-  white-space: nowrap;
 }
 
 .app-header__teacher-link:hover {
@@ -120,29 +61,6 @@
   font-size: 14px;
 }
 
-/* دکمه منو */
-
-.app-header__menu-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 34px;
-  height: 34px;
-  padding: 0;
-
-  color: var(--app-text);
-  font-size: 18px;
-  border-radius: 8px;
-}
-
-.app-header__menu-button:hover {
-  color: var(--app-primary) !important;
-  background: var(--app-primary-soft) !important;
-}
-
-/* موبایل‌های کوچک */
-
 @media (max-width: 360px) {
   .app-header {
     padding-inline: 10px;
@@ -152,21 +70,5 @@
   .app-header__teacher-link {
     padding-inline: 7px;
     font-size: 10px;
-  }
-
-  .app-header__actions {
-    gap: 5px;
-  }
-
-  .app-header__logo {
-    gap: 6px;
-  }
-
-  .app-header__logo-title {
-    font-size: 14px;
-  }
-
-  .app-header__logo-description {
-    font-size: 8px;
   }
 }

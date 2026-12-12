@@ -1,9 +1,5 @@
 
-.teacher-list-card {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-
+.teacher-list-card.ant-card {
   width: 100%;
   min-width: 0;
   padding: 12px;
@@ -13,33 +9,35 @@
   border: 1px solid var(--app-card-border);
   border-radius: var(--app-radius-lg);
 
-
-  cursor: pointer;
   transition:
     border-color 0.2s ease,
     background-color 0.2s ease,
     box-shadow 0.2s ease;
 }
 
-.teacher-list-card:hover {
+.teacher-list-card.ant-card:hover {
   border-color: var(--app-primary);
 }
 
-.teacher-list-card:active {
+.teacher-list-card.ant-card:active {
   transform: scale(0.995);
 }
 
-.teacher-list-card:focus-visible {
+.teacher-list-card.ant-card:focus-visible {
   outline: 2px solid var(--app-primary);
   outline-offset: 3px;
+}
+
+.teacher-list-card .ant-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0;
 }
 
 /* بخش اصلی کارت */
 
 .teacher-list-card__main {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
   min-width: 0;
 }
 
@@ -59,24 +57,17 @@
 }
 
 .teacher-list-card__content {
-  display: flex;
   flex: 1;
-  flex-direction: column;
-  gap: 4px;
-
   min-width: 0;
 }
 
 .teacher-list-card__identity {
-  display: flex;
-  align-items: center;
-  gap: 5px;
   min-width: 0;
 }
 
-.teacher-list-card__name {
-  margin: 0;
+.teacher-list-card__name.ant-typography {
   overflow: hidden;
+  margin: 0;
 
   color: var(--app-text);
   font-size: 12px;
@@ -92,18 +83,18 @@
   font-size: 12px;
 }
 
-.teacher-list-card__skill {
+.teacher-list-card__skill.ant-typography {
   color: var(--app-primary);
   font-size: 10px;
   font-weight: 600;
 }
 
-.teacher-list-card__description {
+.teacher-list-card__description.ant-typography {
+  display: block;
+  overflow: hidden;
   margin: 2px 0;
 
-  overflow: hidden;
   color: var(--app-text-secondary);
-
   font-size: 10px;
   line-height: 1.8;
 
@@ -114,20 +105,12 @@
 /* اطلاعات مدرس */
 
 .teacher-list-card__meta {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-
   color: var(--app-text-secondary);
   font-size: 9px;
 }
 
 .teacher-list-card__rating,
 .teacher-list-card__city {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
   white-space: nowrap;
 }
 
@@ -145,36 +128,42 @@
   font-size: 11px;
 }
 
-.teacher-list-card__mode {
-  white-space: nowrap;
+.teacher-list-card__meta .ant-typography {
+  margin: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.teacher-list-card__mode.ant-typography {
   color: var(--app-text-secondary);
+  white-space: nowrap;
 }
 
 /* علاقه‌مندی‌ها */
 
-.teacher-list-card__favorite {
-  display: grid;
+.teacher-list-card__favorite.ant-btn {
+  display: flex;
   flex: 0 0 32px;
-  place-items: center;
+  align-items: center;
+  justify-content: center;
 
   width: 32px;
+  min-width: 32px;
   height: 32px;
   padding: 0;
 
-  border: 1px solid var(--app-border);
+  border-color: var(--app-border);
   border-radius: var(--app-radius-sm);
 
   background: var(--app-surface-secondary);
   color: var(--app-text-tertiary);
 
+  box-shadow: none;
   font-size: 14px;
-  cursor: pointer;
-
-  transition: all 0.2s ease;
 }
 
-.teacher-list-card__favorite:hover,
-.teacher-list-card__favorite.is-active {
+.teacher-list-card__favorite.ant-btn:hover,
+.teacher-list-card__favorite.ant-btn.is-active {
   border-color: var(--app-error);
   background: var(--app-error-soft);
   color: var(--app-error);
@@ -183,24 +172,20 @@
 /* پایین کارت */
 
 .teacher-list-card__footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
-
   padding-top: 9px;
   border-top: 1px dashed var(--app-divider);
 }
 
 .teacher-list-card__price {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-
   color: var(--app-text-secondary);
   font-size: 9px;
   white-space: nowrap;
+}
+
+.teacher-list-card__price .ant-typography {
+  margin: 0;
+  color: inherit;
+  font-size: inherit;
 }
 
 .teacher-list-card__price strong {
@@ -216,22 +201,22 @@
 }
 
 .teacher-list-card__badges {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 5px;
+  min-width: 0;
 }
 
-.teacher-list-card__badge {
+.teacher-list-card__badge.ant-tag {
   display: inline-flex;
   align-items: center;
   gap: 4px;
 
   min-height: 23px;
+  margin: 0;
   padding: 3px 7px;
 
+  border: none;
   border-radius: 20px;
   font-size: 9px;
+  line-height: 1.5;
   white-space: nowrap;
 }
 
@@ -248,8 +233,11 @@
 /* نمایشگرهای کوچک */
 
 @media (max-width: 360px) {
-  .teacher-list-card {
+  .teacher-list-card.ant-card {
     padding: 10px;
+  }
+
+  .teacher-list-card .ant-card-body {
     gap: 8px;
   }
 

@@ -9,6 +9,7 @@ const search = {
   clearFilters: "پاک کردن فیلترها",
   applyFilters: "اعمال فیلترها",
   skill: "مهارت",
+  teachingMode:"",
   selectSkill: "مهارت مورد نظر را انتخاب کن",
   city: "شهر",
   selectCity: "شهر مورد نظر را انتخاب کن",

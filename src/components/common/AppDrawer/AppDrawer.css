@@ -1,6 +1,4 @@
 
-/* محدوده اصلی دراور */
-
 .app-drawer-root {
   position: absolute !important;
   inset: 0 !important;
@@ -14,12 +12,9 @@
   top: 0 !important;
   right: 0 !important;
   bottom: 0 !important;
-
   width: 320px !important;
   max-width: calc(100% - 48px);
   height: 100% !important;
-  max-height: none;
-
   box-shadow: -8px 0 30px rgb(0 0 0 / 12%);
 }
 
@@ -29,32 +24,19 @@
   background: rgb(0 0 0 / 45%);
 }
 
-/* بدنه اصلی دراور */
-
 .app-drawer .ant-drawer-content {
   display: flex;
   flex-direction: column;
-
-  width: 100%;
   height: 100%;
-  min-height: 0;
-
   overflow: hidden;
-
   background: var(--app-surface);
   color: var(--app-text);
 }
 
-/* هدر */
-
 .app-drawer .ant-drawer-header {
-  position: relative;
-
   flex: 0 0 64px;
   min-height: 64px;
-
   padding: 12px 20px;
-
   background: var(--app-surface);
   border-bottom: 1px solid var(--app-border);
 }
@@ -63,25 +45,35 @@
   justify-content: flex-start;
 }
 
-/* بدنه اسکرول‌پذیر */
+.app-drawer .ant-drawer-close {
+  position: absolute;
+  left: 16px;
+  right: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin: 0;
+  border-radius: 9px;
+  background: var(--app-surface-secondary);
+  color: var(--app-text-secondary);
+}
+
+.app-drawer .ant-drawer-close:hover {
+  color: var(--app-primary);
+  background: var(--app-primary-soft);
+}
 
 .app-drawer .ant-drawer-body {
-  flex: 1 1 auto;
-
-  width: 100%;
+  flex: 1;
   min-height: 0;
-  height: auto;
-  max-height: none;
-
   padding: 0;
-
   overflow-x: hidden;
   overflow-y: auto;
-
   overscroll-behavior: contain;
   scrollbar-width: thin;
   scrollbar-color: var(--app-border) transparent;
-
   background: var(--app-surface);
 }
 
@@ -94,358 +86,7 @@
   background: var(--app-border);
 }
 
-/* محتوای داخلی */
-
-.app-drawer__inner {
-  display: flex;
-  flex-direction: column;
-
-  width: 100%;
-  min-height: 100%;
-  height: auto;
-
-  box-sizing: border-box;
-  padding: 14px 18px 16px;
-
-  background: var(--app-surface);
-}
-
-/* عنوان دراور */
-
-.drawer-title {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-
-  color: var(--app-text);
-  font-size: 17px;
-  font-weight: 700;
-}
-
-.drawer-title-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 34px;
-  height: 34px;
-
-  border-radius: 10px;
-  background: var(--app-primary);
-  color: #fff;
-
-  font-size: 17px;
-}
-
-.drawer-title-text {
-  color: var(--app-text);
-}
-
-/* دکمه بستن */
-
-.app-drawer .ant-drawer-close {
-  position: absolute;
-  left: 16px;
-  right: auto;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 34px;
-  height: 34px;
-  margin: 0;
-
-  border-radius: 9px;
-  background: var(--app-surface-secondary);
-  color: var(--app-text-secondary);
-}
-
-.app-drawer .ant-drawer-close:hover {
-  color: var(--app-primary);
-  background: var(--app-primary-soft);
-}
-
-.drawer-close-icon {
-  font-size: 22px;
-  line-height: 1;
-}
-
-/* کارت ورود */
-
-.drawer-login-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-
-  width: 100%;
-  min-height: 68px;
-
-  padding: 12px 14px;
-  margin-bottom: 10px;
-
-  border: 1px solid var(--app-primary-soft);
-  border-radius: 13px;
-
-  background: var(--app-primary-soft);
-  color: var(--app-text);
-
-  text-align: right;
-  font-family: inherit;
-
-  cursor: pointer;
-
-  transition:
-    background 0.2s ease,
-    border-color 0.2s ease;
-}
-
-.drawer-login-card:hover {
-  border-color: var(--app-primary);
-}
-
-.drawer-login-card__content {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.drawer-login-card__title {
-  color: var(--app-primary);
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.drawer-login-card__subtitle {
-  color: var(--app-text-secondary);
-  font-size: 11px;
-}
-
-.drawer-login-card__arrow {
-  color: var(--app-primary);
-  font-size: 14px;
-}
-
-/* ردیف تغییر تم */
-
-.drawer-theme {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-
-  width: 100%;
-  min-height: 58px;
-
-  box-sizing: border-box;
-  padding: 9px 12px;
-  margin-bottom: 12px;
-
-  border: 1px solid var(--app-border);
-  border-radius: 12px;
-
-  background: var(--app-surface-secondary);
-}
-
-.drawer-theme__info {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-
-  min-width: 0;
-}
-
-.drawer-theme__icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  flex: 0 0 34px;
-  width: 34px;
-  height: 34px;
-
-  border-radius: 9px;
-  background: var(--app-primary-soft);
-  color: var(--app-primary);
-
-  font-size: 15px;
-}
-
-.drawer-theme__text {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-
-  min-width: 0;
-}
-
-.drawer-theme__title {
-  color: var(--app-text);
-  font-size: 11px;
-  font-weight: 600;
-}
-
-.drawer-theme__description {
-  color: var(--app-text-secondary);
-  font-size: 10px;
-}
-
-.drawer-theme .ant-switch {
-  flex-shrink: 0;
-  background: var(--app-text-tertiary);
-}
-
-.drawer-theme .ant-switch.ant-switch-checked {
-  background: var(--app-primary);
-}
-
-/* منوی اصلی */
-
-.drawer-menu {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-
-  padding-bottom: 12px;
-}
-
-.drawer-menu-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-
-  width: 100%;
-  min-height: 46px;
-
-  padding: 5px 4px;
-
-  border: none;
-  border-radius: 9px;
-
-  background: transparent;
-  color: var(--app-text-secondary);
-
-  font-family: inherit;
-  font-size: 12px;
-  text-align: right;
-
-  cursor: pointer;
-
-  transition:
-    background 0.2s ease,
-    color 0.2s ease;
-}
-
-.drawer-menu-item:hover {
-  background: var(--app-surface-secondary);
-  color: var(--app-primary);
-}
-
-.drawer-menu-item__icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  flex-shrink: 0;
-  width: 34px;
-  height: 34px;
-
-  border-radius: 9px;
-  background: var(--app-surface-secondary);
-  color: var(--app-primary);
-
-  font-size: 16px;
-}
-
-.drawer-menu-item:hover .drawer-menu-item__icon {
-  background: var(--app-primary-soft);
-}
-
-/* بخش مدرسان */
-
-.drawer-teacher-section {
-  padding-top: 14px;
-  margin-top: 3px;
-
-  border-top: 1px solid var(--app-border);
-}
-
-.drawer-teacher-section__title {
-  margin-bottom: 8px;
-  padding-inline: 3px;
-
-  color: var(--app-text-tertiary);
-  font-size: 10px;
-}
-
-.drawer-teacher-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-
-  width: 100%;
-  min-height: 54px;
-
-  padding: 7px 4px;
-  margin-bottom: 3px;
-
-  border: none;
-  border-radius: 9px;
-
-  background: transparent;
-  text-align: right;
-
-  cursor: pointer;
-
-  transition: background 0.2s ease;
-}
-
-.drawer-teacher-item:hover {
-  background: var(--app-surface-secondary);
-}
-
-.drawer-teacher-item__content {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.drawer-teacher-item__title {
-  color: var(--app-text);
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.drawer-teacher-item__subtitle {
-  color: var(--app-text-tertiary);
-  font-size: 10px;
-}
-
-.drawer-teacher-item__icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  flex-shrink: 0;
-  width: 34px;
-  height: 34px;
-
-  border-radius: 9px;
-  background: var(--app-surface-secondary);
-  color: var(--app-primary);
-
-  font-size: 16px;
-}
-
-/* موبایل کوچک */
-
 @media (max-width: 360px) {
-  .app-drawer__inner {
-    padding-inline: 13px;
-  }
-
   .app-drawer .ant-drawer-header {
     padding-inline: 15px;
   }

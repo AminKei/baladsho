@@ -1,8 +1,7 @@
-
-import { Button, Drawer, Select, Space } from "antd";
+import { Button, Drawer, Switch } from "antd";
+import { CloseOutlined } from "@ant-design/icons";
 
 import { dictionary } from "@/dictionaries";
-import { skillsByCategory } from "@/pages/category-detail/category-detail.data";
 import { searchFilterOptions } from "../../search.options";
 
 import type { SearchFilters } from "../../search.types";
@@ -24,74 +23,160 @@ const SearchFilterDrawer = ({
   onChange,
   onReset,
 }: SearchFilterDrawerProps) => {
-  const { search } = dictionary;
+  const { search, categories } = dictionary;
 
-  const availableSkills = filters.categorySlug
-    ? skillsByCategory[filters.categorySlug] ?? []
-    : Object.values(skillsByCategory).flat();
+  const handleCategoryChange = (categorySlug: string) => {
+    onChange({
+      categorySlug:
+        filters.categorySlug === categorySlug ? undefined : categorySlug,
+      skillId: undefined,
+    });
+  };
 
-  const skillOptions = availableSkills
-    .filter((skill) => skill.isActive)
-    .map((skill) => ({
-      label: skill.title,
-      value: skill.id,
-    }));
+  const handleCityChange = (city: string) => {
+    onChange({
+      city: filters.city === city ? undefined : city,
+    });
+  };
 
-  const showCityFilter = filters.teachingMode !== "online";
+  const handleModeChange = (teachingMode: SearchFilters["teachingMode"]) => {
+    onChange({
+      teachingMode,
+      ...(teachingMode === "online" ? { city: undefined } : {}),
+    });
+  };
+
+  const modes = [
+    { label: search.allModes, value: "all" },
+    { label: categories.onlineTeachers, value: "online" },
+    {
+      label: categories.inPersonTeachers,
+      value: "in-person",
+    },
+  ] as const;
 
   return (
     <Drawer
-      title={search.advancedFilters}
       placement="bottom"
       open={open}
       onClose={onClose}
-      height="75%"
+      height="70%"
+      title={null}
+      closable={false}
       getContainer={false}
       rootStyle={{ position: "absolute" }}
       rootClassName="search-filter-drawer-root"
       className="search-filter-drawer"
       footer={
-        <Space className="search-filter-drawer__footer">
-          <Button onClick={onReset}>
+        <div className="search-filter-drawer__footer">
+          <Button className="search-filter-drawer__reset" onClick={onReset}>
             {search.clearFilters}
           </Button>
 
-          <Button type="primary" onClick={onClose}>
+          <Button
+            type="primary"
+            className="search-filter-drawer__apply"
+            onClick={onClose}
+          >
             {search.applyFilters}
           </Button>
-        </Space>
+        </div>
       }
     >
       <div className="search-filter-drawer__content">
-        <div className="search-filter-drawer__field">
-          <label>{search.skill}</label>
+        <div className="search-filter-drawer__handle" />
 
-          <Select
-            allowClear
-            showSearch
-            optionFilterProp="label"
-            placeholder={search.selectSkill}
-            options={skillOptions}
-            value={filters.skillId}
-            onChange={(value) => onChange({ skillId: value })}
+        <div className="search-filter-drawer__header">
+          <div className="search-filter-drawer__heading">
+            <h3>{search.advancedFilters}</h3>
+            <p>{search.description}</p>
+          </div>
+
+          <Button
+            type="text"
+            className="search-filter-drawer__close"
+            icon={<CloseOutlined />}
+            onClick={onClose}
+            aria-label={search.advancedFilters}
           />
         </div>
 
-        {showCityFilter && (
-          <div className="search-filter-drawer__field">
-            <label>{search.city}</label>
+        <section className="search-filter-drawer__section">
+          <h4>{categories.title}</h4>
 
-            <Select
-              allowClear
-              showSearch
-              optionFilterProp="label"
-              placeholder={search.selectCity}
-              options={searchFilterOptions.cities}
-              value={filters.city}
-              onChange={(value) => onChange({ city: value })}
-            />
+          <div className="search-filter-drawer__chips">
+            {searchFilterOptions.categories.map((category) => {
+              const selected = filters.categorySlug === category.value;
+
+              return (
+                <Button
+                  key={category.value}
+                  className={`search-filter-drawer__chip ${
+                    selected ? "is-selected" : ""
+                  }`}
+                  onClick={() => handleCategoryChange(String(category.value))}
+                >
+                  {category.label}
+                </Button>
+              );
+            })}
           </div>
+        </section>
+
+        <section className="search-filter-drawer__section">
+          <h4>{search.teachingMode}</h4>
+
+          <h4>{dictionary.common.techType}</h4>
+          <div className="search-filter-drawer__mode-options">
+            {modes.map((mode) => (
+              <Button
+                key={mode.value}
+                className={`search-filter-drawer__mode ${
+                  filters.teachingMode === mode.value ? "is-selected" : ""
+                }`}
+                onClick={() =>
+                  handleModeChange(mode.value as SearchFilters["teachingMode"])
+                }
+              >
+                {mode.label}
+              </Button>
+            ))}
+          </div>
+        </section>
+        {filters.teachingMode !== "online" && (
+          <section className="search-filter-drawer__section">
+            <h4>{search.city}</h4>
+
+            <div className="search-filter-drawer__chips search-filter-drawer__cities">
+              {searchFilterOptions.cities.map((city) => {
+                const selected = filters.city === city.value;
+
+                return (
+                  <Button
+                    key={city.value}
+                    className={`search-filter-drawer__chip ${
+                      selected ? "is-selected" : ""
+                    }`}
+                    onClick={() => handleCityChange(String(city.value))}
+                  >
+                    {city.label}
+                  </Button>
+                );
+              })}
+            </div>
+          </section>
         )}
+
+        <section className="search-filter-drawer__verified">
+          <div className="search-filter-drawer__verified-text">
+            <h4>{search.onlyVerified}</h4>
+          </div>
+
+          <Switch
+            checked={filters.onlyVerified}
+            onChange={(checked) => onChange({ onlyVerified: checked })}
+          />
+        </section>
       </div>
     </Drawer>
   );

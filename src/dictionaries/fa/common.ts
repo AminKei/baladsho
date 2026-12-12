@@ -21,6 +21,7 @@ const common = {
   retry: "تلاش مجدد",
   notFound: "صفحه موردنظر پیدا نشد.",
   success: "عملیات با موفقیت انجام شد",
+  techType:"شیوه تدریس"
 };
 
 export default common;

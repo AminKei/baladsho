@@ -14,7 +14,6 @@ import CategoriesPage from "@/pages/categories/CategoriesPage";
 import CategoryDetailPage from "@/pages/category-detail/CategoryDetailPage";
 import SearchPage from "@/pages/search/SearchPage";
 import TeacherProfilePage from "@/pages/teacher-profile/TeacherProfilePage";
-import TeachersPage from "@/pages/teachers/TeachersPage";
 
 function TemporaryPage() {
   return <div />;
@@ -32,7 +31,6 @@ export const router = createBrowserRouter([
       {
         path: ROUTES.SEARCH,
         element: <SearchPage />,
-        
       },
       {
         path: ROUTES.CATEGORIES,
@@ -46,10 +44,7 @@ export const router = createBrowserRouter([
         path: ROUTES.TEACHER_PROFILE,
         element: <TeacherProfilePage />,
       },
-          {
-        path: ROUTES.TEACHERS,
-        element: <TeachersPage />,
-      },
+
       {
         path: ROUTES.TERMS,
         element: <TemporaryPage />,

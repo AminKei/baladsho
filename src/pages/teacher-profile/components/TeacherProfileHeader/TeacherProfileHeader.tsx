@@ -1,9 +1,5 @@
-
 import { Button, Typography } from "antd";
-import {
-  ArrowRightOutlined,
-  FlagOutlined,
-} from "@ant-design/icons";
+import { ArrowRightOutlined, FlagOutlined } from "@ant-design/icons";
 
 import { dictionary } from "@/dictionaries";
 
@@ -16,10 +12,7 @@ interface TeacherProfileHeaderProps {
   onReport: () => void;
 }
 
-function TeacherProfileHeader({
-  onBack,
-  onReport,
-}: TeacherProfileHeaderProps) {
+function TeacherProfileHeader({ onBack, onReport }: TeacherProfileHeaderProps) {
   return (
     <header className="teacher-profile-header" dir="rtl">
       <button
