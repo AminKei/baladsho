@@ -1,0 +1,123 @@
+.user-account-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 14px 24px;
+  min-width: 0;
+}
+
+.user-account-page__title {
+  margin: 0 !important;
+  color: var(--app-text) !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+}
+
+.user-account-page__welcome-card {
+  position: relative;
+  overflow: hidden;
+  border: 0;
+  border-radius: 17px;
+  background: linear-gradient(
+    125deg,
+    #167b6b 0%,
+    #176f60 55%,
+    #356f59 100%
+  );
+}
+
+.user-account-page__welcome-card .ant-card-body {
+  position: relative;
+  z-index: 1;
+  padding: 17px 16px;
+}
+
+.user-account-page__welcome-content {
+  position: relative;
+  z-index: 2;
+}
+
+.user-account-page__decoration {
+  position: absolute;
+  border: 9px solid rgb(255 255 255 / 7%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.user-account-page__decoration--one {
+  top: -38px;
+  left: -22px;
+  width: 120px;
+  height: 120px;
+}
+
+.user-account-page__decoration--two {
+  top: -20px;
+  left: 20px;
+  width: 80px;
+  height: 80px;
+  border-width: 6px;
+}
+
+.user-account-page__welcome-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: rgb(255 255 255 / 15%);
+  color: #fff;
+  font-size: 20px;
+}
+
+.user-account-page__welcome-title {
+  margin: 0 !important;
+  color: #fff !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+}
+
+.user-account-page__welcome-description {
+  color: rgb(255 255 255 / 78%) !important;
+  font-size: 10px;
+  line-height: 1.9;
+}
+
+.user-account-page__login-button {
+  align-self: flex-start;
+  height: 36px;
+  padding-inline: 15px;
+  border: 0;
+  border-radius: 9px;
+  background: #fff;
+  color: #176f60;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.user-account-page__login-button:hover {
+  background: #f0f8f5 !important;
+  color: #176f60 !important;
+}
+
+.user-account-page__logout-card {
+  width: 100%;
+  border-color: var(--app-card-border);
+  border-radius: 14px;
+  background: var(--app-card-bg);
+}
+
+.user-account-page__logout-card .ant-card-body {
+  padding: 12px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .user-account-page__welcome-card {
+    transition: filter 0.2s ease;
+  }
+
+  .user-account-page__welcome-card:hover {
+    filter: brightness(1.03);
+  }
+}

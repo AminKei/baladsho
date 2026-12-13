@@ -1,0 +1,130 @@
+.user-account-menu {
+  width: 100%;
+  min-width: 0;
+}
+
+.user-account-menu__benefits-card,
+.user-account-menu__list-card,
+.user-account-menu__quick-card {
+  border-color: var(--app-card-border);
+  border-radius: 15px;
+  background: var(--app-card-bg);
+}
+
+.user-account-menu__benefits-card .ant-card-body {
+  padding: 14px 13px;
+}
+
+.user-account-menu__benefits-title {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--app-text);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.user-account-menu__benefit-icon {
+  display: flex;
+  flex: 0 0 30px;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--app-primary-soft);
+  color: var(--app-primary);
+  font-size: 14px;
+}
+
+.user-account-menu__benefit-label {
+  color: var(--app-text-secondary);
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+.user-account-menu__quick-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.user-account-menu__quick-card .ant-card-body {
+  padding: 18px 12px;
+}
+
+.user-account-menu__quick-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--app-primary-soft);
+  color: var(--app-primary);
+  font-size: 20px;
+}
+
+.user-account-menu__quick-label {
+  color: var(--app-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.user-account-menu__list-card {
+  overflow: hidden;
+}
+
+.user-account-menu__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 58px;
+  padding: 9px 13px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: right;
+  transition: background-color 0.2s ease;
+}
+
+.user-account-menu__item:hover {
+  background: var(--app-surface-secondary);
+}
+
+.user-account-menu__item-icon {
+  display: flex;
+  flex: 0 0 36px;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--app-surface-secondary);
+  color: var(--app-primary);
+  font-size: 16px;
+}
+
+.user-account-menu__item-label {
+  color: var(--app-text);
+  font-size: 11px;
+}
+
+.user-account-menu__arrow {
+  color: var(--app-text-tertiary);
+  font-size: 10px;
+}
+
+.user-account-menu__list-card .ant-divider {
+  margin: 0;
+  border-color: var(--app-divider);
+}
+
+.user-account-menu__notification {
+  min-height: 60px;
+  padding: 10px 16px;
+}
+
+.user-account-menu .ant-switch {
+  flex-shrink: 0;
+}

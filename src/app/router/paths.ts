@@ -1,4 +1,3 @@
-
 export const ROUTES = {
   HOME: "/",
   SEARCH: "/search",
@@ -9,8 +8,8 @@ export const ROUTES = {
 
   USER_LOGIN: "/account/login",
   USER_OTP: "/account/verify",
+  USER_COMPLETE_PROFILE: "/account/complete-profile",
   USER_PROFILE: "/account",
-
   TEACHER_LOGIN: "/teacher/login",
   TEACHER_OTP: "/teacher/verify",
   TEACHER_REGISTER: "/teacher/register",

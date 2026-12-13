@@ -1,0 +1,106 @@
+
+.user-profile-card {
+  width: 100%;
+  overflow: hidden;
+  border-color: var(--app-card-border);
+  border-radius: 18px;
+  background: var(--app-card-bg);
+}
+
+.user-profile-card__cover {
+  height: 64px;
+  background: var(--app-primary);
+}
+
+.user-profile-card__content {
+  padding: 0 16px 16px;
+}
+
+.user-profile-card__main {
+  min-height: 78px;
+}
+
+.user-profile-card__avatar {
+  flex-shrink: 0;
+  margin-top: -35px;
+  border: 3px solid var(--app-card-bg);
+  background: var(--app-primary-soft);
+  color: var(--app-primary);
+}
+
+.user-profile-card__edit {
+  margin-top: 20px;
+  border-radius: 20px;
+  background: var(--app-primary-soft);
+  color: var(--app-primary);
+}
+
+.user-profile-card__details {
+  margin-top: 2px;
+}
+
+.user-profile-card__name {
+  margin: 0 !important;
+  color: var(--app-text) !important;
+}
+
+.user-profile-card__status {
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+.user-profile-card__status--active {
+  background: var(--app-success-soft);
+  color: var(--app-success);
+}
+
+.user-profile-card__status--inactive {
+  background: var(--app-surface-secondary);
+  color: var(--app-text-secondary);
+}
+
+.user-profile-card__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: var(--app-surface-secondary);
+  color: var(--app-text-secondary);
+  font-size: 11px;
+}
+
+.user-profile-card__mobile {
+  margin-top: 4px;
+  color: var(--app-text-secondary);
+  font-size: 12px;
+  text-align: right;
+}
+
+.user-profile-card__stats {
+  border-top: 1px solid var(--app-divider);
+}
+
+.user-profile-card__stat {
+  flex: 1;
+  min-width: 0;
+  gap: 4px;
+  padding: 12px 4px;
+  text-align: center;
+}
+
+.user-profile-card__stat + .user-profile-card__stat {
+  border-right: 1px solid var(--app-divider);
+}
+
+.user-profile-card__stat-value {
+  margin: 0 !important;
+  color: var(--app-text) !important;
+}
+
+.user-profile-card__stat-label {
+  color: var(--app-text-secondary);
+  font-size: 10px;
+  text-align: center;
+}

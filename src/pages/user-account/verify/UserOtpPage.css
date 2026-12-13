@@ -1,0 +1,75 @@
+.user-otp-page {
+  min-height: calc(100dvh - 40px);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.user-otp-page__back {
+  align-self: flex-start;
+  color: var(--app-text-secondary);
+}
+
+.user-otp-page__content {
+  width: 100%;
+  margin: auto 0;
+  padding-bottom: 48px;
+}
+
+.user-otp-page__icon {
+  width: 76px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 24px;
+  background: var(--app-primary-soft);
+  color: var(--app-primary);
+  font-size: 32px;
+  margin-bottom: 24px;
+}
+
+.user-otp-page__title {
+  margin: 0 0 8px !important;
+  color: var(--app-text) !important;
+}
+
+.user-otp-page__description {
+  color: var(--app-text-secondary);
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.user-otp-page__mobile {
+  margin-bottom: 24px;
+  color: var(--app-text);
+}
+
+.user-otp-page__card {
+  width: 100%;
+  background: var(--app-card-bg);
+  border: 1px solid var(--app-card-border);
+  border-radius: 16px;
+}
+
+.user-otp-page__card .ant-card-body {
+  padding: 24px 20px;
+}
+
+.user-otp-page__card .ant-otp {
+  justify-content: center;
+  direction: ltr;
+}
+
+.user-otp-page__card .ant-otp input {
+  text-align: center;
+}
+
+.user-otp-page__submit {
+  margin-top: 28px;
+  margin-bottom: 8px;
+}
+
+.user-otp-page__resend {
+  color: var(--app-primary);
+}

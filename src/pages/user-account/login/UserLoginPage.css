@@ -1,0 +1,66 @@
+
+.user-login-page {
+  min-height: calc(100dvh - 40px);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.user-login-page__back {
+  align-self: flex-start;
+  color: var(--app-text-secondary);
+}
+
+.user-login-page__content {
+  width: 100%;
+  margin: auto 0;
+  padding-bottom: 48px;
+}
+
+.user-login-page__logo {
+  width: 76px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 24px;
+  background: var(--app-primary-soft);
+  color: var(--app-primary);
+  font-size: 32px;
+  margin-bottom: 24px;
+}
+
+.user-login-page__title {
+  margin: 0 0 8px !important;
+  color: var(--app-text) !important;
+}
+
+.user-login-page__description {
+  color: var(--app-text-secondary);
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.user-login-page__card {
+  width: 100%;
+  background: var(--app-card-bg);
+  border: 1px solid var(--app-card-border);
+  border-radius: 16px;
+}
+
+.user-login-page__card .ant-card-body {
+  padding: 20px;
+}
+
+.user-login-page__card .ant-form-item-label > label {
+  color: var(--app-text);
+}
+
+.user-login-page__card .ant-input-affix-wrapper {
+  border-radius: 10px;
+}
+
+.user-login-page__submit {
+  margin-bottom: 0;
+  margin-top: 24px;
+}

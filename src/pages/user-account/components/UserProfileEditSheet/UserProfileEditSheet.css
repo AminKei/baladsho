@@ -1,0 +1,21 @@
+.user-profile-edit-sheet-root {
+  position: absolute !important;
+  inset: 0 !important;
+  overflow: hidden;
+  z-index: 1000;
+}
+
+.user-profile-edit-sheet-root .ant-drawer-content-wrapper {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100% !important;
+  max-width: 430px;
+  margin-inline: auto;
+}
+
+.user-profile-edit-sheet-root .ant-drawer-mask {
+  position: absolute;
+  inset: 0;
+}

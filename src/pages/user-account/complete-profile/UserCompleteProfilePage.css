@@ -1,0 +1,73 @@
+
+.user-complete-profile {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 16px;
+}
+
+.user-complete-profile__content {
+  width: 100%;
+  margin: auto 0;
+}
+
+.user-complete-profile__title {
+  margin: 0 0 8px !important;
+  color: var(--app-text) !important;
+  text-align: center;
+}
+
+.user-complete-profile__description {
+  margin-bottom: 24px;
+  color: var(--app-text-secondary);
+  text-align: center;
+}
+
+.user-complete-profile__card {
+  width: 100%;
+  border-color: var(--app-card-border);
+  border-radius: 16px;
+  background: var(--app-card-bg);
+}
+
+.user-complete-profile__card .ant-card-body {
+  padding: 24px 20px;
+}
+
+.user-complete-profile__avatar-wrapper {
+  position: relative;
+  cursor: pointer;
+}
+
+.user-complete-profile__avatar {
+  background: var(--app-primary-soft);
+  color: var(--app-primary);
+}
+
+.user-complete-profile__camera {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--app-card-bg);
+  border-radius: 50%;
+  background: var(--app-primary);
+  color: white;
+}
+
+.user-complete-profile__avatar-hint {
+  color: var(--app-text-secondary);
+  font-size: 12px;
+}
+
+.user-complete-profile__form {
+  margin-top: 28px;
+}
+
+.user-complete-profile__form .ant-form-item-label > label {
+  color: var(--app-text);
+}
