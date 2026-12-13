@@ -1,4 +1,4 @@
-import { Empty } from "antd";
+import { Empty, Flex } from "antd";
 
 import type { CategorySkill } from "@/features/categories/types/skill.types";
 import { dictionary } from "@/dictionaries";
@@ -12,34 +12,27 @@ interface CategorySkillsProps {
   onSkillClick?: (skill: CategorySkill) => void;
 }
 
-function CategorySkills({
-  skills,
-  onSkillClick,
-}: CategorySkillsProps) {
+function CategorySkills({ skills, onSkillClick }: CategorySkillsProps) {
   const activeSkills = skills
     .filter((skill) => skill.isActive)
     .sort((a, b) => a.order - b.order);
 
   if (activeSkills.length === 0) {
     return (
-      <section className="category-skills" dir="rtl">
+      <Flex vertical className="category-skills" dir="rtl">
         <Empty description={dictionary.categories.noSkills} />
-      </section>
+      </Flex>
     );
   }
 
   return (
-    <section className="category-skills" dir="rtl">
+    <Flex vertical className="category-skills" dir="rtl">
       <div className="category-skills__list">
         {activeSkills.map((skill) => (
-          <SkillCard
-            key={skill.id}
-            skill={skill}
-            onClick={onSkillClick}
-          />
+          <SkillCard key={skill.id} skill={skill} onClick={onSkillClick} />
         ))}
       </div>
-    </section>
+    </Flex>
   );
 }
 

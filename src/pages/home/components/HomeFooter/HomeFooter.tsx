@@ -1,5 +1,4 @@
-
-import { Typography } from "antd";
+import { Flex, Typography } from "antd";
 import {
   CompassOutlined,
   EnvironmentOutlined,
@@ -37,56 +36,48 @@ function HomeFooter() {
   return (
     <footer className="home-footer" dir="rtl">
       {/* معرفی برند */}
-      <div className="home-footer__brand">
-        <div className="home-footer__brand-heading">
-          <div className="home-footer__logo">
+      <Flex vertical className="home-footer__brand" gap={0}>
+        <Flex align="center" gap={10}>
+          <Flex align="center" justify="center" className="home-footer__logo">
             <CompassOutlined />
-          </div>
+          </Flex>
 
-          <div className="home-footer__brand-info">
+          <Flex vertical gap={3} className="home-footer__brand-info">
             <Title level={5}>{dictionary.common.appName}</Title>
             <Text>{content.quickAccess}</Text>
-          </div>
-        </div>
+          </Flex>
+        </Flex>
 
         <Paragraph className="home-footer__description">
           {content.description}
         </Paragraph>
-      </div>
+      </Flex>
 
       {/* لینک‌ها */}
-      <div className="home-footer__links">
-        <div className="home-footer__link-group">
-          <Text strong>{content.quickAccess}</Text>
+      <Flex className="home-footer__links" gap={20}>
+        {[quickLinks, usefulLinks].map((links, index) => (
+          <Flex
+            key={index}
+            vertical
+            align="flex-start"
+            gap={17}
+            className="home-footer__link-group"
+          >
+            <Text strong>
+              {index === 0 ? content.quickAccess : content.usefulLinks}
+            </Text>
 
-          {quickLinks.map((link) => (
-            <Link
-              key={link.to}
-              to={link.to}
-              className="home-footer__link"
-            >
-              {link.label}
-            </Link>
-          ))}
-        </div>
-
-        <div className="home-footer__link-group">
-          <Text strong>{content.usefulLinks}</Text>
-
-          {usefulLinks.map((link) => (
-            <Link
-              key={link.to}
-              to={link.to}
-              className="home-footer__link"
-            >
-              {link.label}
-            </Link>
-          ))}
-        </div>
-      </div>
+            {links.map((link) => (
+              <Link key={link.to} to={link.to} className="home-footer__link">
+                {link.label}
+              </Link>
+            ))}
+          </Flex>
+        ))}
+      </Flex>
 
       {/* اطلاعات تماس */}
-      <div className="home-footer__contact">
+      <Flex vertical gap={14} className="home-footer__contact">
         <a
           href="tel:+982191001234"
           className="home-footer__contact-item"
@@ -105,19 +96,24 @@ function HomeFooter() {
           <span>hello@baladsho.ir</span>
         </a>
 
-        <div className="home-footer__contact-item">
+        <Flex align="center" gap={10} className="home-footer__contact-item">
           <EnvironmentOutlined />
           <span>تهران، خیابان ولیعصر، پلاک ۱۲۴۰</span>
-        </div>
-      </div>
+        </Flex>
+      </Flex>
 
       {/* پایین فوتر */}
-      <div className="home-footer__bottom">
+      <Flex
+        align="center"
+        justify="space-between"
+        gap={10}
+        className="home-footer__bottom"
+      >
         <Text className="home-footer__copyright">
           © {new Date().getFullYear()} {content.copyright}
         </Text>
 
-        <div className="home-footer__socials">
+        <Flex align="center" gap={7} className="home-footer__socials">
           <span className="home-footer__social-icon">
             <InstagramOutlined />
           </span>
@@ -129,8 +125,8 @@ function HomeFooter() {
           <span className="home-footer__social-icon">
             <CompassOutlined />
           </span>
-        </div>
-      </div>
+        </Flex>
+      </Flex>
     </footer>
   );
 }

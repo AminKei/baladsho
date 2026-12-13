@@ -1,23 +1,22 @@
-
-import { Empty } from "antd";
+import { Badge, Empty, Flex, Typography } from "antd";
 
 import type { TeacherCardData } from "@/features/teachers/types/teacher-card.types";
 import { dictionary } from "@/dictionaries";
 
 import type { CategoryTeacher } from "../../category-teachers.data";
 
-import "./CategoryTeachers.css";
 import TeacherListCard from "@/components/common/TeacherCards/TeacherListCard/TeacherListCard";
+
+import "./CategoryTeachers.css";
+
+const { Title } = Typography;
 
 interface CategoryTeachersProps {
   teachers: CategoryTeacher[];
   onTeacherClick: (teacherId: string) => void;
 }
 
-function CategoryTeachers({
-  teachers,
-  onTeacherClick,
-}: CategoryTeachersProps) {
+function CategoryTeachers({ teachers, onTeacherClick }: CategoryTeachersProps) {
   const approvedTeachers = teachers.filter(
     (teacher) => teacher.status === "approved",
   );
@@ -32,16 +31,25 @@ function CategoryTeachers({
   }
 
   return (
-    <section className="category-teachers">
-      <div className="category-teachers__header">
-        <h3>{dictionary.categories.relatedTeachers}</h3>
+    <Flex vertical gap={12} className="category-teachers" dir="rtl">
+      <Flex
+        align="center"
+        justify="space-between"
+        gap={12}
+        className="category-teachers__header"
+      >
+        <Title level={5} className="category-teachers__title">
+          {dictionary.categories.relatedTeachers}
+        </Title>
 
-        <span className="category-teachers__count">
-          {approvedTeachers.length.toLocaleString("fa-IR")}
-        </span>
-      </div>
+        <Badge
+          count={approvedTeachers.length.toLocaleString("fa-IR")}
+          className="category-teachers__count"
+          showZero
+        />
+      </Flex>
 
-      <div className="category-teachers__list">
+      <Flex vertical gap={12} className="category-teachers__list">
         {approvedTeachers.map((teacher) => {
           const teacherCardData: TeacherCardData = {
             id: teacher.id,
@@ -65,8 +73,8 @@ function CategoryTeachers({
             />
           );
         })}
-      </div>
-    </section>
+      </Flex>
+    </Flex>
   );
 }
 

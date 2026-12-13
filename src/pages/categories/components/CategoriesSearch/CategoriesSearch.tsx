@@ -1,5 +1,7 @@
-import { Button, Input } from "antd";
+
+import { Flex, Input, Button } from "antd";
 import { SearchOutlined } from "@ant-design/icons";
+import type { FormEvent } from "react";
 
 import { dictionary } from "@/dictionaries";
 
@@ -16,16 +18,18 @@ function CategoriesSearch({
   onChange,
   onSearch,
 }: CategoriesSearchProps) {
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     onSearch(value.trim());
   };
 
   return (
-    <form
+    <Flex
+      component="form"
       className="categories-search"
-      onSubmit={handleSubmit}
+      align="center"
       dir="rtl"
+      onSubmit={handleSubmit as any}
     >
       <Input
         className="categories-search__input"
@@ -43,7 +47,7 @@ function CategoriesSearch({
         icon={<SearchOutlined />}
         aria-label={dictionary.common.search}
       />
-    </form>
+    </Flex>
   );
 }
 

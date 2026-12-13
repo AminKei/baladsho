@@ -1,4 +1,3 @@
-
 import {
   BgColorsOutlined,
   CameraOutlined,
@@ -7,7 +6,7 @@ import {
   LeftOutlined,
   TranslationOutlined,
 } from "@ant-design/icons";
-import { Typography } from "antd";
+import { Button, Flex, Typography } from "antd";
 import { useNavigate } from "react-router-dom";
 
 import { dictionary } from "@/dictionaries";
@@ -33,18 +32,18 @@ function PopularCategories() {
   const navigate = useNavigate();
 
   const handleCategoryClick = (slug: string) => {
-    navigate(
-      ROUTES.CATEGORY_DETAIL.replace(
-        ":slug",
-        encodeURIComponent(slug),
-      ),
-    );
+    navigate(ROUTES.CATEGORY_DETAIL.replace(":slug", encodeURIComponent(slug)));
   };
 
   return (
-    <section className="popular-categories" dir="rtl">
-      <div className="popular-categories__header">
-        <div className="popular-categories__heading">
+    <Flex vertical component="section" className="popular-categories" dir="rtl">
+      <Flex
+        align="flex-start"
+        justify="space-between"
+        gap={10}
+        className="popular-categories__header"
+      >
+        <Flex vertical gap={4} className="popular-categories__heading">
           <Title level={4} className="popular-categories__title">
             {dictionary.home.categories.title}
           </Title>
@@ -52,43 +51,49 @@ function PopularCategories() {
           <Text className="popular-categories__description">
             {dictionary.home.categories.description}
           </Text>
-        </div>
+        </Flex>
 
-        <button
-          type="button"
+        <Button
+          type="text"
           className="popular-categories__view-all"
           onClick={() => navigate(ROUTES.CATEGORIES)}
+          icon={<LeftOutlined />}
+          iconPlacement="end"
         >
-          <span>{dictionary.common.viewAll}</span>
-          <LeftOutlined />
-        </button>
-      </div>
+          {dictionary.common.viewAll}
+        </Button>
+      </Flex>
 
-      <div className="popular-categories__grid">
+      <Flex align="flex-start" gap={24} className="popular-categories__grid">
         {popularCategories.map((category) => {
           const Icon =
-            categoryIcons[category.icon as CategoryIconKey] ??
-            CodeOutlined;
+            categoryIcons[category.icon as CategoryIconKey] ?? CodeOutlined;
 
           return (
-            <button
-              type="button"
+            <Button
               key={category.id}
+              type="text"
               className="popular-categories__item"
               onClick={() => handleCategoryClick(category.slug)}
             >
-              <span className="popular-categories__icon">
-                <Icon />
-              </span>
+              <Flex vertical align="center" gap={7}>
+                <Flex
+                  align="center"
+                  justify="center"
+                  className="popular-categories__icon"
+                >
+                  <Icon />
+                </Flex>
 
-              <span className="popular-categories__item-title">
-                {category.title}
-              </span>
-            </button>
+                <Text className="popular-categories__item-title">
+                  {category.title}
+                </Text>
+              </Flex>
+            </Button>
           );
         })}
-      </div>
-    </section>
+      </Flex>
+    </Flex>
   );
 }
 

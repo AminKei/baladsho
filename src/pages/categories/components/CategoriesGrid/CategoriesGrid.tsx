@@ -1,4 +1,4 @@
-import { Empty } from "antd";
+import { Empty, Flex } from "antd";
 
 import type { Category } from "@/features/categories/types/category.types";
 import { dictionary } from "@/dictionaries";
@@ -6,17 +6,12 @@ import { skillsByCategory } from "@/pages/category-detail/category-detail.data";
 
 import CategoryCard from "../CategoryCard/CategoryCard";
 
-import "./CategoriesGrid.css";
-
 interface CategoriesGridProps {
   categories: Category[];
   onCategoryClick: (slug: string) => void;
 }
 
-function CategoriesGrid({
-  categories,
-  onCategoryClick,
-}: CategoriesGridProps) {
+function CategoriesGrid({ categories, onCategoryClick }: CategoriesGridProps) {
   const activeCategories = categories
     .filter((category) => category.isActive)
     .sort((a, b) => a.order - b.order);
@@ -24,13 +19,14 @@ function CategoriesGrid({
   if (activeCategories.length === 0) {
     return (
       <Empty
+        image={Empty.PRESENTED_IMAGE_SIMPLE}
         description={dictionary.categories.noSearchResults}
       />
     );
   }
 
   return (
-    <div className="categories-grid">
+    <Flex vertical gap={12} style={{ width: "100%" }}>
       {activeCategories.map((category) => {
         const skills =
           skillsByCategory[category.slug]
@@ -51,7 +47,7 @@ function CategoriesGrid({
           />
         );
       })}
-    </div>
+    </Flex>
   );
 }
 

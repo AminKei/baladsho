@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { Flex, Typography, theme } from "antd";
 
 import { ROUTES } from "@/app/router/paths";
 import { dictionary } from "@/dictionaries";
@@ -11,11 +12,13 @@ import CategoriesGrid from "./components/CategoriesGrid/CategoriesGrid";
 import { categories } from "./categories.data";
 import { skillsByCategory } from "@/pages/category-detail/category-detail.data";
 
-import "./CategoriesPage.css";
+const { Title } = Typography;
 
 function CategoriesPage() {
   const navigate = useNavigate();
   const [searchValue, setSearchValue] = useState("");
+
+  const { token } = theme.useToken();
 
   const activeCategories = useMemo(
     () => categories.filter((category) => category.isActive),
@@ -25,9 +28,8 @@ function CategoriesPage() {
   const totalSkills = useMemo(() => {
     return activeCategories.reduce((total, category) => {
       const activeSkills =
-        skillsByCategory[category.slug]?.filter(
-          (skill) => skill.isActive,
-        ) ?? [];
+        skillsByCategory[category.slug]?.filter((skill) => skill.isActive) ??
+        [];
 
       return total + activeSkills.length;
     }, 0);
@@ -43,57 +45,76 @@ function CategoriesPage() {
       const description = category.description.toLocaleLowerCase("fa");
 
       const skills =
-        skillsByCategory[category.slug]?.filter(
-          (skill) => skill.isActive,
-        ) ?? [];
+        skillsByCategory[category.slug]?.filter((skill) => skill.isActive) ??
+        [];
 
       const hasMatchingSkill = skills.some((skill) =>
         skill.title.toLocaleLowerCase("fa").includes(query),
       );
 
       return (
-        title.includes(query) ||
-        description.includes(query) ||
-        hasMatchingSkill
+        title.includes(query) || description.includes(query) || hasMatchingSkill
       );
     });
   }, [searchValue, activeCategories]);
 
   const handleCategoryClick = (slug: string) => {
-    navigate(
-      ROUTES.CATEGORY_DETAIL.replace(
-        ":slug",
-        encodeURIComponent(slug),
-      ),
-    );
+    navigate(ROUTES.CATEGORY_DETAIL.replace(":slug", encodeURIComponent(slug)));
   };
 
   return (
-    <main className="categories-page">
+    <Flex
+      vertical
+      style={{
+        width: "100%",
+        minHeight: "100%",
+        paddingBottom: 100,
+        background: token.colorBgContainer,
+      }}
+    >
       <CategoriesHeader
         categoriesCount={activeCategories.length}
         skillsCount={totalSkills}
       />
 
-      <section className="categories-page__search">
+      <Flex
+        style={{
+          width: "100%",
+          padding: "12px 16px",
+        }}
+      >
         <CategoriesSearch
           value={searchValue}
           onChange={setSearchValue}
           onSearch={setSearchValue}
         />
-      </section>
+      </Flex>
 
-      <section className="categories-page__results">
-        <h2 className="categories-page__results-title">
+      <Flex
+        vertical
+        gap={12}
+        style={{
+          padding: "8px 16px 16px",
+        }}
+      >
+        <Title
+          level={5}
+          style={{
+            margin: 0,
+            color: token.colorText,
+            fontSize: 13,
+            fontWeight: 800,
+          }}
+        >
           {dictionary.categories.allCategories}
-        </h2>
+        </Title>
 
         <CategoriesGrid
           categories={filteredCategories}
           onCategoryClick={handleCategoryClick}
         />
-      </section>
-    </main>
+      </Flex>
+    </Flex>
   );
 }
 

@@ -1,7 +1,9 @@
-
+import { Card, Flex, Typography, Tag } from "antd";
 import { LeftOutlined } from "@ant-design/icons";
 
+import type { KeyboardEvent } from "react";
 import type { Category } from "@/features/categories/types/category.types";
+
 import { dictionary } from "@/dictionaries";
 
 import "./CategoryCard.css";
@@ -15,6 +17,8 @@ interface CategoryCardProps {
   showTeacherCount?: boolean;
   showSkills?: boolean;
 }
+
+const { Title, Text, Paragraph } = Typography;
 
 function CategoryCard({
   category,
@@ -36,74 +40,101 @@ function CategoryCard({
     onClick(category.slug);
   };
 
+  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      handleClick();
+    }
+  };
+
   return (
-    <article
+    <Card
       className="category-card"
       dir="rtl"
-      role="button"
+      hoverable
       tabIndex={0}
       onClick={handleClick}
-      onKeyDown={(event) => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          handleClick();
-        }
-      }}
+      onKeyDown={handleKeyDown}
       aria-label={`مشاهده دسته‌بندی ${category.title}`}
+      styles={{ body: { padding: 0 } }}
     >
-      <div className="category-card__main">
-        <div
-          className="category-card__icon"
-          style={{ backgroundColor: category.color }}
-        >
-          <span>{category.icon}</span>
-        </div>
+      <Flex vertical gap={12}>
+        <Flex align="center" gap={12} className="category-card__main">
+          <Flex
+            align="center"
+            justify="center"
+            className="category-card__icon"
+            style={{ backgroundColor: category.color }}
+          >
+            <Text className="category-card__icon-text">{category.icon}</Text>
+          </Flex>
 
-        <div className="category-card__information">
-          <div className="category-card__heading">
-            <h3 className="category-card__title">
-              {category.title}
-            </h3>
+          <Flex
+            vertical
+            flex={1}
+            gap={5}
+            className="category-card__information"
+          >
+            <Flex
+              align="center"
+              wrap="wrap"
+              gap={7}
+              className="category-card__heading"
+            >
+              <Title level={5} className="category-card__title">
+                {category.title}
+              </Title>
 
-            {showTeacherCount && (
-              <span className="category-card__teacher-count">
-                {category.teachersCount.toLocaleString("fa-IR")}
-                {" "}
-                {dictionary.categories.teacher}
-              </span>
+              {showTeacherCount && (
+                <Tag bordered={false} className="category-card__teacher-count">
+                  {category.teachersCount.toLocaleString("fa-IR")}{" "}
+                  {dictionary.categories.teacher}
+                </Tag>
+              )}
+            </Flex>
+
+            {showDescription && (
+              <Paragraph className="category-card__description">
+                {category.description}
+              </Paragraph>
             )}
-          </div>
+          </Flex>
 
-          {showDescription && (
-            <p className="category-card__description">
-              {category.description}
-            </p>
-          )}
-        </div>
+          <LeftOutlined className="category-card__arrow" />
+        </Flex>
 
-        <LeftOutlined className="category-card__arrow" />
-      </div>
+        {showSkills && (
+          <Flex
+            align="center"
+            justify="space-between"
+            gap={8}
+            className="category-card__footer"
+          >
+            <Flex
+              align="center"
+              wrap="wrap"
+              gap={6}
+              className="category-card__skills"
+            >
+              {visibleSkills.map((skill, index) => (
+                <Tag
+                  bordered={false}
+                  className="category-card__skill"
+                  key={`${category.id}-${index}`}
+                >
+                  {skill}
+                </Tag>
+              ))}
+            </Flex>
 
-      {showSkills && (
-        <div className="category-card__footer">
-          <div className="category-card__skills">
-            {visibleSkills.map((skill, index) => (
-              <span
-                className="category-card__skill"
-                key={`${category.id}-${index}`}
-              >
-                {skill}
-              </span>
-            ))}
-          </div>
-
-          <span className="category-card__remaining">
-            +{remainingSkills.toLocaleString("fa-IR")}{" "}
-            {dictionary.categories.skill}
-          </span>
-        </div>
-      )}
-    </article>
+            <Text className="category-card__remaining">
+              +{remainingSkills.toLocaleString("fa-IR")}{" "}
+              {dictionary.categories.skill}
+            </Text>
+          </Flex>
+        )}
+      </Flex>
+    </Card>
   );
 }
 

@@ -1,4 +1,3 @@
-
 .popular-categories {
   width: 100%;
   padding: 18px 16px 20px;
@@ -13,17 +12,10 @@
 /* Header */
 
 .popular-categories__header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 10px;
   margin-bottom: 17px;
 }
 
 .popular-categories__heading {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
   min-width: 0;
 }
 
@@ -43,36 +35,33 @@
 
 /* View all */
 
-.popular-categories__view-all {
+.popular-categories__view-all.ant-btn {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
   flex-shrink: 0;
+  gap: 5px;
+  height: auto;
   padding: 4px 0;
   border: 0;
   background: transparent;
   color: var(--app-primary);
   font-family: inherit;
   font-size: 10px;
-  cursor: pointer;
+  box-shadow: none;
 }
 
-.popular-categories__view-all:hover {
+.popular-categories__view-all.ant-btn:hover {
+  background: transparent;
   color: var(--app-primary-hover);
 }
 
 /* Horizontal categories */
 
 .popular-categories__grid {
-  display: flex;
-  flex-wrap: nowrap;
-  align-items: flex-start;
-  gap: 24px;
-
   width: 100%;
+  flex-wrap: nowrap;
   overflow-x: auto;
   overflow-y: hidden;
-
   padding: 2px 0 8px;
 
   direction: rtl;
@@ -89,14 +78,14 @@
 
 /* Category item */
 
-.popular-categories__item {
+.popular-categories__item.ant-btn {
   display: flex;
   flex: 0 0 62px;
-  flex-direction: column;
-  align-items: center;
-  gap: 7px;
+  align-items: flex-start;
+  justify-content: center;
 
   min-width: 62px;
+  height: auto;
   padding: 0;
 
   border: 0;
@@ -104,17 +93,19 @@
   color: var(--app-text);
   font-family: inherit;
 
-  cursor: pointer;
   scroll-snap-align: start;
+  box-shadow: none;
+}
+
+.popular-categories__item.ant-btn:hover,
+.popular-categories__item.ant-btn:focus {
+  background: transparent;
+  color: var(--app-text);
 }
 
 /* Icon */
 
 .popular-categories__icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
   width: 56px;
   height: 56px;
 
@@ -153,10 +144,9 @@
 .popular-categories__item-title {
   display: block;
   width: 100%;
-
   overflow: hidden;
-  color: var(--app-text);
 
+  color: var(--app-text);
   font-size: 9px;
   font-weight: 500;
   line-height: 1.8;
@@ -177,7 +167,7 @@
     gap: 17px;
   }
 
-  .popular-categories__item {
+  .popular-categories__item.ant-btn {
     flex-basis: 58px;
     min-width: 58px;
   }

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Input } from "antd";
+import { Button, Flex, Input, Typography } from "antd";
 import { SearchOutlined, HeartFilled, FireFilled } from "@ant-design/icons";
 import { useNavigate } from "react-router-dom";
 
@@ -7,6 +7,8 @@ import { dictionary } from "@/dictionaries";
 import { ROUTES } from "@/app/router/paths";
 
 import "./HomeHero.css";
+
+const { Title, Text } = Typography;
 
 function HomeHero() {
   const navigate = useNavigate();
@@ -27,23 +29,30 @@ function HomeHero() {
 
   return (
     <section className="home-hero" dir="rtl">
-      <div className="home-hero__top">
-        <span className="home-hero__welcome">{dictionary.home.welcome}</span>
+      <Flex
+        align="center"
+        justify="space-between"
+        gap={10}
+        className="home-hero__top"
+      >
+        <Text className="home-hero__welcome">{dictionary.home.welcome}</Text>
 
-        <button
-          type="button"
+        <Button
+          type="default"
+          icon={<HeartFilled />}
           className="home-hero__favorites"
           onClick={() => navigate(ROUTES.FAVORITES)}
         >
-          <HeartFilled />
-          <span>{dictionary.home.favoriteShortcut}</span>
-        </button>
-      </div>
+          {dictionary.home.favoriteShortcut}
+        </Button>
+      </Flex>
 
-      <div className="home-hero__content">
-        <h1 className="home-hero__title">{dictionary.home.heroTitle}</h1>
+      <Flex vertical gap={14} className="home-hero__content">
+        <Title level={1} className="home-hero__title">
+          {dictionary.home.heroTitle}
+        </Title>
 
-        <div className="home-hero__search">
+        <Flex align="center" gap={7} className="home-hero__search">
           <Input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
@@ -58,30 +67,31 @@ function HomeHero() {
             type="primary"
             icon={<SearchOutlined />}
             className="home-hero__search-button"
+            aria-label={dictionary.home.searchPlaceholder}
             onClick={() => handleSearch()}
           />
-        </div>
+        </Flex>
 
-        <div className="home-hero__suggestions">
-          <div className="home-hero__suggestions-label">
+        <Flex align="center" gap={7} className="home-hero__suggestions">
+          <Flex align="center" gap={3} className="home-hero__suggestions-label">
             <FireFilled />
-            <span>{dictionary.home.popularSearches}</span>
-          </div>
+            <Text>{dictionary.home.popularSearches}</Text>
+          </Flex>
 
-          <div className="home-hero__suggestions-list">
+          <Flex align="center" gap={6} className="home-hero__suggestions-list">
             {dictionary.home.searchSuggestions.map((item) => (
-              <button
-                type="button"
+              <Button
                 key={item}
+                type="default"
                 className="home-hero__suggestion"
                 onClick={() => handleSuggestionClick(item)}
               >
                 {item}
-              </button>
+              </Button>
             ))}
-          </div>
-        </div>
-      </div>
+          </Flex>
+        </Flex>
+      </Flex>
     </section>
   );
 }

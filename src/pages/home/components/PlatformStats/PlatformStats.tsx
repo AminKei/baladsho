@@ -1,5 +1,4 @@
-
-import { Typography } from "antd";
+import { Flex, Typography } from "antd";
 
 import { dictionary } from "@/dictionaries";
 
@@ -23,35 +22,37 @@ function PlatformStats() {
     <section className="platform-stats" dir="rtl">
       <div className="platform-stats__background-grid" />
 
-      <div className="platform-stats__header">
+      <Flex
+        align="center"
+        justify="space-between"
+        className="platform-stats__header"
+      >
         <Title level={4} className="platform-stats__title">
           {labels.title}
         </Title>
 
-        <div className="platform-stats__live">
+        <Flex align="center" gap={5} className="platform-stats__live">
           <span className="platform-stats__live-dot" />
-          <span>{labels.liveUpdate}</span>
-        </div>
-      </div>
+          <Text>{labels.liveUpdate}</Text>
+        </Flex>
+      </Flex>
 
       <div className="platform-stats__grid">
         {platformStats.map((stat) => (
-          <div
-            className="platform-stats__item"
+          <Flex
             key={stat.id}
+            vertical
+            align="flex-start"
+            justify="center"
+            className="platform-stats__item"
           >
-            <Title
-              level={3}
-              className="platform-stats__value"
-            >
+            <Title level={3} className="platform-stats__value">
               {stat.value.toLocaleString("fa-IR")}
               {stat.suffix}
             </Title>
 
-            <Text className="platform-stats__label">
-              {statLabels[stat.id]}
-            </Text>
-          </div>
+            <Text className="platform-stats__label">{statLabels[stat.id]}</Text>
+          </Flex>
         ))}
       </div>
     </section>

@@ -1,9 +1,5 @@
-
-import { Button } from "antd";
-import {
-  SafetyCertificateOutlined,
-  UserAddOutlined,
-} from "@ant-design/icons";
+import { Button, Flex, Typography } from "antd";
+import { SafetyCertificateOutlined, UserAddOutlined } from "@ant-design/icons";
 import { useNavigate } from "react-router-dom";
 
 import { dictionary } from "@/dictionaries";
@@ -11,31 +7,36 @@ import { ROUTES } from "@/app/router/paths";
 
 import "./BecomeTeacher.css";
 
+const { Title, Paragraph, Text } = Typography;
+
 function BecomeTeacher() {
   const navigate = useNavigate();
   const content = dictionary.home.becomeTeachers;
 
   return (
     <section className="become-teacher" dir="rtl">
-      <div className="become-teacher__decoration" />
-
-      <div className="become-teacher__inner">
-        <div className="become-teacher__badge">
+      <Flex
+        vertical
+        align="flex-start"
+        gap={9}
+        className="become-teacher__inner"
+      >
+        <Flex align="center" gap={5} className="become-teacher__badge">
           <SafetyCertificateOutlined />
-          <span>{content.note}</span>
-        </div>
+          <Text>{content.note}</Text>
+        </Flex>
 
-        <div className="become-teacher__content">
-          <h3 className="become-teacher__title">
+        <Flex vertical className="become-teacher__content">
+          <Title level={4} className="become-teacher__title">
             {content.title}
-          </h3>
+          </Title>
 
-          <p className="become-teacher__description">
+          <Paragraph className="become-teacher__description">
             {content.description}
-          </p>
-        </div>
+          </Paragraph>
+        </Flex>
 
-        <div className="become-teacher__actions">
+        <Flex align="center" gap={14} className="become-teacher__actions">
           <Button
             className="become-teacher__register"
             icon={<UserAddOutlined />}
@@ -44,15 +45,15 @@ function BecomeTeacher() {
             {content.button}
           </Button>
 
-          <button
-            type="button"
+          <Button
+            type="text"
             className="become-teacher__panel-link"
             onClick={() => navigate(ROUTES.TEACHER_LOGIN)}
           >
             {/* {content.panelLink} */}
-          </button>
-        </div>
-      </div>
+          </Button>
+        </Flex>
+      </Flex>
     </section>
   );
 }

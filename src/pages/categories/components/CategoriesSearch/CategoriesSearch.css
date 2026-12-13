@@ -1,18 +1,12 @@
 
 .categories-search {
   position: relative;
-  display: flex;
-  align-items: center;
   width: 100%;
   height: 48px;
   direction: ltr;
 }
 
-/* کادر ورودی */
-
 .categories-search__input.ant-input-affix-wrapper {
-  position: relative;
-  z-index: 1;
   width: 100%;
   height: 48px;
   padding: 0 14px 0 58px;
@@ -36,8 +30,6 @@
   box-shadow: 0 0 0 3px var(--app-primary-soft);
 }
 
-/* متن ورودی */
-
 .categories-search__input .ant-input {
   background: transparent;
   color: var(--app-text);
@@ -50,15 +42,11 @@
   color: var(--app-text-tertiary);
 }
 
-/* آیکون جستجو */
-
 .categories-search__input .ant-input-prefix {
   margin-inline-end: 8px;
   color: var(--app-text-secondary);
   font-size: 17px;
 }
-
-/* آیکون پاک کردن متن */
 
 .categories-search__input .ant-input-clear-icon {
   color: var(--app-text-tertiary);
@@ -67,8 +55,6 @@
 .categories-search__input .ant-input-clear-icon:hover {
   color: var(--app-text);
 }
-
-/* دکمه سبز جستجو */
 
 .categories-search__submit.ant-btn {
   position: absolute;
@@ -99,8 +85,6 @@
 .categories-search__submit.ant-btn:active {
   background: var(--app-primary-active) !important;
 }
-
-/* صفحه‌های باریک */
 
 @media (max-width: 360px) {
   .categories-search,

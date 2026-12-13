@@ -1,5 +1,5 @@
-
 import type { ReactNode } from "react";
+import { Card, Flex, Tag, Typography } from "antd";
 import {
   SearchOutlined,
   UserAddOutlined,
@@ -9,6 +9,8 @@ import {
 import { dictionary } from "@/dictionaries";
 
 import "./HomeAbout.css";
+
+const { Title, Paragraph } = Typography;
 
 const featureIcons: Record<string, ReactNode> = {
   discovery: <SearchOutlined />,
@@ -21,35 +23,53 @@ function HomeAbout() {
   const content = dictionary.home.about;
 
   return (
-    <section className="home-about" dir="rtl">
-      <div className="home-about__header">
-        <h3 className="home-about__title">{content.title}</h3>
+    <Card className="home-about" bordered>
+      <Flex vertical gap={17}>
+        <Flex
+          align="center"
+          justify="space-between"
+          gap={10}
+          className="home-about__header"
+        >
+          <Title level={5} className="home-about__title">
+            {content.title}
+          </Title>
 
-        <span className="home-about__badge">
-          {dictionary.home.wayCount}
-        </span>
-      </div>
+          <Tag bordered={false} className="home-about__badge">
+            {dictionary.home.wayCount}
+          </Tag>
+        </Flex>
 
-      <div className="home-about__steps">
-        {content.features.map((feature) => (
-          <div className="home-about__step" key={feature.id}>
-            <div className="home-about__icon">
-              {featureIcons[feature.id] ?? <SearchOutlined />}
-            </div>
+        <Flex vertical gap={16} className="home-about__steps">
+          {content.features.map((feature) => (
+            <Flex
+              key={feature.id}
+              align="center"
+              gap={11}
+              className="home-about__step"
+            >
+              <Flex
+                align="center"
+                justify="center"
+                className="home-about__icon"
+              >
+                {featureIcons[feature.id] ?? <SearchOutlined />}
+              </Flex>
 
-            <div className="home-about__content">
-              <h4 className="home-about__step-title">
-                {feature.title}
-              </h4>
+              <Flex vertical flex={1} className="home-about__content">
+                <Title level={5} className="home-about__step-title">
+                  {feature.title}
+                </Title>
 
-              <p className="home-about__description">
-                {feature.description}
-              </p>
-            </div>
-          </div>
-        ))}
-      </div>
-    </section>
+                <Paragraph className="home-about__description">
+                  {feature.description}
+                </Paragraph>
+              </Flex>
+            </Flex>
+          ))}
+        </Flex>
+      </Flex>
+    </Card>
   );
 }
 

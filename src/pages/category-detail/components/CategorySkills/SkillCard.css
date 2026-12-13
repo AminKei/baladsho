@@ -1,24 +1,22 @@
-
-.skill-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-
+.skill-card.ant-card {
   width: 100%;
   min-width: 0;
   min-height: 49px;
   padding: 7px 10px;
-
   border: 1px solid var(--app-card-border);
   border-radius: var(--app-radius-md);
   background: var(--app-card-bg);
   color: var(--app-text);
-
+  box-shadow: none;
   transition:
     border-color 0.2s ease,
     background-color 0.2s ease,
     transform 0.2s ease;
+}
+
+.skill-card__inner {
+  width: 100%;
+  min-width: 0;
 }
 
 .skill-card--clickable {
@@ -40,18 +38,13 @@
 }
 
 .skill-card__content {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
   min-width: 0;
 }
 
-.skill-card__title {
+.skill-card__title.ant-typography {
   width: 100%;
   margin: 0;
   overflow: hidden;
-
   color: var(--app-text);
   font-size: 10px;
   font-weight: 700;
@@ -60,7 +53,7 @@
   white-space: nowrap;
 }
 
-.skill-card__count {
+.skill-card__count.ant-typography {
   color: var(--app-text-tertiary);
   font-size: 8px;
   line-height: 1.5;
@@ -78,12 +71,12 @@
 }
 
 @media (max-width: 340px) {
-  .skill-card {
+  .skill-card.ant-card {
     min-height: 46px;
     padding: 6px 8px;
   }
 
-  .skill-card__title {
+  .skill-card__title.ant-typography {
     font-size: 9px;
   }
 }

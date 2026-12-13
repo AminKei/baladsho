@@ -1,4 +1,3 @@
-
 .home-banner {
   width: 100%;
   padding: 8px 12px 12px;
@@ -9,10 +8,6 @@
 
 .home-banner__slide {
   position: relative;
-
-  display: flex !important;
-  flex-direction: column;
-  justify-content: center;
 
   width: 100%;
   height: 178px;
@@ -34,10 +29,6 @@
   top: 15px;
   right: 14px;
 
-  display: flex;
-  align-items: center;
-  gap: 5px;
-
   padding: 5px 10px;
 
   border: 1px solid rgb(255 255 255 / 25%);
@@ -54,22 +45,22 @@
   font-size: 9px;
 }
 
+.home-banner__badge .ant-typography {
+  color: inherit;
+  font-size: inherit;
+}
+
 /* محتوای بنر */
 
 .home-banner__content {
   position: relative;
   z-index: 1;
-
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-
   width: 100%;
   margin-top: 45px;
   padding-bottom: 25px;
 }
 
-.home-banner__title {
+.home-banner__title.ant-typography {
   max-width: 100%;
 
   margin: 0 0 6px;
@@ -82,7 +73,7 @@
   text-align: right;
 }
 
-.home-banner__description {
+.home-banner__description.ant-typography {
   max-width: 100%;
 
   margin: 0 0 12px;
@@ -131,10 +122,6 @@
 
   left: 16px;
   bottom: 16px;
-
-  display: flex;
-  align-items: center;
-  gap: 4px;
 }
 
 .home-banner__indicator {
@@ -169,11 +156,11 @@
     padding-inline: 13px;
   }
 
-  .home-banner__title {
+  .home-banner__title.ant-typography {
     font-size: 13px;
   }
 
-  .home-banner__description {
+  .home-banner__description.ant-typography {
     font-size: 8px;
   }
 }

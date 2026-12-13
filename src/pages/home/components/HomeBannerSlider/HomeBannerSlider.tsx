@@ -1,11 +1,7 @@
-
 import { useRef, useState } from "react";
-import { Carousel, Button } from "antd";
+import { Carousel, Button, Flex, Typography } from "antd";
 import type { CarouselRef } from "antd/es/carousel";
-import {
-  ArrowLeftOutlined,
-  CheckCircleFilled,
-} from "@ant-design/icons";
+import { ArrowLeftOutlined, CheckCircleFilled } from "@ant-design/icons";
 import { useNavigate } from "react-router-dom";
 
 import { dictionary } from "@/dictionaries";
@@ -13,27 +9,29 @@ import { ROUTES } from "@/app/router/paths";
 
 import "./HomeBannerSlider.css";
 
+const { Title, Paragraph, Text } = Typography;
+
 const banners = [
   {
     id: 1,
     title: dictionary.home.banner.firstTitle,
     description: dictionary.home.banner.firstDescription,
-    // image: undefined as string | undefined,
-    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4MhRj6NNtblGe3y-MTpx7FFFvjD3jK2Vm6daMqwrDrMD9ihR7umoa1KY&s=10",
+    image:
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4MhRj6NNtblGe3y-MTpx7FFFvjD3jK2Vm6daMqwrDrMD9ihR7umoa1KY&s=10",
   },
   {
     id: 2,
     title: dictionary.home.banner.secondTitle,
     description: dictionary.home.banner.secondDescription,
-    // image: undefined as string | undefined,
-    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7mZgsioHB7hpgYv_S7ngFBehalCzqH48RDJiK2LYlHg&s=10",
+    image:
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7mZgsioHB7hpgYv_S7ngFBehalCzqH48RDJiK2LYlHg&s=10",
   },
   {
     id: 3,
     title: dictionary.home.banner.thirdTitle,
     description: dictionary.home.banner.thirdDescription,
-    // image: undefined as string | undefined,
-    image: "https://static.cdn.asset.aparat.com/avt/70517464-1571-l__8519.jpg?width=900&quality=90&secret=TkBEqR8dtuTeiyf74gV6Lw",
+    image:
+      "https://static.cdn.asset.aparat.com/avt/70517464-1571-l__8519.jpg?width=900&quality=90&secret=TkBEqR8dtuTeiyf74gV6Lw",
   },
 ];
 
@@ -53,7 +51,9 @@ function HomeBannerSlider() {
       >
         {banners.map((banner) => (
           <div key={banner.id}>
-            <div
+            <Flex
+              vertical
+              justify="center"
               className="home-banner__slide"
               style={{
                 backgroundImage: banner.image
@@ -61,19 +61,23 @@ function HomeBannerSlider() {
                   : "linear-gradient(110deg, #315c50, #102f29)",
               }}
             >
-              <div className="home-banner__badge">
+              <Flex align="center" gap={5} className="home-banner__badge">
                 <CheckCircleFilled />
-                <span>{dictionary.home.badge}</span>
-              </div>
+                <Text>{dictionary.home.badge}</Text>
+              </Flex>
 
-              <div className="home-banner__content">
-                <h2 className="home-banner__title">
+              <Flex
+                vertical
+                align="flex-start"
+                className="home-banner__content"
+              >
+                <Title level={4} className="home-banner__title">
                   {banner.title}
-                </h2>
+                </Title>
 
-                <p className="home-banner__description">
+                <Paragraph className="home-banner__description">
                   {banner.description}
-                </p>
+                </Paragraph>
 
                 <Button
                   className="home-banner__button"
@@ -82,14 +86,15 @@ function HomeBannerSlider() {
                 >
                   {dictionary.home.banner.action}
                 </Button>
-              </div>
+              </Flex>
 
-              <div className="home-banner__indicators">
+              <Flex align="center" gap={4} className="home-banner__indicators">
                 {banners.map((item, index) => (
                   <button
                     key={item.id}
                     type="button"
                     aria-label={`اسلاید ${index + 1}`}
+                    aria-current={activeSlide === index ? "true" : undefined}
                     className={`home-banner__indicator ${
                       activeSlide === index
                         ? "home-banner__indicator--active"
@@ -98,8 +103,8 @@ function HomeBannerSlider() {
                     onClick={() => carouselRef.current?.goTo(index)}
                   />
                 ))}
-              </div>
-            </div>
+              </Flex>
+            </Flex>
           </div>
         ))}
       </Carousel>

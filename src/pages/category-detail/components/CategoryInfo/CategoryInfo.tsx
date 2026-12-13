@@ -1,5 +1,6 @@
-
+import { Card, Flex, Typography } from "antd";
 import { AppstoreOutlined, UserOutlined } from "@ant-design/icons";
+
 import type { Category } from "@/features/categories/types/category.types";
 import { dictionary } from "@/dictionaries";
 
@@ -11,6 +12,8 @@ interface CategoryInfoProps {
   teachersCount?: number;
 }
 
+const { Title, Text, Paragraph } = Typography;
+
 function CategoryInfo({
   category,
   skillsCount,
@@ -19,45 +22,55 @@ function CategoryInfo({
   const totalTeachers = teachersCount ?? category.teachersCount;
 
   return (
-    <section className="category-info" dir="rtl">
+    <Card
+      className="category-info"
+      bordered={false}
+      dir="rtl"
+      styles={{ body: { padding: 0, width: "100%" } }}
+    >
       <div className="category-info__decoration" />
 
-      <div className="category-info__main">
-        <div className="category-info__icon">
-          <span>{category.icon}</span>
-        </div>
+      <Flex align="center" gap={12} className="category-info__main">
+        <Flex align="center" justify="center" className="category-info__icon">
+          <Text className="category-info__icon-text">{category.icon}</Text>
+        </Flex>
 
-        <div className="category-info__content">
-          <h2 className="category-info__title">
+        <Flex vertical flex={1} gap={5} className="category-info__content">
+          <Title level={4} className="category-info__title">
             {category.title}
-          </h2>
+          </Title>
 
-          <p className="category-info__description">
+          <Paragraph className="category-info__description">
             {category.description}
-          </p>
+          </Paragraph>
 
-          <div className="category-info__stats">
-            <div className="category-info__stat">
+          <Flex
+            align="center"
+            wrap="wrap"
+            gap={7}
+            className="category-info__stats"
+          >
+            <Flex align="center" gap={4} className="category-info__stat">
               <AppstoreOutlined />
-              <span>
+              <Text>
                 {skillsCount.toLocaleString("fa-IR")}{" "}
                 {dictionary.categories.skill}
-              </span>
-            </div>
+              </Text>
+            </Flex>
 
-            <span className="category-info__separator">·</span>
+            <Text className="category-info__separator">·</Text>
 
-            <div className="category-info__stat">
+            <Flex align="center" gap={4} className="category-info__stat">
               <UserOutlined />
-              <span>
+              <Text>
                 {totalTeachers.toLocaleString("fa-IR")}{" "}
                 {dictionary.categories.teacher}
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+              </Text>
+            </Flex>
+          </Flex>
+        </Flex>
+      </Flex>
+    </Card>
   );
 }
 
