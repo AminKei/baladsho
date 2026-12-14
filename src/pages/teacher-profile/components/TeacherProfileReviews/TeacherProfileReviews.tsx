@@ -1,24 +1,50 @@
-import { Avatar, Card, Empty, Progress, Rate, Typography } from "antd";
-import { UserOutlined, StarFilled } from "@ant-design/icons";
+import { useState } from "react";
+import {
+  Avatar,
+  Button,
+  Card,
+  Empty,
+  Form,
+  Input,
+  Progress,
+  Rate,
+  Typography,
+} from "antd";
+
+import { UserOutlined, StarFilled, EditOutlined } from "@ant-design/icons";
 
 import type { TeacherProfileReview } from "@/features/teachers/types/teacher-public-profile.types";
 import { dictionary } from "@/dictionaries";
 
+// مسیر را مطابق محل واقعی AppModal در پروژه تنظیم کن
+
 import "./TeacherProfileReviews.css";
+import AppModal from "@/components/ui/AppModal/AppModal";
 
 const { Text, Title, Paragraph } = Typography;
+const { TextArea } = Input;
+
+interface ReviewFormValues {
+  rating: number;
+  comment: string;
+}
 
 interface TeacherProfileReviewsProps {
   reviews?: TeacherProfileReview[];
   rating?: number;
   reviewsCount?: number;
+  onAddReview?: (review: ReviewFormValues) => void;
 }
 
 function TeacherProfileReviews({
   reviews = [],
   rating = 0,
   reviewsCount = 0,
+  onAddReview,
 }: TeacherProfileReviewsProps) {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [form] = Form.useForm<ReviewFormValues>();
+
   const ratingDistribution = [5, 4, 3, 2, 1].map((star) => {
     const count = reviews.filter(
       (review) => Math.round(review.rating) === star,
@@ -26,11 +52,7 @@ function TeacherProfileReviews({
 
     const percentage = reviews.length > 0 ? (count / reviews.length) * 100 : 0;
 
-    return {
-      star,
-      count,
-      percentage,
-    };
+    return { star, count, percentage };
   });
 
   const formatDate = (date: string) => {
@@ -41,6 +63,25 @@ function TeacherProfileReviews({
     }
 
     return parsedDate.toLocaleDateString("fa-IR");
+  };
+
+  const handleOpenModal = () => {
+    form.resetFields();
+    setIsModalOpen(true);
+  };
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+    form.resetFields();
+  };
+
+  const handleSubmitReview = (values: ReviewFormValues) => {
+    onAddReview?.({
+      rating: values.rating,
+      comment: values.comment.trim(),
+    });
+
+    handleCloseModal();
   };
 
   return (
@@ -56,6 +97,15 @@ function TeacherProfileReviews({
             {dictionary.teacher.profile.reviewsCount}
           </Text>
         </div>
+
+        <Button
+          variant="outlined"
+          size="small"
+          icon={<EditOutlined />}
+          onClick={handleOpenModal}
+        >
+          ثبت نظر
+        </Button>
       </div>
 
       <Card bordered={false} className="teacher-profile-reviews__summary">
@@ -150,6 +200,77 @@ function TeacherProfileReviews({
           <Empty description={dictionary.teacher.profile.noReviews} />
         </Card>
       )}
+
+      <AppModal
+        title="ثبت نظر درباره مدرس"
+        open={isModalOpen}
+        onCancel={handleCloseModal}
+        footer={null}
+        centered
+        destroyOnHidden
+        className="teacher-profile-reviews__modal"
+      >
+        <Form
+          form={form}
+          layout="vertical"
+          onFinish={handleSubmitReview}
+          requiredMark={false}
+          className="teacher-profile-reviews__form"
+        >
+          <Form.Item
+            name="rating"
+            label="امتیاز شما به این مدرس"
+            rules={[
+              {
+                required: true,
+                message: "لطفاً امتیاز خود را انتخاب کنید.",
+              },
+              {
+                type: "number",
+                min: 1,
+                message: "لطفاً حداقل یک ستاره انتخاب کنید.",
+              },
+            ]}
+          >
+            <Rate allowClear className="teacher-profile-reviews__form-rate" />
+          </Form.Item>
+
+          <Form.Item
+            name="comment"
+            label="متن نظر"
+            rules={[
+              {
+                required: true,
+                whitespace: true,
+                message: "لطفاً متن نظر خود را وارد کنید.",
+              },
+              {
+                min: 10,
+                message: "نظر شما باید حداقل ۱۰ کاراکتر باشد.",
+              },
+              {
+                max: 1000,
+                message: "متن نظر نمی‌تواند بیشتر از ۱۰۰۰ کاراکتر باشد.",
+              },
+            ]}
+          >
+            <TextArea
+              rows={5}
+              maxLength={1000}
+              showCount
+              placeholder="تجربه خود از آموزش و نحوه تدریس این مدرس را بنویسید..."
+            />
+          </Form.Item>
+
+          <div className="teacher-profile-reviews__form-actions">
+            <Button onClick={handleCloseModal}>انصراف</Button>
+
+            <Button type="primary" htmlType="submit">
+              ثبت نظر
+            </Button>
+          </div>
+        </Form>
+      </AppModal>
     </section>
   );
 }

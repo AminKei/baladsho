@@ -59,7 +59,7 @@ function UserProfileCard({ profile, labels, onEdit }: UserProfileCardProps) {
           className="user-profile-card__main"
         >
           <Avatar
-            size={104}
+            size={85}
             src={profile.avatar}
             icon={<UserOutlined />}
             className="user-profile-card__avatar"
@@ -67,7 +67,8 @@ function UserProfileCard({ profile, labels, onEdit }: UserProfileCardProps) {
 
           <Button
             type="text"
-            icon={<EditOutlined />}
+            size="small"
+            icon={<EditOutlined  size={10}/>}
             className="user-profile-card__edit"
             onClick={onEdit}
           >
@@ -91,7 +92,7 @@ function UserProfileCard({ profile, labels, onEdit }: UserProfileCardProps) {
               }`}
             >
               <CheckCircleFilled />
-              <Text>{profile.isActive ? labels.active : labels.inactive}</Text>
+              <Text style={{fontSize:12}} >{profile.isActive ? labels.active : labels.inactive}</Text>
             </Flex>
           </Flex>
 

@@ -1,4 +1,3 @@
-
 .teacher-profile-reviews {
   display: flex;
   flex-direction: column;
@@ -278,6 +277,38 @@
   font-size: 11px;
 }
 
+.teacher-profile-reviews__modal {
+  width: calc(100vw - 40px) !important;
+  max-width: 360px;
+  margin-inline: auto;
+}
+
+.teacher-profile-reviews__modal .ant-modal-content {
+  padding: 16px;
+  border-radius: 14px;
+}
+
+.teacher-profile-reviews__modal .ant-modal-header {
+  margin-bottom: 16px;
+}
+
+.teacher-profile-reviews__modal .ant-modal-title {
+  font-size: 13px;
+}
+
+.teacher-profile-reviews__form-rate {
+  font-size: 21px;
+}
+
+.teacher-profile-reviews__form .ant-input {
+  font-size: 10px;
+}
+
+.teacher-profile-reviews__form-actions .ant-btn {
+  height: 32px;
+  padding-inline: 13px;
+  font-size: 10px;
+}
 /* موبایل کوچک */
 @media (max-width: 360px) {
   .teacher-profile-reviews__summary .ant-card-body {

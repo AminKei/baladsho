@@ -5,7 +5,7 @@ import { ROUTES } from "./paths";
 import MainLayout from "@/app/layouts/MainLayout/MainLayout";
 import AuthLayout from "@/app/layouts/AuthLayout/AuthLayout";
 import TeacherPanelLayout from "@/app/layouts/TeacherPanelLayout/TeacherPanelLayout";
-
+import FavoritesPage from "@/pages/favorites/FavoritesPage";
 import UserAuthGuard from "@/app/guards/UserAuthGuard";
 import TeacherAuthGuard from "@/app/guards/TeacherAuthGuard";
 
@@ -37,6 +37,7 @@ export const router = createBrowserRouter([
       { path: ROUTES.TERMS, element: <TemporaryPage /> },
       { path: ROUTES.PRIVACY, element: <TemporaryPage /> },
       { path: ROUTES.SUPPORT, element: <TemporaryPage /> },
+      { path: ROUTES.FAVORITES, element: <FavoritesPage /> },
     ],
   },
 
@@ -45,7 +46,10 @@ export const router = createBrowserRouter([
     element: <AuthLayout />,
     children: [
       { path: ROUTES.USER_LOGIN, element: <UserLoginPage /> },
-      { path: ROUTES.USER_COMPLETE_PROFILE, element: <UserCompleteProfilePage /> },
+      {
+        path: ROUTES.USER_COMPLETE_PROFILE,
+        element: <UserCompleteProfilePage />,
+      },
       { path: ROUTES.USER_OTP, element: <UserOtpPage /> },
       { path: ROUTES.TEACHER_LOGIN, element: <TemporaryPage /> },
       { path: ROUTES.TEACHER_OTP, element: <TemporaryPage /> },
@@ -59,7 +63,7 @@ export const router = createBrowserRouter([
     children: [
       {
         element: <MainLayout />,
-        children: [{ path: ROUTES.FAVORITES, element: <TemporaryPage /> }],
+        children: [],
       },
     ],
   },

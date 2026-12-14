@@ -81,7 +81,6 @@ function TeacherListCard({
 
   return (
     <Card
-      
       className="teacher-list-card"
       onClick={handleCardClick}
       onKeyDown={handleCardKeyDown}
@@ -90,7 +89,7 @@ function TeacherListCard({
       aria-label={`${dictionary.teacher.profile.pageTitle} ${fullName}`}
       dir="rtl"
     >
-      <Flex className="teacher-list-card__main" align="start" gap={10}>
+      <Flex className="teacher-list-card__main" align="center" gap={10}>
         <Avatar
           className="teacher-list-card__avatar"
           size={60}
@@ -165,7 +164,7 @@ function TeacherListCard({
       <Flex
         className="teacher-list-card__footer"
         align="center"
-        justify="between"
+        justify="space-between"
         wrap="wrap"
         gap={8}
       >
@@ -197,7 +196,6 @@ function TeacherListCard({
               {dictionary.home.topTeachers.experience}
             </Tag>
           )}
-
           {teacher.isPopular && (
             <Tag className="teacher-list-card__badge teacher-list-card__popular">
               <FireFilled />

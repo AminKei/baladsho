@@ -1,17 +1,11 @@
+import { Button, Flex, Form, Input, Typography } from "antd";
 
 import {
-  Button,
-  Card,
-  Flex,
-  Form,
-  Input,
-  Typography,
-} from "antd";
-import {
   ArrowRightOutlined,
-  MessageOutlined,
-  EditOutlined,
+  CompassOutlined,
+  SafetyCertificateOutlined,
 } from "@ant-design/icons";
+
 import { useLocation, useNavigate } from "react-router-dom";
 
 import { dictionary } from "@/dictionaries";
@@ -19,7 +13,7 @@ import { ROUTES } from "@/app/router/paths";
 
 import "./UserOtpPage.css";
 
-const { Title, Text } = Typography;
+const { Title, Text, Link: AntLink } = Typography;
 
 interface OtpFormValues {
   otp: string;
@@ -27,6 +21,12 @@ interface OtpFormValues {
 
 interface LocationState {
   mobile?: string;
+}
+
+function normalizeDigits(value: string) {
+  return value
+    .replace(/[۰-۹]/g, (digit) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(digit)))
+    .replace(/[٠-٩]/g, (digit) => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)));
 }
 
 function UserOtpPage() {
@@ -43,8 +43,10 @@ function UserOtpPage() {
   };
 
   const handleSubmit = ({ otp }: OtpFormValues) => {
+    const normalizedOtp = normalizeDigits(otp);
+
     // موقت: تأیید واقعی کد پس از آماده‌شدن API
-    if (!/^\d{4}$/.test(otp)) return;
+    if (!/^\d{4}$/.test(normalizedOtp)) return;
 
     navigate(ROUTES.USER_COMPLETE_PROFILE, {
       replace: true,
@@ -54,89 +56,110 @@ function UserOtpPage() {
 
   return (
     <section className="user-otp-page" dir="rtl">
-      <Button
-        type="text"
-        className="user-otp-page__back"
-        icon={<ArrowRightOutlined />}
-        onClick={handleBack}
-      >
-        {dictionary.common.back}
-      </Button>
+      <header className="user-otp-page__header">
+        <Button
+          type="text"
+          className="user-otp-page__back"
+          icon={<ArrowRightOutlined />}
+          onClick={handleBack}
+        />
 
-      <Flex vertical align="center" className="user-otp-page__content">
-        <div className="user-otp-page__icon">
-          <MessageOutlined />
-        </div>
+        <Flex vertical gap={2}>
+          <Text className="user-otp-page__header-title">
+            {dictionary.auth.login} یا {dictionary.auth.register}
+          </Text>
 
-        <Title level={4} className="user-otp-page__title">
-          {dictionary.auth.otp}
-        </Title>
+          <Text className="user-otp-page__header-description">
+            با شماره موبایل، بدون رمز عبور
+          </Text>
+        </Flex>
+      </header>
 
-        <Text className="user-otp-page__description">
-          {dictionary.auth.enterOtp}
-        </Text>
+      <div className="user-otp-page__content">
+        <Flex vertical align="center" className="user-otp-page__intro">
+          <div className="user-otp-page__icon">
+            <CompassOutlined />
+          </div>
 
-        {mobile && (
-          <Flex align="center" gap={8} className="user-otp-page__mobile">
-            <Text dir="ltr">{mobile}</Text>
-            <Button
-              type="text"
-              size="small"
-              icon={<EditOutlined />}
-              onClick={handleBack}
-            />
-          </Flex>
-        )}
+          <Title level={4} className="user-otp-page__title">
+            {dictionary.auth.otp}
+          </Title>
 
-        <Card className="user-otp-page__card" bordered={false}>
-          <Form<OtpFormValues>
-            layout="vertical"
-            requiredMark={false}
-            onFinish={handleSubmit}
+          <Text className="user-otp-page__description">
+            {dictionary.auth.enterOtp}
+            {mobile && (
+              <>
+                {" "}
+                <Text className="user-otp-page__mobile" dir="ltr">
+                  {mobile}
+                </Text>
+              </>
+            )}
+          </Text>
+        </Flex>
+
+        <Form<OtpFormValues>
+          layout="vertical"
+          requiredMark={false}
+          onFinish={handleSubmit}
+          className="user-otp-page__form"
+        >
+          <Form.Item
+            name="otp"
+            normalize={(value: string) => normalizeDigits(value)}
+            rules={[
+              {
+                required: true,
+                message: dictionary.auth.enterOtp,
+              },
+              {
+                pattern: /^\d{4}$/,
+                message: dictionary.auth.enterOtp,
+              },
+            ]}
           >
-            <Form.Item
-              name="otp"
-              rules={[
-                {
-                  required: true,
-                  message: dictionary.auth.enterOtp,
-                },
-                {
-                  pattern: /^\d{4}$/,
-                  message: dictionary.auth.enterOtp,
-                },
-              ]}
-            >
-              <Input.OTP
-                length={4}
-                size="large"
-                dir="ltr"
-                autoFocus
-              />
-            </Form.Item>
+            <Input.OTP length={4} size="large" dir="ltr" autoFocus />
+          </Form.Item>
 
-            <Form.Item className="user-otp-page__submit">
-              <Button
-                type="primary"
-                htmlType="submit"
-                size="large"
-                block
-              >
-                {dictionary.auth.verify}
-              </Button>
-            </Form.Item>
-          </Form>
+          <Form.Item className="user-otp-page__submit">
+            <Button
+              type="primary"
+              htmlType="submit"
+              size="large"
+              block
+              icon={<SafetyCertificateOutlined />}
+            >
+              {dictionary.auth.verify}
+            </Button>
+          </Form.Item>
+        </Form>
+
+        <Flex
+          justify="space-between"
+          align="center"
+          className="user-otp-page__actions"
+        >
+          <Button type="link" disabled className="user-otp-page__resend">
+            {dictionary.auth.resendCode}
+          </Button>
 
           <Button
             type="link"
-            block
-            className="user-otp-page__resend"
-            disabled
+            className="user-otp-page__edit"
+            onClick={handleBack}
           >
-            {dictionary.auth.resendCode}
+            ویرایش شماره
           </Button>
-        </Card>
-      </Flex>
+        </Flex>
+
+        <Text className="user-otp-page__terms">
+          با ورود،{" "}
+          <AntLink onClick={() => navigate(ROUTES.TERMS)}>
+            شرایط استفاده
+          </AntLink>{" "}
+          و سیاست حریم خصوصی بلدشو را می‌پذیرم.
+        </Text>
+      </div>
     </section>
   );
 }

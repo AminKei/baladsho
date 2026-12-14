@@ -3,14 +3,13 @@ import type { ReactNode } from "react";
 import { Card, Divider, Flex, Switch, Typography } from "antd";
 import {
   HeartOutlined,
-  SettingOutlined,
   AppstoreOutlined,
   CustomerServiceOutlined,
   FileTextOutlined,
   BellOutlined,
-  RightOutlined,
   StarOutlined,
   BellFilled,
+  LeftOutlined,
 } from "@ant-design/icons";
 
 import "./UserAccountMenu.css";
@@ -49,7 +48,6 @@ function UserAccountMenu({
   notificationsEnabled,
   onNotificationsChange,
   onFavoritesClick,
-  onSettingsClick,
   onCategoriesClick,
   onSupportClick,
   onTermsClick,
@@ -63,12 +61,7 @@ function UserAccountMenu({
       icon: <HeartOutlined />,
       onClick: onFavoritesClick,
     },
-    {
-      key: "settings",
-      label: labels.settings,
-      icon: <SettingOutlined />,
-      onClick: onSettingsClick,
-    },
+
     {
       key: "categories",
       label: labels.categories,
@@ -153,7 +146,7 @@ function UserAccountMenu({
                 </Text>
               </Flex>
 
-              <RightOutlined className="user-account-menu__arrow" />
+              <LeftOutlined className="user-account-menu__arrow" />
             </button>
 
             {index !== menuItems.length - 1 && <Divider />}

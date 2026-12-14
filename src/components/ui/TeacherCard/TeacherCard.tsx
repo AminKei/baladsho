@@ -1,5 +1,4 @@
 
-import { useState } from "react";
 import type { MouseEvent, KeyboardEvent } from "react";
 
 import {
@@ -22,6 +21,7 @@ import {
 } from "@ant-design/icons";
 
 import type { TeacherCardData } from "@/features/teachers/types/teacher-card.types";
+import useFavoritesStore from "@/features/favorites/store/favorites.store";
 import { dictionary } from "@/dictionaries";
 
 import "./TeacherCard.css";
@@ -43,9 +43,18 @@ function TeacherCard({
   isFavorite = false,
   badgeLabel,
 }: TeacherCardProps) {
-  const [internalFavorite, setInternalFavorite] = useState(isFavorite);
+  const storeFavorites = useFavoritesStore((state) => state.favorites);
+  const toggleFavorite = useFavoritesStore(
+    (state) => state.toggleFavorite,
+  );
 
-  const favorite = onFavoriteToggle ? isFavorite : internalFavorite;
+  const isFavoriteInStore = storeFavorites.some(
+    (item) => item.id === teacher.id,
+  );
+
+  const favorite = onFavoriteToggle
+    ? isFavorite
+    : isFavoriteInStore;
 
   const fullName = `${teacher.firstName} ${teacher.lastName}`;
 
@@ -59,9 +68,23 @@ function TeacherCard({
 
     if (onFavoriteToggle) {
       onFavoriteToggle(teacher.id, nextValue);
-    } else {
-      setInternalFavorite(nextValue);
+      return;
     }
+
+    toggleFavorite({
+      id: teacher.id,
+      firstName: teacher.firstName,
+      lastName: teacher.lastName,
+      avatar: teacher.avatar,
+      specialty: teacher.skill,
+      rating: teacher.rating,
+      reviewCount: teacher.reviewsCount,
+      city: teacher.city,
+      experience: teacher.experienceYears,
+      price: teacher.pricePerSession,
+      teachingMode: teacher.teachingMode,
+      savedAt: new Date().toISOString(),
+    });
   };
 
   const handleCardClick = () => {
@@ -92,7 +115,12 @@ function TeacherCard({
       }
       dir="rtl"
     >
-      <Flex className="teacher-card__header" align="start" justify="between" gap={5}>
+      <Flex
+        className="teacher-card__header"
+        align="start"
+        justify="between"
+        gap={5}
+      >
         <Flex className="teacher-card__identity" align="center" gap={7}>
           <Avatar
             className="teacher-card__avatar"
@@ -101,14 +129,24 @@ function TeacherCard({
             icon={<UserOutlined />}
           />
 
-          <Flex className="teacher-card__name-wrapper" vertical gap={4}>
-            <Flex className="teacher-card__name-row" align="center" gap={4}>
+          <Flex
+            className="teacher-card__name-wrapper"
+            vertical
+            gap={4}
+          >
+            <Flex
+              className="teacher-card__name-row"
+              align="center"
+              gap={4}
+            >
               <Text className="teacher-card__name" strong>
                 {fullName}
               </Text>
 
               {teacher.isVerified && (
-                <Tooltip title={dictionary.home.topTeachers.verifiedTeacher}>
+                <Tooltip
+                  title={dictionary.home.topTeachers.verifiedTeacher}
+                >
                   <CheckCircleFilled className="teacher-card__verified" />
                 </Tooltip>
               )}
@@ -145,7 +183,12 @@ function TeacherCard({
         {teacher.introduction || teacher.skill}
       </Text>
 
-      <Flex className="teacher-card__meta" align="center" justify="between" gap={5}>
+      <Flex
+        className="teacher-card__meta"
+        align="center"
+        justify="between"
+        gap={5}
+      >
         <Flex className="teacher-card__rating" align="center" gap={3}>
           <StarFilled />
           <Text strong>{rating.toFixed(1)}</Text>
@@ -162,7 +205,11 @@ function TeacherCard({
         )}
       </Flex>
 
-      <Flex className="teacher-card__footer" align="center" justify="between">
+      <Flex
+        className="teacher-card__footer"
+        align="center"
+        justify="between"
+      >
         {teacher.pricePerSession != null ? (
           <Flex className="teacher-card__price" align="baseline" gap={3}>
             <Text strong>

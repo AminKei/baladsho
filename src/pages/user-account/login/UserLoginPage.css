@@ -1,66 +1,179 @@
-
 .user-login-page {
-  min-height: calc(100dvh - 40px);
-  padding: 16px;
+  min-height: calc(100dvh - 124px);
   display: flex;
   flex-direction: column;
-}
-
-.user-login-page__back {
-  align-self: flex-start;
-  color: var(--app-text-secondary);
-}
-
-.user-login-page__content {
-  width: 100%;
-  margin: auto 0;
-  padding-bottom: 48px;
-}
-
-.user-login-page__logo {
-  width: 76px;
-  height: 76px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 24px;
-  background: var(--app-primary-soft);
-  color: var(--app-primary);
-  font-size: 32px;
-  margin-bottom: 24px;
-}
-
-.user-login-page__title {
-  margin: 0 0 8px !important;
-  color: var(--app-text) !important;
-}
-
-.user-login-page__description {
-  color: var(--app-text-secondary);
-  text-align: center;
-  margin-bottom: 24px;
-}
-
-.user-login-page__card {
-  width: 100%;
-  background: var(--app-card-bg);
-  border: 1px solid var(--app-card-border);
-  border-radius: 16px;
-}
-
-.user-login-page__card .ant-card-body {
-  padding: 20px;
-}
-
-.user-login-page__card .ant-form-item-label > label {
+  background: var(--app-surface);
   color: var(--app-text);
 }
 
-.user-login-page__card .ant-input-affix-wrapper {
-  border-radius: 10px;
+/* Header */
+
+.user-login-page__header {
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--app-border);
+}
+
+.user-login-page__back {
+  width: 32px;
+  height: 36px;
+  padding: 0;
+  color: var(--app-text);
+  font-size: 17px;
+}
+
+.user-login-page__header-title {
+  color: var(--app-text);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.user-login-page__header-description {
+  color: var(--app-text-secondary);
+  font-size: 10px;
+}
+
+/* Main content */
+
+.user-login-page__content {
+  width: 100%;
+  padding: 24px 16px 32px;
+}
+
+.user-login-page__intro {
+  width: 100%;
+  margin-bottom: 32px;
+}
+
+.user-login-page__logo {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  border-radius: 16px;
+  background: var(--app-primary);
+  color: #fff;
+  font-size: 25px;
+}
+
+.user-login-page__title {
+  margin: 0 0 10px !important;
+  color: var(--app-text) !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  text-align: center;
+}
+
+.user-login-page__description {
+  max-width: 310px;
+  color: var(--app-text-secondary);
+  font-size: 11px;
+  line-height: 2;
+  text-align: center;
+}
+
+/* Form */
+
+.user-login-page__form {
+  width: 100%;
+}
+
+.user-login-page__form .ant-form-item {
+  margin-bottom: 0;
+}
+
+.user-login-page__form .ant-form-item-label {
+  padding-bottom: 8px;
+}
+
+.user-login-page__form .ant-form-item-label > label {
+  color: var(--app-text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.user-login-page__form .ant-form-item-label > label::after {
+  display: none;
+}
+
+.user-login-page__mobile-input {
+  min-height: 44px;
+  border-radius: 12px;
+  border-color: var(--app-border);
+  background: var(--app-surface);
+  box-shadow: none;
+  font-size: 13px;
+  text-align: left;
+}
+
+.user-login-page__mobile-input input {
+  text-align: right;
+  letter-spacing: 1px;
+}
+
+.user-login-page__mobile-input:hover,
+.user-login-page__mobile-input:focus,
+.user-login-page__mobile-input:focus-within {
+  border-color: var(--app-primary);
+  box-shadow: none;
+}
+
+.user-login-page__helper {
+  display: block;
+  margin-top: 6px;
+  color: var(--app-text-tertiary);
+  font-size: 10px;
+  line-height: 1.8;
 }
 
 .user-login-page__submit {
-  margin-bottom: 0;
-  margin-top: 24px;
+  margin-top: 20px !important;
+}
+
+.user-login-page__submit .ant-btn {
+  height: 48px;
+  border-radius: 11px;
+  background: var(--app-primary);
+  border-color: var(--app-primary);
+  box-shadow: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.user-login-page__submit .ant-btn:hover {
+  background: var(--app-primary) !important;
+  border-color: var(--app-primary) !important;
+  opacity: 0.9;
+}
+
+/* Terms */
+
+.user-login-page__terms {
+  display: block;
+  margin-top: 8px;
+  color: var(--app-text-tertiary);
+  font-size: 10px;
+  line-height: 2.2;
+  text-align: center;
+}
+
+.user-login-page__terms .ant-typography {
+  color: var(--app-primary);
+  font-size: inherit;
+  font-weight: 600;
+}
+
+@media (max-width: 360px) {
+  .user-login-page__content {
+    padding-inline: 14px;
+  }
+
+  .user-login-page__description {
+    font-size: 10px;
+  }
 }
