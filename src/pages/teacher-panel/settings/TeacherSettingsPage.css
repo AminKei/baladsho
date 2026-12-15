@@ -1,0 +1,90 @@
+.teacher-settings-page {
+  min-height: 100dvh;
+  padding: 20px 16px 32px;
+  background: var(--app-background);
+  color: var(--app-text);
+}
+
+.teacher-settings-page__header {
+  margin-bottom: 22px;
+}
+
+.teacher-settings-page__header .ant-typography {
+  margin: 0;
+}
+
+.teacher-settings-page__card {
+  margin-bottom: 16px;
+  border: 1px solid var(--app-card-border);
+  border-radius: var(--app-radius-lg);
+  background: var(--app-card-bg);
+}
+
+.teacher-settings-page__card h5 {
+  margin: 0 0 12px;
+}
+
+.teacher-setting-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 68px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--app-divider);
+  cursor: pointer;
+}
+
+.teacher-setting-item:last-child {
+  border-bottom: none;
+}
+
+.teacher-setting-item__icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: var(--app-radius-md);
+  background: var(--app-surface-secondary);
+  color: var(--app-primary);
+  font-size: 18px;
+}
+
+.teacher-setting-item__content {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.teacher-setting-item__content .ant-typography {
+  font-size: 13px;
+}
+
+.teacher-setting-item__content .ant-typography-secondary {
+  font-size: 11px;
+}
+
+.teacher-setting-item--danger .teacher-setting-item__icon {
+  background: var(--app-error-soft);
+  color: var(--app-error);
+}
+
+.teacher-setting-item--danger
+  .teacher-setting-item__content
+  .ant-typography:first-child {
+  color: var(--app-error);
+}
+
+.teacher-setting-item:focus-visible {
+  outline: 2px solid var(--app-primary);
+  outline-offset: 3px;
+  border-radius: var(--app-radius-sm);
+}
+
+.teacher-settings-page__version {
+  padding: 12px;
+  text-align: center;
+  font-size: 12px;
+}

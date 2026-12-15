@@ -1,0 +1,122 @@
+.teacher-documents-page {
+  min-height: 100dvh;
+  padding: 20px 16px 32px;
+  background: var(--app-background);
+  color: var(--app-text);
+}
+
+.teacher-documents-page__header {
+  margin-bottom: 22px;
+}
+
+.teacher-documents-page__header .ant-typography {
+  margin: 0;
+}
+
+.teacher-documents-page__info {
+  margin-bottom: 24px;
+  border: 1px solid var(--app-card-border);
+  border-radius: var(--app-radius-lg);
+  background: var(--app-card-bg);
+}
+
+.teacher-documents-page__info-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: var(--app-radius-md);
+  background: var(--app-primary-soft);
+  color: var(--app-primary);
+  font-size: 20px;
+}
+
+.teacher-documents-page__info-text {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+}
+
+.teacher-documents-page__section {
+  margin-top: 24px;
+}
+
+.teacher-documents-page__section > .ant-typography,
+.teacher-documents-page__section > .ant-flex {
+  margin-bottom: 14px;
+}
+
+.teacher-documents-page__section h5 {
+  margin: 0;
+}
+
+.teacher-documents-page__uploader {
+  padding: 18px 12px;
+  border: 1px dashed var(--app-border);
+  border-radius: var(--app-radius-lg);
+  background: var(--app-surface);
+}
+
+.teacher-documents-page__uploader .ant-upload-drag-icon {
+  margin-bottom: 10px;
+  color: var(--app-primary);
+  font-size: 34px;
+}
+
+.teacher-documents-page__uploader .ant-upload-text {
+  margin-bottom: 6px;
+}
+
+.teacher-documents-page__uploader .ant-upload-hint {
+  margin-bottom: 14px;
+}
+
+.teacher-documents-page__uploader .ant-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.teacher-documents-page__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.teacher-document-card {
+  border: 1px solid var(--app-card-border);
+  border-radius: var(--app-radius-md);
+  background: var(--app-card-bg);
+}
+
+.teacher-document-card__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: var(--app-radius-md);
+  background: var(--app-surface-secondary);
+  color: var(--app-primary);
+  font-size: 21px;
+}
+
+.teacher-document-card__details {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.teacher-document-card__details .ant-typography {
+  overflow-wrap: anywhere;
+}
+
+.teacher-document-card__footer {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--app-divider);
+}

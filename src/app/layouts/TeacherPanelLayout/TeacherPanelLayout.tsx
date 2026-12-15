@@ -1,5 +1,6 @@
 import MobileContainer from "@/components/common/MobileContainer/MobileContainer";
 import { Outlet } from "react-router-dom";
+import "./TeacherPanelLayout.css";
 
 
 function TeacherPanelLayout() {

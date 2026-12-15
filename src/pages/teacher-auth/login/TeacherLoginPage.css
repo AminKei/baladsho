@@ -1,0 +1,86 @@
+.teacher-login {
+  min-height: 100dvh;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  background: var(--app-surface);
+  color: var(--app-text);
+}
+
+.teacher-login__back {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--app-border);
+  border-radius: 12px;
+  background: var(--app-surface);
+  color: var(--app-text);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.teacher-login__content {
+  width: 100%;
+  max-width: 360px;
+  margin: 56px auto 0;
+}
+
+.teacher-login__icon {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 24px;
+  border-radius: 20px;
+  background: var(--app-primary-soft);
+  color: var(--app-primary);
+  font-size: 28px;
+}
+
+.teacher-login__title.ant-typography {
+  margin-bottom: 12px;
+  color: var(--app-text);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.teacher-login__description {
+  display: block;
+  margin-bottom: 36px;
+  color: var(--app-text-secondary);
+  font-size: 14px;
+  line-height: 2;
+}
+
+.teacher-login__form .ant-form-item-label > label {
+  color: var(--app-text);
+  font-weight: 600;
+}
+
+.teacher-login__input {
+  min-height: 48px;
+  border-radius: 12px;
+}
+
+.teacher-login__submit {
+  min-height: 48px;
+  margin-top: 12px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.teacher-login__security {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 24px;
+  color: var(--app-text-tertiary);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.teacher-login__security .anticon {
+  margin-top: 4px;
+  color: var(--app-primary);
+}

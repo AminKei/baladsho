@@ -1,0 +1,130 @@
+.teacher-reviews-page {
+  min-height: 100dvh;
+  padding: 20px 16px 32px;
+  background: var(--app-background);
+  color: var(--app-text);
+}
+
+.teacher-reviews-page__header {
+  margin-bottom: 22px;
+}
+
+.teacher-reviews-page__header .ant-typography {
+  margin: 0;
+}
+
+.teacher-reviews-page__summary {
+  margin-bottom: 24px;
+  border: 1px solid var(--app-card-border);
+  background: var(--app-card-bg);
+  border-radius: var(--app-radius-lg);
+}
+
+.teacher-reviews-page__rating {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0 20px;
+  border-bottom: 1px solid var(--app-divider);
+}
+
+.teacher-reviews-page__rating .ant-typography {
+  margin: 0;
+}
+
+.teacher-reviews-page__rating h1 {
+  color: var(--app-primary);
+  margin: 0;
+}
+
+.teacher-reviews-page__rating .ant-rate {
+  font-size: 19px;
+}
+
+.teacher-reviews-page__summary-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding-top: 18px;
+  text-align: center;
+}
+
+.teacher-reviews-page__summary-stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.teacher-reviews-page__summary-stats .ant-typography {
+  margin: 0;
+}
+
+.teacher-reviews-page__section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.teacher-reviews-page__section-header .ant-typography {
+  margin: 0;
+}
+
+.teacher-reviews-page__filters {
+  margin-bottom: 16px;
+}
+
+.teacher-reviews-page__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.teacher-review-card {
+  border: 1px solid var(--app-card-border);
+  border-radius: var(--app-radius-md);
+  background: var(--app-card-bg);
+}
+
+.teacher-review-card__date {
+  font-size: 11px;
+}
+
+.teacher-review-card__rating {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.teacher-review-card__rating .ant-rate {
+  font-size: 14px;
+}
+
+.teacher-review-card__comment {
+  margin: 12px 0 0 !important;
+  color: var(--app-text-secondary);
+  line-height: 1.9;
+  font-size: 13px;
+}
+
+.teacher-reviews-page__note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 12px;
+  border-radius: var(--app-radius-md);
+  background: var(--app-surface-secondary);
+}
+
+.teacher-reviews-page__note .anticon {
+  margin-top: 4px;
+  color: var(--app-primary);
+}
+
+.teacher-reviews-page__note .ant-typography {
+  font-size: 12px;
+  line-height: 1.8;
+}

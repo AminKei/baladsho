@@ -1,0 +1,179 @@
+
+.teacher-dashboard {
+  min-height: 100dvh;
+  padding: 20px 16px 32px;
+  background: var(--app-background);
+  color: var(--app-text);
+}
+
+.teacher-dashboard__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.teacher-dashboard__header h3.ant-typography {
+  margin: 4px 0 0;
+  color: var(--app-text);
+}
+
+.teacher-dashboard__eyebrow {
+  color: var(--app-text-secondary);
+  font-size: 12px;
+}
+
+.teacher-dashboard__avatar {
+  background: var(--app-primary-soft);
+  color: var(--app-primary);
+}
+
+.teacher-dashboard__profile {
+  margin-bottom: 28px;
+  border: 1px solid var(--app-card-border);
+  border-radius: var(--app-radius-lg);
+  background: var(--app-card-bg);
+}
+
+.teacher-dashboard__profile-content {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.teacher-dashboard__profile-content > .ant-avatar {
+  flex-shrink: 0;
+  background: var(--app-primary-soft);
+  color: var(--app-primary);
+}
+
+.teacher-dashboard__profile-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.teacher-dashboard__profile-info .ant-typography {
+  color: var(--app-text);
+}
+
+.teacher-dashboard__profile-info .ant-typography-secondary {
+  color: var(--app-text-secondary);
+  font-size: 12px;
+}
+
+.teacher-dashboard__profile-info .ant-tag {
+  margin: 2px 0 0;
+  border-radius: 6px;
+}
+
+.teacher-dashboard__profile .ant-btn {
+  height: 44px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.teacher-dashboard__section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 16px;
+}
+
+.teacher-dashboard__section-header h4.ant-typography {
+  margin: 0;
+  color: var(--app-text);
+}
+
+.teacher-dashboard__section-header .ant-typography-secondary {
+  font-size: 12px;
+}
+
+.teacher-dashboard__item {
+  position: relative;
+  min-height: 150px;
+  border: 1px solid var(--app-card-border);
+  border-radius: var(--app-radius-md);
+  background: var(--app-card-bg);
+}
+
+.teacher-dashboard__item .ant-card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 16px;
+}
+
+.teacher-dashboard__item-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--app-primary-soft);
+  color: var(--app-primary);
+  font-size: 18px;
+}
+
+.teacher-dashboard__item > .ant-card-body > .ant-typography {
+  color: var(--app-text);
+  font-size: 13px;
+}
+
+.teacher-dashboard__item-description {
+  font-size: 11px !important;
+  line-height: 1.8;
+}
+
+.teacher-dashboard__item-arrow {
+  position: absolute;
+  left: 14px;
+  bottom: 17px;
+  color: var(--app-text-tertiary);
+  font-size: 12px;
+}
+
+.teacher-dashboard__guide {
+  margin-top: 20px;
+  border: 1px solid var(--app-card-border);
+  border-radius: var(--app-radius-md);
+  background: var(--app-card-bg);
+}
+
+.teacher-dashboard__guide .ant-card-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.teacher-dashboard__guide-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--app-primary-soft);
+  color: var(--app-primary);
+  font-size: 18px;
+}
+
+.teacher-dashboard__guide > .ant-card-body > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.teacher-dashboard__guide .ant-typography {
+  color: var(--app-text);
+}
+
+.teacher-dashboard__guide .ant-typography-secondary {
+  color: var(--app-text-secondary);
+  font-size: 12px;
+  line-height: 1.9;
+}

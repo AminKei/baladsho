@@ -1,0 +1,121 @@
+.teacher-otp {
+  min-height: 100dvh;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  background: var(--app-surface);
+  color: var(--app-text);
+}
+
+.teacher-otp__back {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--app-border);
+  border-radius: 12px;
+  background: var(--app-surface);
+  color: var(--app-text);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.teacher-otp__content {
+  width: 100%;
+  max-width: 360px;
+  margin: 56px auto 0;
+}
+
+.teacher-otp__icon {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 24px;
+  border-radius: 20px;
+  background: var(--app-primary-soft);
+  color: var(--app-primary);
+  font-size: 28px;
+}
+
+.teacher-otp__title.ant-typography {
+  margin-bottom: 12px;
+  color: var(--app-text);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.teacher-otp__description {
+  display: block;
+  margin-bottom: 24px;
+  color: var(--app-text-secondary);
+  font-size: 14px;
+  line-height: 2;
+}
+
+.teacher-otp__phone {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding: 8px 12px;
+  margin-bottom: 28px;
+  border: 1px solid var(--app-border);
+  border-radius: 12px;
+  background: var(--app-surface-secondary);
+}
+
+.teacher-otp__phone > .ant-typography {
+  color: var(--app-text);
+  font-weight: 600;
+}
+
+.teacher-otp__field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.teacher-otp__label {
+  color: var(--app-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.teacher-otp__input {
+  min-height: 54px;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 12px;
+}
+
+.teacher-otp__input input {
+  text-align: center;
+  letter-spacing: 12px;
+}
+
+.teacher-otp__submit {
+  min-height: 48px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.teacher-otp__resend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 24px;
+  color: var(--app-text-secondary);
+  font-size: 13px;
+}
+
+.teacher-otp__resend .ant-btn {
+  padding-inline: 4px;
+  font-weight: 600;
+}

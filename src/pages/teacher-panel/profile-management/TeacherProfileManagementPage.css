@@ -1,0 +1,125 @@
+
+.teacher-profile-management {
+  min-height: 100dvh;
+  padding: 20px 16px 32px;
+  background: var(--app-background);
+  color: var(--app-text);
+}
+
+.teacher-profile-management__header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.teacher-profile-management__header > .ant-btn {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--app-text);
+}
+
+.teacher-profile-management__header h3.ant-typography {
+  margin: 0 0 6px;
+  color: var(--app-text);
+  font-size: 20px;
+}
+
+.teacher-profile-management__header .ant-typography-secondary {
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.teacher-profile-management__avatar-card,
+.teacher-profile-management__card {
+  margin-bottom: 16px;
+  border: 1px solid var(--app-card-border);
+  border-radius: var(--app-radius-md);
+  background: var(--app-card-bg);
+}
+
+.teacher-profile-management__avatar-content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.teacher-profile-management__avatar {
+  flex-shrink: 0;
+  background: var(--app-primary-soft);
+  color: var(--app-primary);
+}
+
+.teacher-profile-management__avatar-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.teacher-profile-management__avatar-info .ant-typography {
+  color: var(--app-text);
+  font-size: 13px;
+}
+
+.teacher-profile-management__avatar-info .ant-typography-secondary {
+  color: var(--app-text-secondary);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.teacher-profile-management__upload-button {
+  margin-top: 4px;
+  border-radius: 8px;
+}
+
+.teacher-profile-management__card .ant-card-body {
+  padding: 18px 16px;
+}
+
+.teacher-profile-management__card h5.ant-typography {
+  margin: 0 0 20px;
+  color: var(--app-text);
+  font-size: 15px;
+}
+
+.teacher-profile-management .ant-form-item-label > label {
+  color: var(--app-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.teacher-profile-management .ant-input,
+.teacher-profile-management .ant-input-affix-wrapper {
+  border-radius: 10px;
+}
+
+.teacher-profile-management .ant-input-lg {
+  min-height: 44px;
+}
+
+.teacher-profile-management__radio {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  padding: 16px;
+  border: 1px solid var(--app-border);
+  border-radius: 10px;
+}
+
+.teacher-profile-management__radio .ant-radio-wrapper {
+  color: var(--app-text);
+}
+
+.teacher-profile-management__actions {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.teacher-profile-management__actions .ant-btn {
+  min-height: 46px;
+  border-radius: 10px;
+  font-weight: 600;
+}

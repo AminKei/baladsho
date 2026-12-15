@@ -8,17 +8,23 @@ import TeacherPanelLayout from "@/app/layouts/TeacherPanelLayout/TeacherPanelLay
 import FavoritesPage from "@/pages/favorites/FavoritesPage";
 import UserAuthGuard from "@/app/guards/UserAuthGuard";
 import TeacherAuthGuard from "@/app/guards/TeacherAuthGuard";
-
+import TeacherRegisterPage from "@/pages/teacher-auth/register/TeacherRegisterPage";
 import HomePage from "@/pages/home/HomePage";
 import CategoriesPage from "@/pages/categories/CategoriesPage";
 import CategoryDetailPage from "@/pages/category-detail/CategoryDetailPage";
 import SearchPage from "@/pages/search/SearchPage";
 import TeacherProfilePage from "@/pages/teacher-profile/TeacherProfilePage";
-
+import TeacherLoginPage from "@/pages/teacher-auth/login/TeacherLoginPage";
+import TeacherOtpPage from "@/pages/teacher-auth/verify/TeacherOtpPage";
 import UserAccountPage from "@/pages/user-account/UserAccountPage";
 import UserLoginPage from "@/pages/user-account/login/UserLoginPage";
 import UserOtpPage from "@/pages/user-account/verify/UserOtpPage";
+import TeacherDashboardPage from "@/pages/teacher-panel/dashboard/TeacherDashboardPage";
 import UserCompleteProfilePage from "@/pages/user-account/complete-profile/UserCompleteProfilePage";
+import TeacherProfileManagementPage from "@/pages/teacher-panel/profile-management/TeacherProfileManagementPage";
+import TeacherReviewsPage from "@/pages/teacher-panel/reviews/TeacherReviewsPage";
+import TeacherDocumentsPage from "@/pages/teacher-panel/documents/TeacherDocumentsPage";
+import TeacherSettingsPage from "@/pages/teacher-panel/settings/TeacherSettingsPage";
 function TemporaryPage() {
   return <div />;
 }
@@ -51,9 +57,9 @@ export const router = createBrowserRouter([
         element: <UserCompleteProfilePage />,
       },
       { path: ROUTES.USER_OTP, element: <UserOtpPage /> },
-      { path: ROUTES.TEACHER_LOGIN, element: <TemporaryPage /> },
-      { path: ROUTES.TEACHER_OTP, element: <TemporaryPage /> },
-      { path: ROUTES.TEACHER_REGISTER, element: <TemporaryPage /> },
+      { path: ROUTES.TEACHER_LOGIN, element: <TeacherLoginPage /> },
+      { path: ROUTES.TEACHER_OTP, element: <TeacherOtpPage /> },
+      { path: ROUTES.TEACHER_REGISTER, element: <TeacherRegisterPage /> },
     ],
   },
 
@@ -75,14 +81,20 @@ export const router = createBrowserRouter([
       {
         element: <TeacherPanelLayout />,
         children: [
-          { path: ROUTES.TEACHER_DASHBOARD, element: <TemporaryPage /> },
+          { path: ROUTES.TEACHER_DASHBOARD, element: <TeacherDashboardPage /> },
           {
             path: ROUTES.TEACHER_PROFILE_MANAGEMENT,
-            element: <TemporaryPage />,
+            element: <TeacherProfileManagementPage />,
           },
-          { path: ROUTES.TEACHER_REVIEWS, element: <TemporaryPage /> },
-          { path: ROUTES.TEACHER_DOCUMENTS, element: <TemporaryPage /> },
-          { path: ROUTES.TEACHER_SETTINGS, element: <TemporaryPage /> },
+          {
+            path: ROUTES.TEACHER_REVIEWS,
+            element: <TeacherReviewsPage />,
+          },
+          {
+            path: ROUTES.TEACHER_DOCUMENTS,
+            element: <TeacherDocumentsPage />,
+          },
+          { path: ROUTES.TEACHER_SETTINGS, element: <TeacherSettingsPage /> }
         ],
       },
     ],

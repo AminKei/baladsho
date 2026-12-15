@@ -1,0 +1,12 @@
+
+.teacher-panel-layout {
+  width: 100%;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  background: var(--app-background);
+  color: var(--app-text);
+  direction: rtl;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
