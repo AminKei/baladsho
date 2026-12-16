@@ -1,86 +1,269 @@
 .teacher-login {
+  width: 100%;
   min-height: 100dvh;
-  padding: 24px;
+  padding: 18px 16px 28px;
   display: flex;
   flex-direction: column;
   background: var(--app-surface);
   color: var(--app-text);
+  direction: rtl;
+}
+
+/* Header */
+
+.teacher-login__header {
+  width: 100%;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .teacher-login__back {
-  width: 40px;
-  height: 40px;
+  width: 28px;
+  height: 36px;
   display: grid;
   place-items: center;
-  border: 1px solid var(--app-border);
-  border-radius: 12px;
-  background: var(--app-surface);
+  flex-shrink: 0;
+  border: 0;
+  background: transparent;
   color: var(--app-text);
-  font-size: 16px;
+  font-size: 17px;
   cursor: pointer;
 }
 
+.teacher-login__header-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.teacher-login__header-info .ant-typography:first-child {
+  color: var(--app-text);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.teacher-login__header-info .ant-typography:last-child {
+  color: var(--app-text-tertiary);
+  font-size: 10px;
+}
+
+/* Main content */
+
 .teacher-login__content {
   width: 100%;
-  max-width: 360px;
-  margin: 56px auto 0;
+  max-width: 400px;
+  margin: 22px auto 0;
+}
+
+/* Intro */
+
+.teacher-login__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
 .teacher-login__icon {
-  width: 64px;
-  height: 64px;
+  width: 58px;
+  height: 58px;
   display: grid;
   place-items: center;
-  margin-bottom: 24px;
-  border-radius: 20px;
-  background: var(--app-primary-soft);
-  color: var(--app-primary);
-  font-size: 28px;
+  margin-bottom: 13px;
+  border-radius: 17px;
+  background: var(--app-primary);
+  color: #fff;
+  font-size: 25px;
 }
 
 .teacher-login__title.ant-typography {
-  margin-bottom: 12px;
+  margin: 0 0 9px;
   color: var(--app-text);
-  font-size: 24px;
+  font-size: 18px;
   font-weight: 700;
 }
 
 .teacher-login__description {
-  display: block;
-  margin-bottom: 36px;
+  max-width: 290px;
+  margin-bottom: 29px;
   color: var(--app-text-secondary);
-  font-size: 14px;
+  font-size: 11px;
   line-height: 2;
+}
+
+/* Form */
+
+.teacher-login__form {
+  width: 100%;
+}
+
+.teacher-login__form .ant-form-item {
+  margin-bottom: 7px;
+}
+
+.teacher-login__form .ant-form-item-label {
+  padding-bottom: 7px;
 }
 
 .teacher-login__form .ant-form-item-label > label {
   color: var(--app-text);
-  font-weight: 600;
-}
-
-.teacher-login__input {
-  min-height: 48px;
-  border-radius: 12px;
-}
-
-.teacher-login__submit {
-  min-height: 48px;
-  margin-top: 12px;
-  border-radius: 12px;
-  font-weight: 600;
-}
-
-.teacher-login__security {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  margin-top: 24px;
-  color: var(--app-text-tertiary);
   font-size: 12px;
+  font-weight: 600;
+}
+
+.teacher-login__form .ant-form-item-label > label::before {
+  color: var(--app-error) !important;
+}
+
+.teacher-login__input.ant-input {
+  min-height: 45px;
+  padding: 0 14px;
+  border: 1px solid var(--app-border);
+  border-radius: 13px;
+  background: var(--app-surface);
+  color: var(--app-text);
+  font-size: 13px;
+  text-align: left;
+}
+
+.teacher-login__input.ant-input:hover,
+.teacher-login__input.ant-input:focus {
+  border-color: var(--app-primary);
+}
+
+.teacher-login__input::placeholder {
+  color: var(--app-text-tertiary);
+  text-align: left;
+}
+
+.teacher-login__phone-hint {
+  display: block;
+  margin: 5px 0 18px;
+  color: var(--app-text-tertiary);
+  font-size: 9px;
   line-height: 1.8;
 }
 
-.teacher-login__security .anticon {
-  margin-top: 4px;
+/* Submit */
+
+.teacher-login__submit.ant-btn {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 12px;
+  background: var(--app-primary);
+  border-color: var(--app-primary);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.teacher-login__submit.ant-btn:hover {
+  background: var(--app-primary);
+  border-color: var(--app-primary);
+  opacity: 0.9;
+}
+
+/* Register card */
+
+.teacher-login__register {
+  margin-top: 23px;
+  padding: 17px 14px 14px;
+  border: 1px dashed var(--app-border);
+  border-radius: 15px;
+  background: var(--app-surface-secondary);
+}
+
+.teacher-login__register-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+
+.teacher-login__register-title .anticon {
+  color: var(--app-text-secondary);
+  font-size: 14px;
+}
+
+.teacher-login__register-title .ant-typography {
+  color: var(--app-text);
+  font-size: 11px;
+}
+
+.teacher-login__register-description {
+  display: block;
+  color: var(--app-text-secondary);
+  font-size: 10px;
+  line-height: 2.1;
+  text-align: justify;
+}
+
+.teacher-login__register-button.ant-btn {
+  height: 38px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 13px 0 0 auto;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--app-text-secondary);
+  color: var(--app-surface);
+  font-size: 11px;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.teacher-login__register-button.ant-btn:hover {
+  background: var(--app-text-secondary);
+  color: var(--app-surface);
+  opacity: 0.9;
+}
+
+/* User login link */
+
+.teacher-login__user-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 18px;
+  font-size: 10px;
+}
+
+.teacher-login__user-link > .ant-typography {
+  color: var(--app-text-tertiary);
+  font-size: 10px;
+}
+
+.teacher-login__user-link button {
+  padding: 0;
+  border: 0;
+  background: transparent;
   color: var(--app-primary);
+  font-size: 10px;
+  cursor: pointer;
+}
+
+/* Small screens */
+
+@media (max-width: 360px) {
+  .teacher-login {
+    padding-right: 13px;
+    padding-left: 13px;
+  }
+
+  .teacher-login__content {
+    margin-top: 18px;
+  }
+
+  .teacher-login__register {
+    padding: 14px 11px;
+  }
 }

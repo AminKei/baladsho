@@ -151,7 +151,7 @@ function TeacherListCard({
             favorite ? "is-active" : ""
           }`}
           type="default"
-          icon={favorite ? <HeartFilled /> : <HeartOutlined />}
+          icon={favorite ? <HeartOutlined color="green" /> : <HeartFilled color="green" />}
           onClick={handleFavoriteClick}
           aria-label={
             favorite

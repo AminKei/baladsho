@@ -20,6 +20,7 @@ function AppModal({
       {...props}
       centered={centered}
       className={`app-modal ${className}`.trim()}
+      width={400}
     >
       {children}
     </Modal>

@@ -1,39 +1,37 @@
-
 import { useState } from "react";
+
 import {
   Button,
   Card,
   Flex,
+  Popconfirm,
   Tag,
   Typography,
   Upload,
-  Empty,
   message,
 } from "antd";
+
 import type { UploadFile, UploadProps } from "antd";
+
 import {
-  ArrowRightOutlined,
-  FilePdfOutlined,
-  FileImageOutlined,
-  InboxOutlined,
+  CheckCircleFilled,
+  ClockCircleOutlined,
   DeleteOutlined,
   EyeOutlined,
+  FileImageOutlined,
+  FilePdfOutlined,
   UploadOutlined,
 } from "@ant-design/icons";
-import { useNavigate } from "react-router-dom";
-
-import { ROUTES } from "@/app/router/paths";
 
 import "./TeacherDocumentsPage.css";
 
-const { Title, Text } = Typography;
-const { Dragger } = Upload;
+const { Text } = Typography;
 
 interface TeacherDocument {
   id: string;
   name: string;
+  date: string;
   type: "pdf" | "image";
-  size: string;
   status: "approved" | "pending" | "rejected";
   file?: UploadFile;
 }
@@ -41,22 +39,21 @@ interface TeacherDocument {
 const initialDocuments: TeacherDocument[] = [
   {
     id: "1",
-    name: "مدرک تحصیلی",
+    name: "کارشناسی موسیقی",
+    date: "دانشگاه هنر تهران · ۱۴۰۳",
     type: "pdf",
-    size: "۱.۲ مگابایت",
     status: "approved",
   },
   {
     id: "2",
-    name: "گواهی دوره تخصصی",
+    name: "مدرک بین‌المللی تئوری موسیقی ABRSM",
+    date: "لندن · ۱۳۹۶",
     type: "image",
-    size: "۸۵۰ کیلوبایت",
-    status: "pending",
+    status: "approved",
   },
 ];
 
 function TeacherDocumentsPage() {
-  const navigate = useNavigate();
   const [documents, setDocuments] =
     useState<TeacherDocument[]>(initialDocuments);
 
@@ -69,9 +66,7 @@ function TeacherDocumentsPage() {
       return Upload.LIST_IGNORE;
     }
 
-    const isSmallEnough = file.size / 1024 / 1024 <= 5;
-
-    if (!isSmallEnough) {
+    if (file.size / 1024 / 1024 > 5) {
       message.error("حجم فایل نباید بیشتر از ۵ مگابایت باشد.");
       return Upload.LIST_IGNORE;
     }
@@ -79,8 +74,8 @@ function TeacherDocumentsPage() {
     const newDocument: TeacherDocument = {
       id: `${Date.now()}`,
       name: file.name,
+      date: "در انتظار بررسی",
       type: file.type === "application/pdf" ? "pdf" : "image",
-      size: `${(file.size / 1024 / 1024).toFixed(2)} مگابایت`,
       status: "pending",
       file: {
         uid: file.uid,
@@ -91,155 +86,125 @@ function TeacherDocumentsPage() {
     };
 
     setDocuments((current) => [...current, newDocument]);
+
     message.success("مدرک به فهرست اضافه شد.");
 
     return false;
   };
 
   const handleDelete = (id: string) => {
-    setDocuments((current) =>
-      current.filter((document) => document.id !== id),
-    );
+    setDocuments((current) => current.filter((document) => document.id !== id));
+
     message.success("مدرک از فهرست حذف شد.");
   };
 
+  const handlePreview = (document: TeacherDocument) => {
+    const file = document.file?.originFileObj as File | undefined;
+
+    if (!file) {
+      message.warning("فایل اصلی این مدرک در دسترس نیست.");
+      return;
+    }
+
+    const url = URL.createObjectURL(file);
+    window.open(url, "_blank", "noopener,noreferrer");
+
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  };
+
   const statusLabels = {
-    approved: { label: "تأیید شده", color: "success" },
-    pending: { label: "در انتظار بررسی", color: "warning" },
-    rejected: { label: "رد شده", color: "error" },
+    approved: "تأییدشده",
+    pending: "در حال بررسی",
+    rejected: "ردشده",
   } as const;
 
   return (
     <div className="teacher-documents-page">
-      <Flex align="center" gap={12} className="teacher-documents-page__header">
-        <Button
-          type="text"
-          shape="circle"
-          icon={<ArrowRightOutlined />}
-          onClick={() => navigate(ROUTES.TEACHER_DASHBOARD)}
-        />
-
-        <div>
-          <Title level={4}>مدارک و گواهی‌ها</Title>
-          <Text type="secondary">
-            مدارک مرتبط با سوابق تحصیلی و تخصصی خود را مدیریت کنید.
-          </Text>
-        </div>
-      </Flex>
-
-      <Card className="teacher-documents-page__info" bordered={false}>
-        <Flex align="center" gap={12}>
-          <div className="teacher-documents-page__info-icon">
-            <FilePdfOutlined />
-          </div>
-          <div>
-            <Text strong>مدارک قابل قبول</Text>
-            <Text type="secondary" className="teacher-documents-page__info-text">
-              فایل PDF یا تصویر با حداکثر حجم ۵ مگابایت
-            </Text>
-          </div>
-        </Flex>
-      </Card>
-
-      <div className="teacher-documents-page__section">
-        <Title level={5}>افزودن مدرک جدید</Title>
-
-        <Dragger
-          className="teacher-documents-page__uploader"
-          multiple
-          accept=".pdf,image/*"
-          showUploadList={false}
-          beforeUpload={handleUpload}
-        >
-          <p className="ant-upload-drag-icon">
-            <InboxOutlined />
-          </p>
-          <Text strong>فایل خود را انتخاب کنید</Text>
-          <Text type="secondary">
-            یا آن را به این قسمت بکشید
-          </Text>
-          <Button icon={<UploadOutlined />} type="primary" size="small">
-            انتخاب فایل
-          </Button>
-        </Dragger>
-      </div>
-
-      <div className="teacher-documents-page__section">
-        <Flex align="center" justify="space-between">
-          <Title level={5}>مدارک ثبت‌شده</Title>
-          <Text type="secondary">{documents.length} مدرک</Text>
-        </Flex>
-
-        <div className="teacher-documents-page__list">
+      <section className="teacher-documents-page__documents">
+        <div className="teacher-documents-page__documents-list">
           {documents.length > 0 ? (
-            documents.map((document) => {
-              const status = statusLabels[document.status];
+            documents.map((document) => (
+              <Card key={document.id} className="teacher-document-card">
+                <div className="teacher-document-card__main">
+                  <div className="teacher-document-card__icon">
+                    {document.type === "pdf" ? (
+                      <FilePdfOutlined />
+                    ) : (
+                      <FileImageOutlined />
+                    )}
+                  </div>
 
-              return (
-                <Card
-                  key={document.id}
-                  className="teacher-document-card"
-                  bordered={false}
-                >
-                  <Flex align="center" gap={12}>
-                    <div className="teacher-document-card__icon">
-                      {document.type === "pdf" ? (
-                        <FilePdfOutlined />
-                      ) : (
-                        <FileImageOutlined />
-                      )}
-                    </div>
+                  <div className="teacher-document-card__info">
+                    <Text strong>{document.name}</Text>
+                    <Text type="secondary">{document.date}</Text>
+                  </div>
 
-                    <div className="teacher-document-card__details">
-                      <Text strong>{document.name}</Text>
-                      <Text type="secondary">{document.size}</Text>
-                    </div>
-                  </Flex>
-
-                  <Flex
-                    align="center"
-                    justify="space-between"
-                    className="teacher-document-card__footer"
+                  <Tag
+                    className={`teacher-document-card__status teacher-document-card__status--${document.status}`}
                   >
-                    <Tag color={status.color}>{status.label}</Tag>
+                    {statusLabels[document.status]}
 
-                    <Flex gap={4}>
-                      {document.file?.originFileObj && (
-                        <Button
-                          type="text"
-                          size="small"
-                          icon={<EyeOutlined />}
-                          onClick={() => {
-                            const url = URL.createObjectURL(
-                              document.file!.originFileObj as File,
-                            );
-                            window.open(url, "_blank", "noopener,noreferrer");
-                          }}
-                        />
-                      )}
+                    {document.status === "approved" && <CheckCircleFilled />}
 
-                      <Button
-                        type="text"
-                        danger
-                        size="small"
-                        icon={<DeleteOutlined />}
-                        onClick={() => handleDelete(document.id)}
-                      />
-                    </Flex>
-                  </Flex>
-                </Card>
-              );
-            })
+                    {document.status === "pending" && <ClockCircleOutlined />}
+                  </Tag>
+                </div>
+
+                <div className="teacher-document-card__actions">
+                  {document.file?.originFileObj && (
+                    <Button
+                      type="text"
+                      size="small"
+                      icon={<EyeOutlined />}
+                      onClick={() => handlePreview(document)}
+                    >
+                      مشاهده
+                    </Button>
+                  )}
+
+                  <Popconfirm
+                    title="حذف مدرک"
+                    description="آیا از حذف این مدرک اطمینان دارید؟"
+                    okText="بله، حذف شود"
+                    cancelText="انصراف"
+                    okButtonProps={{ danger: true }}
+                    onConfirm={() => handleDelete(document.id)}
+                  >
+                    <Button
+                      type="text"
+                      danger
+                      size="small"
+                      icon={<DeleteOutlined />}
+                    >
+                      حذف
+                    </Button>
+                  </Popconfirm>
+                </div>
+              </Card>
+            ))
           ) : (
-            <Card bordered={false}>
-              <Empty
-                image={Empty.PRESENTED_IMAGE_SIMPLE}
-                description="هنوز مدرکی ثبت نکرده‌اید"
-              />
+            <Card className="teacher-documents-page__empty">
+              <Flex vertical align="center" gap={8}>
+                <FilePdfOutlined />
+                <Text type="secondary">هنوز مدرکی اضافه نکرده‌اید.</Text>
+              </Flex>
             </Card>
           )}
         </div>
-      </div>
+
+        <Upload
+          accept=".pdf,image/*"
+          multiple
+          showUploadList={false}
+          beforeUpload={handleUpload}
+          className="teacher-documents-page__upload"
+        >
+          <div className="teacher-documents-page__upload-content">
+            <UploadOutlined />
+            <Text>افزودن مدرک جدید</Text>
+          </div>
+        </Upload>
+      </section>
     </div>
   );
 }

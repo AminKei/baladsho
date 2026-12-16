@@ -1,90 +1,43 @@
+import { Card, Flex, Modal, Switch, Typography, message } from "antd";
 
-import { useState } from "react";
 import {
-  Button,
-  Card,
-  Flex,
-  Modal,
-  Switch,
-  Typography,
-  message,
-} from "antd";
-import {
-  ArrowRightOutlined,
   BellOutlined,
   DeleteOutlined,
   FileTextOutlined,
-  LockOutlined,
   LogoutOutlined,
   MoonOutlined,
-  QuestionCircleOutlined,
-  SafetyOutlined,
   SunOutlined,
+  CustomerServiceOutlined,
 } from "@ant-design/icons";
+
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { ROUTES } from "@/app/router/paths";
 import { useTeacherAuth } from "@/features/authentication/hooks/useTeacherAuth";
 
 import "./TeacherSettingsPage.css";
+import { useThemeStore } from "@/store/theme.store";
 
 const { Title, Text } = Typography;
-
-interface SettingItemProps {
-  icon: React.ReactNode;
-  title: string;
-  description?: string;
-  danger?: boolean;
-  onClick?: () => void;
-  action?: React.ReactNode;
-}
-
-function SettingItem({
-  icon,
-  title,
-  description,
-  danger = false,
-  onClick,
-  action,
-}: SettingItemProps) {
-  return (
-    <div
-      className={`teacher-setting-item ${
-        danger ? "teacher-setting-item--danger" : ""
-      }`}
-      onClick={onClick}
-      role={onClick ? "button" : undefined}
-      tabIndex={onClick ? 0 : undefined}
-      onKeyDown={(event) => {
-        if (onClick && (event.key === "Enter" || event.key === " ")) {
-          event.preventDefault();
-          onClick();
-        }
-      }}
-    >
-      <div className="teacher-setting-item__icon">{icon}</div>
-
-      <div className="teacher-setting-item__content">
-        <Text strong>{title}</Text>
-        {description && <Text type="secondary">{description}</Text>}
-      </div>
-
-      {action}
-    </div>
-  );
-}
 
 function TeacherSettingsPage() {
   const navigate = useNavigate();
   const { logout } = useTeacherAuth();
 
+  const { mode, setMode } = useThemeStore();
   const [notifications, setNotifications] = useState(true);
-  const [darkMode, setDarkMode] = useState(false);
+
+  const isDarkMode = mode === "dark";
+
+  const handleThemeChange = (checked: boolean) => {
+    setMode(checked ? "dark" : "light");
+  };
 
   const handleLogout = () => {
     Modal.confirm({
-      title: "خروج از حساب کاربری",
-      content: "آیا برای خروج از حساب استاد مطمئن هستید؟",
+      title: "خروج از حساب مدرس",
+      content: "آیا برای خروج از حساب مدرس مطمئن هستید؟",
       okText: "خروج",
       cancelText: "انصراف",
       okButtonProps: { danger: true },
@@ -96,111 +49,139 @@ function TeacherSettingsPage() {
   };
 
   const handleDeleteAccount = () => {
-    Modal.confirm({
-      title: "حذف حساب استاد",
+    Modal.info({
+      title: "حذف حساب مدرس",
       content:
-        "حذف حساب در حال حاضر به سرویس سرور متصل نیست. این عملیات فعلاً قابل انجام نیست.",
+        "امکان حذف حساب پس از راه‌اندازی سرویس مربوطه در دسترس قرار می‌گیرد.",
       okText: "متوجه شدم",
-      cancelText: "انصراف",
-      onOk: () => message.info("حذف حساب پس از اتصال بک‌اند فعال می‌شود."),
     });
   };
 
   return (
     <div className="teacher-settings-page">
-      <Flex align="center" gap={12} className="teacher-settings-page__header">
-        <Button
-          type="text"
-          shape="circle"
-          icon={<ArrowRightOutlined />}
-          onClick={() => navigate(ROUTES.TEACHER_DASHBOARD)}
-        />
+      <div className="teacher-settings-page__intro">
+        <Title level={4}>تنظیمات</Title>
+        <Text type="secondary">
+          تنظیمات و ترجیحات حساب مدرس خود را مدیریت کنید.
+        </Text>
+      </div>
 
-        <div>
-          <Title level={4}>تنظیمات</Title>
-          <Text type="secondary">مدیریت تنظیمات حساب استاد</Text>
-        </div>
-      </Flex>
+      <Card
+        className="teacher-settings-page__card"
+        title="تنظیمات عمومی"
+      >
+        <Flex align="center" gap={12} className="teacher-settings-item">
+          <div className="teacher-settings-item__icon">
+            {isDarkMode ? <MoonOutlined /> : <SunOutlined />}
+          </div>
 
-      <Card bordered={false} className="teacher-settings-page__card">
-        <Title level={5}>تنظیمات عمومی</Title>
+          <Flex flex={1} vertical gap={4}>
+            <Text strong>حالت تاریک</Text>
+            <Text type="secondary">تغییر ظاهر برنامه</Text>
+          </Flex>
 
-        <SettingItem
-          icon={darkMode ? <MoonOutlined /> : <SunOutlined />}
-          title="حالت تاریک"
-          description="تغییر ظاهر برنامه"
-          action={
-            <Switch
-              checked={darkMode}
-              onChange={setDarkMode}
-              aria-label="حالت تاریک"
-            />
-          }
-        />
+          <Switch
+            checked={isDarkMode}
+            onChange={handleThemeChange}
+            aria-label="حالت تاریک"
+          />
+        </Flex>
 
-        <SettingItem
-          icon={<BellOutlined />}
-          title="اعلان‌ها"
-          description="دریافت اطلاع‌رسانی‌های برنامه"
-          action={
-            <Switch
-              checked={notifications}
-              onChange={setNotifications}
-              aria-label="اعلان‌ها"
-            />
-          }
-        />
+        <Flex align="center" gap={12} className="teacher-settings-item">
+          <div className="teacher-settings-item__icon">
+            <BellOutlined />
+          </div>
+
+          <Flex flex={1} vertical gap={4}>
+            <Text strong>اعلان‌ها</Text>
+            <Text type="secondary">دریافت اطلاع‌رسانی‌های برنامه</Text>
+          </Flex>
+
+          <Switch
+            checked={notifications}
+            onChange={(checked) => {
+              setNotifications(checked);
+              message.success(
+                checked ? "اعلان‌ها فعال شدند." : "اعلان‌ها غیرفعال شدند.",
+              );
+            }}
+            aria-label="اعلان‌ها"
+          />
+        </Flex>
       </Card>
 
-      <Card bordered={false} className="teacher-settings-page__card">
-        <Title level={5}>حریم خصوصی و پشتیبانی</Title>
-
-        <SettingItem
-          icon={<LockOutlined />}
-          title="امنیت حساب"
-          description="مدیریت امنیت و دسترسی حساب"
-          onClick={() => message.info("این بخش بعداً تکمیل می‌شود.")}
-        />
-
-        <SettingItem
-          icon={<SafetyOutlined />}
-          title="حریم خصوصی"
-          description="مشاهده سیاست حفظ حریم خصوصی"
-          onClick={() => navigate(ROUTES.PRIVACY)}
-        />
-
-        <SettingItem
-          icon={<FileTextOutlined />}
-          title="قوانین و مقررات"
-          description="مطالعه قوانین استفاده از بلدشو"
+      <Card
+        className="teacher-settings-page__card"
+        title="راهنما و پشتیبانی"
+      >
+        <Flex
+          align="center"
+          gap={12}
+          className="teacher-settings-item teacher-settings-item--clickable"
           onClick={() => navigate(ROUTES.TERMS)}
-        />
+        >
+          <div className="teacher-settings-item__icon">
+            <FileTextOutlined />
+          </div>
 
-        <SettingItem
-          icon={<QuestionCircleOutlined />}
-          title="پشتیبانی"
-          description="ارتباط با تیم پشتیبانی"
+          <Flex flex={1} vertical gap={4}>
+            <Text strong>قوانین و مقررات</Text>
+            <Text type="secondary">مطالعه قوانین استفاده از بلدشو</Text>
+          </Flex>
+        </Flex>
+
+        <Flex
+          align="center"
+          gap={12}
+          className="teacher-settings-item teacher-settings-item--clickable"
           onClick={() => navigate(ROUTES.SUPPORT)}
-        />
+        >
+          <div className="teacher-settings-item__icon">
+            <CustomerServiceOutlined />
+          </div>
+
+          <Flex flex={1} vertical gap={4}>
+            <Text strong>پشتیبانی</Text>
+            <Text type="secondary">ارتباط با تیم پشتیبانی</Text>
+          </Flex>
+        </Flex>
       </Card>
 
-      <Card bordered={false} className="teacher-settings-page__card">
-        <Title level={5}>حساب کاربری</Title>
-
-        <SettingItem
-          icon={<LogoutOutlined />}
-          title="خروج از حساب"
-          description="خروج از حساب کاربری استاد"
+      <Card
+        className="teacher-settings-page__card"
+        title="حساب کاربری"
+      >
+        <Flex
+          align="center"
+          gap={12}
+          className="teacher-settings-item teacher-settings-item--clickable"
           onClick={handleLogout}
-        />
+        >
+          <div className="teacher-settings-item__icon">
+            <LogoutOutlined />
+          </div>
 
-        <SettingItem
-          icon={<DeleteOutlined />}
-          title="حذف حساب استاد"
-          description="درخواست حذف حساب کاربری"
-          danger
+          <Flex flex={1} vertical gap={4}>
+            <Text strong>خروج از حساب</Text>
+            <Text type="secondary">خروج از حساب کاربری مدرس</Text>
+          </Flex>
+        </Flex>
+
+        <Flex
+          align="center"
+          gap={12}
+          className="teacher-settings-item teacher-settings-item--clickable teacher-settings-item--danger"
           onClick={handleDeleteAccount}
-        />
+        >
+          <div className="teacher-settings-item__icon">
+            <DeleteOutlined />
+          </div>
+
+          <Flex flex={1} vertical gap={4}>
+            <Text strong>حذف حساب مدرس</Text>
+            <Text type="secondary">درخواست حذف حساب کاربری</Text>
+          </Flex>
+        </Flex>
       </Card>
 
       <div className="teacher-settings-page__version">

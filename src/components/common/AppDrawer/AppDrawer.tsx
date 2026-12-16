@@ -43,7 +43,6 @@ const menuItems = [
     icon: <HeartOutlined />,
     path: ROUTES.FAVORITES,
   },
-  { label: "حساب کاربری", icon: <UserOutlined />, path: ROUTES.USER_PROFILE },
   {
     label: "پشتیبانی",
     icon: <CustomerServiceOutlined />,
@@ -142,7 +141,6 @@ function AppDrawer({ open, onClose, container }: AppDrawerProps) {
       >
         <Flex vertical flex={1} gap={2}>
           <Card
-            hoverable
             onClick={() => go(ROUTES.USER_LOGIN)}
             styles={{
               body: { padding: 14 },
@@ -214,41 +212,7 @@ function AppDrawer({ open, onClose, container }: AppDrawerProps) {
                       fontWeight: 600,
                     }}
                   >
-                    ورود مدرسان
-                  </Text>
-                  <Text type="secondary" style={{ fontSize: 10 }}>
-                    مخصوص مدرسان تأییدشده
-                  </Text>
-                </Flex>
-                <LoginOutlined
-                  style={{ color: "var(--app-primary)", fontSize: 16 }}
-                />
-              </Flex>
-            </Button>
-
-            <Button
-              type="text"
-              block
-              onClick={() => go(ROUTES.TEACHER_REGISTER)}
-              style={{ height: 54, paddingInline: 5, textAlign: "right" }}
-            >
-              <Flex
-                align="center"
-                justify="space-between"
-                style={{ width: "100%" }}
-              >
-                <Flex vertical align="flex-start" gap={1}>
-                  <Text
-                    style={{
-                      color: "var(--app-text)",
-                      fontSize: 12,
-                      fontWeight: 600,
-                    }}
-                  >
-                    ثبت‌نام مدرس
-                  </Text>
-                  <Text type="secondary" style={{ fontSize: 10 }}>
-                    ساخت پروفایل تدریس جدید
+                    ورود یا ثبت‌نام مدرسان
                   </Text>
                 </Flex>
                 <UserAddOutlined

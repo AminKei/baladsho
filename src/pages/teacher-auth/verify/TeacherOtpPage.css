@@ -1,121 +1,288 @@
+
 .teacher-otp {
+  width: 100%;
   min-height: 100dvh;
-  padding: 24px;
+  padding: 18px 16px 28px;
   display: flex;
   flex-direction: column;
   background: var(--app-surface);
   color: var(--app-text);
+  direction: rtl;
+}
+
+/* Header */
+
+.teacher-otp__header {
+  width: 100%;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .teacher-otp__back {
-  width: 40px;
-  height: 40px;
+  width: 28px;
+  height: 36px;
   display: grid;
   place-items: center;
-  border: 1px solid var(--app-border);
-  border-radius: 12px;
-  background: var(--app-surface);
+  flex-shrink: 0;
+  border: 0;
+  background: transparent;
   color: var(--app-text);
-  font-size: 16px;
+  font-size: 17px;
   cursor: pointer;
 }
 
+.teacher-otp__header-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.teacher-otp__header-info .ant-typography:first-child {
+  color: var(--app-text);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.teacher-otp__header-info .ant-typography:last-child {
+  color: var(--app-text-tertiary);
+  font-size: 10px;
+}
+
+/* Main */
+
 .teacher-otp__content {
   width: 100%;
-  max-width: 360px;
-  margin: 56px auto 0;
+  max-width: 400px;
+  margin: 22px auto 0;
+}
+
+/* Intro */
+
+.teacher-otp__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
 .teacher-otp__icon {
-  width: 64px;
-  height: 64px;
+  width: 58px;
+  height: 58px;
   display: grid;
   place-items: center;
-  margin-bottom: 24px;
-  border-radius: 20px;
-  background: var(--app-primary-soft);
-  color: var(--app-primary);
-  font-size: 28px;
+  margin-bottom: 13px;
+  border-radius: 17px;
+  background: var(--app-primary);
+  color: #fff;
+  font-size: 25px;
 }
 
 .teacher-otp__title.ant-typography {
-  margin-bottom: 12px;
+  margin: 0 0 9px;
   color: var(--app-text);
-  font-size: 24px;
+  font-size: 18px;
   font-weight: 700;
 }
 
 .teacher-otp__description {
   display: block;
-  margin-bottom: 24px;
+  margin-bottom: 25px;
   color: var(--app-text-secondary);
-  font-size: 14px;
+  font-size: 11px;
   line-height: 2;
 }
 
-.teacher-otp__phone {
+.teacher-otp__description .ant-typography {
+  color: inherit;
+  font-size: inherit;
+}
+
+/* OTP inputs */
+
+.teacher-otp__code-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.teacher-otp__code-inputs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.teacher-otp__digit {
+  width: 48px;
+  height: 49px;
+  padding: 0;
+  border: 1px solid var(--app-border);
+  border-radius: 13px;
+  outline: none;
+  background: var(--app-surface);
+  color: var(--app-text);
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.teacher-otp__digit:focus {
+  border-color: var(--app-primary);
+  box-shadow: 0 0 0 3px var(--app-primary-soft);
+}
+
+.teacher-otp__digit--filled {
+  border-color: var(--app-primary);
+}
+
+/* Submit */
+
+.teacher-otp__submit.ant-btn {
+  height: 48px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 48px;
-  padding: 8px 12px;
-  margin-bottom: 28px;
-  border: 1px solid var(--app-border);
+  justify-content: center;
+  gap: 9px;
   border-radius: 12px;
-  background: var(--app-surface-secondary);
-}
-
-.teacher-otp__phone > .ant-typography {
-  color: var(--app-text);
+  background: var(--app-primary);
+  border-color: var(--app-primary);
+  color: #fff;
+  font-size: 12px;
   font-weight: 600;
+  box-shadow: none;
 }
 
-.teacher-otp__field {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-bottom: 24px;
+.teacher-otp__submit.ant-btn:hover {
+  background: var(--app-primary);
+  border-color: var(--app-primary);
+  opacity: 0.9;
 }
 
-.teacher-otp__label {
-  color: var(--app-text);
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.teacher-otp__input {
-  min-height: 54px;
-  border-radius: 12px;
-  text-align: center;
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: 12px;
-}
-
-.teacher-otp__input input {
-  text-align: center;
-  letter-spacing: 12px;
-}
-
-.teacher-otp__submit {
-  min-height: 48px;
-  border-radius: 12px;
-  font-weight: 600;
-}
+/* Resend and edit */
 
 .teacher-otp__resend {
   display: flex;
   align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 4px;
-  margin-top: 24px;
-  color: var(--app-text-secondary);
-  font-size: 13px;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
 }
 
 .teacher-otp__resend .ant-btn {
-  padding-inline: 4px;
+  height: auto;
+  padding: 0;
+  color: var(--app-text-tertiary);
+  font-size: 9px;
+}
+
+.teacher-otp__resend .ant-btn:first-child {
+  text-decoration: underline;
+}
+
+/* Register card */
+
+.teacher-otp__register {
+  margin-top: 25px;
+  padding: 17px 14px 14px;
+  border: 1px dashed var(--app-border);
+  border-radius: 15px;
+  background: var(--app-surface-secondary);
+}
+
+.teacher-otp__register-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+
+.teacher-otp__register-title .anticon {
+  color: var(--app-text-secondary);
+  font-size: 14px;
+}
+
+.teacher-otp__register-title .ant-typography {
+  color: var(--app-text);
+  font-size: 11px;
+}
+
+.teacher-otp__register-description {
+  display: block;
+  color: var(--app-text-secondary);
+  font-size: 10px;
+  line-height: 2.1;
+  text-align: justify;
+}
+
+.teacher-otp__register-button.ant-btn {
+  height: 38px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 13px 0 0 auto;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--app-text-secondary);
+  color: var(--app-surface);
+  font-size: 11px;
   font-weight: 600;
+  box-shadow: none;
+}
+
+.teacher-otp__register-button.ant-btn:hover {
+  background: var(--app-text-secondary);
+  color: var(--app-surface);
+  opacity: 0.9;
+}
+
+/* User login link */
+
+.teacher-otp__user-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 18px;
+  font-size: 10px;
+}
+
+.teacher-otp__user-link > .ant-typography {
+  color: var(--app-text-tertiary);
+  font-size: 10px;
+}
+
+.teacher-otp__user-link button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--app-primary);
+  font-size: 10px;
+  cursor: pointer;
+}
+
+/* Responsive */
+
+@media (max-width: 360px) {
+  .teacher-otp {
+    padding-right: 13px;
+    padding-left: 13px;
+  }
+
+  .teacher-otp__content {
+    margin-top: 18px;
+  }
+
+  .teacher-otp__digit {
+    width: 44px;
+    height: 46px;
+  }
+
+  .teacher-otp__register {
+    padding: 14px 11px;
+  }
 }

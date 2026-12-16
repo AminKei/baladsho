@@ -2,8 +2,7 @@ import { useState } from "react";
 import { Button, Form, Input, Typography } from "antd";
 import {
   ArrowRightOutlined,
-  LockOutlined,
-  PhoneOutlined,
+  ArrowLeftOutlined,
   ReadOutlined,
 } from "@ant-design/icons";
 import { useNavigate } from "react-router-dom";
@@ -26,6 +25,7 @@ function normalizeDigits(value: string) {
 
 function TeacherLoginPage() {
   const navigate = useNavigate();
+  const [form] = Form.useForm<TeacherLoginFormValues>();
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = (values: TeacherLoginFormValues) => {
@@ -36,42 +36,59 @@ function TeacherLoginPage() {
     navigate(ROUTES.TEACHER_OTP, {
       state: { phoneNumber },
     });
-
-    setLoading(false);
   };
+
+  // const handleRegister = async () => {
+  //   try {
+  //     const values = await form.validateFields();
+  //     handleSubmit(values);
+  //   } catch {
+  //     // خطاهای اعتبارسنجی در فرم نمایش داده می‌شوند.
+  //   }
+  // };
 
   return (
     <div className="teacher-login">
-      <button
-        type="button"
-        className="teacher-login__back"
-        onClick={() => navigate(-1)}
-        aria-label="بازگشت"
-      >
-        <ArrowRightOutlined />
-      </button>
+      <header className="teacher-login__header">
+        <button
+          type="button"
+          className="teacher-login__back"
+          onClick={() => navigate(-1)}
+          aria-label="بازگشت"
+        >
+          <ArrowRightOutlined />
+        </button>
 
-      <div className="teacher-login__content">
-        <div className="teacher-login__icon">
-          <ReadOutlined />
+        <div className="teacher-login__header-info">
+          <Text strong>ورود یا ثبت نام مدرسین</Text>
+          <Text>مخصوص مدرسین تاییدشده بلدشو</Text>
+        </div>
+      </header>
+
+      <main className="teacher-login__content">
+        <div className="teacher-login__intro">
+          <div className="teacher-login__icon">
+            <ReadOutlined />
+          </div>
+
+          <Title level={3} className="teacher-login__title">
+            ورود یا ثبت نام مدرسین{" "}
+          </Title>
+
+          <Text className="teacher-login__description">
+            این مسیر مخصوص مدرسین است و با حساب کاربری هنرجویان کاملاً جداست.
+          </Text>
         </div>
 
-        <Title level={2} className="teacher-login__title">
-          ورود به حساب مدرس
-        </Title>
-
-        <Text className="teacher-login__description">
-          برای ورود یا ثبت‌نام در بلدشو، شماره موبایل خود را وارد کنید.
-        </Text>
-
         <Form
+          form={form}
           layout="vertical"
           requiredMark={false}
           onFinish={handleSubmit}
           className="teacher-login__form"
         >
           <Form.Item
-            label="شماره موبایل"
+            label="شماره موبایل مدرس"
             name="phoneNumber"
             rules={[
               {
@@ -100,11 +117,15 @@ function TeacherLoginPage() {
               size="large"
               inputMode="numeric"
               maxLength={11}
-              placeholder="مثلاً 09123456789"
-              prefix={<PhoneOutlined />}
+              placeholder="09123456789"
               className="teacher-login__input"
+              dir="ltr"
             />
           </Form.Item>
+
+          <Text className="teacher-login__phone-hint">
+            شماره آزمایشی تست: ۰۹۱۲۱۲۳۴۵۶۷ — کد ۱۲۳۴
+          </Text>
 
           <Button
             type="primary"
@@ -114,15 +135,18 @@ function TeacherLoginPage() {
             loading={loading}
             className="teacher-login__submit"
           >
-            دریافت کد تأیید
+            دریافت کد ورود
+            <ArrowLeftOutlined />
           </Button>
         </Form>
 
-        <div className="teacher-login__security">
-          <LockOutlined />
-          <Text>شماره موبایل شما فقط برای احراز هویت استفاده می‌شود.</Text>
+        <div className="teacher-login__user-link">
+          <Text>مدرس نیستید؟</Text>
+          <button type="button" onClick={() => navigate(ROUTES.USER_LOGIN)}>
+            ورود به حساب کاربری
+          </button>
         </div>
-      </div>
+      </main>
     </div>
   );
 }

@@ -1,44 +1,64 @@
 .teacher-settings-page {
-  min-height: 100dvh;
-  padding: 20px 16px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: calc(100dvh - 120px);
+  padding: 8px 16px 28px;
   background: var(--app-background);
   color: var(--app-text);
+  direction: rtl;
 }
 
-.teacher-settings-page__header {
-  margin-bottom: 22px;
+.teacher-settings-page__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 4px;
 }
 
-.teacher-settings-page__header .ant-typography {
+.teacher-settings-page__intro h4 {
   margin: 0;
+  color: var(--app-text);
+  font-size: 17px;
+}
+
+.teacher-settings-page__intro .ant-typography-secondary {
+  font-size: 11px;
 }
 
 .teacher-settings-page__card {
-  margin-bottom: 16px;
   border: 1px solid var(--app-card-border);
   border-radius: var(--app-radius-lg);
   background: var(--app-card-bg);
 }
 
-.teacher-settings-page__card h5 {
-  margin: 0 0 12px;
+.teacher-settings-page__card .ant-card-head {
+  min-height: auto;
+  padding: 14px 16px 0;
+  border-bottom: 0;
 }
 
-.teacher-setting-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 68px;
+.teacher-settings-page__card .ant-card-head-title {
+  color: var(--app-text);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.teacher-settings-page__card .ant-card-body {
+  padding: 8px 16px 12px;
+}
+
+.teacher-settings-item {
+  min-width: 0;
   padding: 12px 0;
   border-bottom: 1px solid var(--app-divider);
-  cursor: pointer;
 }
 
-.teacher-setting-item:last-child {
-  border-bottom: none;
+.teacher-settings-item:last-child {
+  border-bottom: 0;
 }
 
-.teacher-setting-item__icon {
+.teacher-settings-item__icon {
   display: grid;
   place-items: center;
   width: 40px;
@@ -47,44 +67,39 @@
   border-radius: var(--app-radius-md);
   background: var(--app-surface-secondary);
   color: var(--app-primary);
-  font-size: 18px;
+  font-size: 17px;
 }
 
-.teacher-setting-item__content {
-  display: flex;
-  flex: 1;
-  min-width: 0;
-  flex-direction: column;
-  gap: 5px;
+.teacher-settings-item .ant-typography {
+  color: var(--app-text);
+  font-size: 12px;
 }
 
-.teacher-setting-item__content .ant-typography {
-  font-size: 13px;
+.teacher-settings-item .ant-typography-secondary {
+  color: var(--app-text-secondary);
+  font-size: 10px;
 }
 
-.teacher-setting-item__content .ant-typography-secondary {
-  font-size: 11px;
+.teacher-settings-item--clickable {
+  cursor: pointer;
+  transition: background-color 0.2s ease;
 }
 
-.teacher-setting-item--danger .teacher-setting-item__icon {
+.teacher-settings-item--clickable:active {
+  opacity: 0.75;
+}
+
+.teacher-settings-item--danger .teacher-settings-item__icon {
   background: var(--app-error-soft);
   color: var(--app-error);
 }
 
-.teacher-setting-item--danger
-  .teacher-setting-item__content
-  .ant-typography:first-child {
+.teacher-settings-item--danger .ant-typography:first-child {
   color: var(--app-error);
 }
 
-.teacher-setting-item:focus-visible {
-  outline: 2px solid var(--app-primary);
-  outline-offset: 3px;
-  border-radius: var(--app-radius-sm);
-}
-
 .teacher-settings-page__version {
-  padding: 12px;
+  padding: 10px;
   text-align: center;
-  font-size: 12px;
+  font-size: 11px;
 }

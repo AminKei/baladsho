@@ -156,13 +156,6 @@ function UserCompleteProfilePage() {
                 required: true,
                 message: "نام و نام خانوادگی را وارد کنید.",
               },
-              {
-                validator: async (_, value: string) => {
-                  if (!value || value.trim().split(/\s+/).length < 2) {
-                    throw new Error("نام و نام خانوادگی را کامل وارد کنید.");
-                  }
-                },
-              },
             ]}
           >
             <Input size="large" placeholder="مثلا سارا محمدی" maxLength={80} />
@@ -177,15 +170,6 @@ function UserCompleteProfilePage() {
               <Text className="user-complete-profile__avatar-label">
                 عکس پروفایل (اختیاری)
               </Text>
-
-              <Button
-                type="text"
-                size="small"
-                className="user-complete-profile__no-avatar"
-                onClick={() => setAvatar(undefined)}
-              >
-                بدون عکس
-              </Button>
             </Flex>
 
             <div className="user-complete-profile__avatar-picker">

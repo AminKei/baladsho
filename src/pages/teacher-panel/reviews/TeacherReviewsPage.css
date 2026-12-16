@@ -1,130 +1,159 @@
 .teacher-reviews-page {
-  min-height: 100dvh;
-  padding: 20px 16px 32px;
-  background: var(--app-background);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 12px;
+  direction: rtl;
   color: var(--app-text);
 }
 
-.teacher-reviews-page__header {
-  margin-bottom: 22px;
-}
+/* کارت اصلی نظرات */
 
-.teacher-reviews-page__header .ant-typography {
-  margin: 0;
-}
-
-.teacher-reviews-page__summary {
-  margin-bottom: 24px;
+.teacher-reviews-list {
   border: 1px solid var(--app-card-border);
-  background: var(--app-card-bg);
   border-radius: var(--app-radius-lg);
-}
-
-.teacher-reviews-page__rating {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 0 20px;
-  border-bottom: 1px solid var(--app-divider);
-}
-
-.teacher-reviews-page__rating .ant-typography {
-  margin: 0;
-}
-
-.teacher-reviews-page__rating h1 {
-  color: var(--app-primary);
-  margin: 0;
-}
-
-.teacher-reviews-page__rating .ant-rate {
-  font-size: 19px;
-}
-
-.teacher-reviews-page__summary-stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  padding-top: 18px;
-  text-align: center;
-}
-
-.teacher-reviews-page__summary-stats > div {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.teacher-reviews-page__summary-stats .ant-typography {
-  margin: 0;
-}
-
-.teacher-reviews-page__section-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 12px;
-}
-
-.teacher-reviews-page__section-header .ant-typography {
-  margin: 0;
-}
-
-.teacher-reviews-page__filters {
-  margin-bottom: 16px;
-}
-
-.teacher-reviews-page__list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.teacher-review-card {
-  border: 1px solid var(--app-card-border);
-  border-radius: var(--app-radius-md);
   background: var(--app-card-bg);
 }
 
-.teacher-review-card__date {
-  font-size: 11px;
+.teacher-reviews-list > .ant-card-head {
+  min-height: 54px;
+  padding-inline: 14px;
+  border-bottom-color: var(--app-divider);
 }
 
-.teacher-review-card__rating {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 16px;
+.teacher-reviews-list .ant-card-head-title {
+  padding-block: 14px;
 }
 
-.teacher-review-card__rating .ant-rate {
-  font-size: 14px;
-}
-
-.teacher-review-card__comment {
-  margin: 12px 0 0 !important;
-  color: var(--app-text-secondary);
-  line-height: 1.9;
-  font-size: 13px;
-}
-
-.teacher-reviews-page__note {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  margin-top: 20px;
+.teacher-reviews-list .ant-card-body {
   padding: 12px;
+}
+
+.teacher-reviews-list__count {
+  font-size: 10px;
+  font-weight: 400;
+}
+
+/* خلاصه امتیاز */
+
+.teacher-reviews-rating {
+  padding: 14px;
+  margin-bottom: 12px;
+  border: 1px solid var(--app-card-border);
   border-radius: var(--app-radius-md);
   background: var(--app-surface-secondary);
 }
 
-.teacher-reviews-page__note .anticon {
-  margin-top: 4px;
+.teacher-reviews-rating__value {
+  color: var(--app-primary);
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.teacher-reviews-rating__out-of {
+  font-size: 11px;
+}
+
+.teacher-reviews-rating .ant-rate {
+  font-size: 14px;
+}
+
+.teacher-reviews-rating .ant-rate-star {
+  margin-inline-end: 3px;
+}
+
+.teacher-reviews-rating__caption {
+  font-size: 10px;
+}
+
+/* کارت هر نظر */
+
+.teacher-review-item {
+  padding: 7px 0 !important;
+  border-block-end: 0 !important;
+}
+
+.teacher-review-card {
+  width: 100%;
+  border: 1px solid var(--app-card-border);
+  border-radius: var(--app-radius-md);
+  background: var(--app-card-bg);
+}
+
+.teacher-review-card .ant-card-body {
+  padding: 14px;
+}
+
+.teacher-review-card .ant-avatar {
+  flex-shrink: 0;
+  background: var(--app-primary-soft);
   color: var(--app-primary);
 }
 
-.teacher-reviews-page__note .ant-typography {
+.teacher-review-card__date {
+  font-size: 10px;
+}
+
+.teacher-review-card__rating {
+  flex-shrink: 0;
+  padding: 6px 9px;
+  border-radius: var(--app-radius-sm);
+  background: var(--app-warning-soft);
+  color: var(--app-warning);
+}
+
+.teacher-review-card__rating .ant-typography {
+  color: var(--app-text);
+  font-size: 11px;
+}
+
+.teacher-review-card__rating span {
+  font-size: 15px;
+}
+
+.teacher-review-card__comment {
+  margin: 0 !important;
+  color: var(--app-text-secondary);
   font-size: 12px;
-  line-height: 1.8;
+  line-height: 2;
+}
+
+/* توضیح انتهای صفحه */
+
+.teacher-reviews-note {
+  padding: 11px 12px;
+  border-radius: var(--app-radius-md);
+  background: var(--app-surface-secondary);
+}
+
+.teacher-reviews-note > .anticon {
+  flex-shrink: 0;
+  color: var(--app-primary);
+  font-size: 14px;
+}
+
+.teacher-reviews-note .ant-typography {
+  color: var(--app-text-secondary);
+  font-size: 10px;
+  line-height: 1.9;
+}
+
+/* موبایل */
+
+@media (max-width: 360px) {
+  .teacher-reviews-list > .ant-card-head {
+    padding-inline: 10px;
+  }
+
+  .teacher-review-card .ant-card-body {
+    padding: 11px;
+  }
+
+  .teacher-reviews-rating {
+    padding: 11px;
+  }
+
+  .teacher-reviews-rating .ant-rate {
+    font-size: 12px;
+  }
 }

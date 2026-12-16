@@ -1,38 +1,14 @@
-
 .teacher-profile-management {
-  min-height: 100dvh;
-  padding: 20px 16px 32px;
-  background: var(--app-background);
-  color: var(--app-text);
-}
-
-.teacher-profile-management__header {
   display: flex;
-  align-items: flex-start;
+  flex-direction: column;
   gap: 12px;
-  margin-bottom: 24px;
-}
-
-.teacher-profile-management__header > .ant-btn {
-  flex-shrink: 0;
-  margin-top: 2px;
+  direction: rtl;
   color: var(--app-text);
-}
-
-.teacher-profile-management__header h3.ant-typography {
-  margin: 0 0 6px;
-  color: var(--app-text);
-  font-size: 20px;
-}
-
-.teacher-profile-management__header .ant-typography-secondary {
-  font-size: 12px;
-  line-height: 1.8;
 }
 
 .teacher-profile-management__avatar-card,
 .teacher-profile-management__card {
-  margin-bottom: 16px;
+  margin-bottom: 0;
   border: 1px solid var(--app-card-border);
   border-radius: var(--app-radius-md);
   background: var(--app-card-bg);
@@ -75,18 +51,26 @@
 }
 
 .teacher-profile-management__card .ant-card-body {
-  padding: 18px 16px;
+  padding: 16px;
 }
 
 .teacher-profile-management__card h5.ant-typography {
-  margin: 0 0 20px;
+  margin: 0 0 18px;
   color: var(--app-text);
-  font-size: 15px;
+  font-size: 14px;
+}
+
+.teacher-profile-management .ant-form-item {
+  margin-bottom: 16px;
+}
+
+.teacher-profile-management .ant-form-item:last-child {
+  margin-bottom: 0;
 }
 
 .teacher-profile-management .ant-form-item-label > label {
   color: var(--app-text);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -96,15 +80,15 @@
 }
 
 .teacher-profile-management .ant-input-lg {
-  min-height: 44px;
+  min-height: 42px;
 }
 
 .teacher-profile-management__radio {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
   width: 100%;
-  padding: 16px;
+  padding: 14px;
   border: 1px solid var(--app-border);
   border-radius: 10px;
 }
@@ -115,11 +99,53 @@
 
 .teacher-profile-management__actions {
   width: 100%;
-  margin-top: 8px;
+  margin-top: 4px;
 }
 
 .teacher-profile-management__actions .ant-btn {
-  min-height: 46px;
+  min-height: 44px;
   border-radius: 10px;
   font-weight: 600;
+}
+
+.teacher-profile-management-page {
+  padding: 20px 16px 32px;
+  direction: rtl;
+}
+
+.teacher-profile-management-page__header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.teacher-profile-management-page__header h4 {
+  margin: 0;
+  color: var(--app-text);
+}
+
+.teacher-profile-management-page__header .ant-typography-secondary {
+  font-size: 12px;
+}
+
+.teacher-profile-edit-modal .ant-modal-body {
+  max-height: calc(100dvh - 190px);
+  overflow-y: auto;
+  padding-inline: 2px;
+}
+
+@media (max-width: 480px) {
+  .teacher-profile-edit-modal {
+    width: calc(100% - 24px) !important;
+    max-width: 480px;
+  }
+
+  .teacher-profile-edit-modal .ant-modal-body {
+    max-height: calc(100dvh - 150px);
+  }
+
+  .teacher-profile-management__avatar-content {
+    gap: 12px;
+  }
 }

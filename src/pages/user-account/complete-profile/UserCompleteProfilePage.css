@@ -159,7 +159,6 @@
 }
 
 .user-complete-profile__avatar-picker {
-  min-height: 90px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -213,6 +212,7 @@
   align-items: center;
   justify-content: center;
   gap: 5px;
+  width: 100px;
   border: 0;
   border-radius: 12px;
   background: var(--app-primary-soft);

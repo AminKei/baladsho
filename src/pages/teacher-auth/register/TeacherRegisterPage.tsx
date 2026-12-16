@@ -1,25 +1,31 @@
 import { useState } from "react";
 import {
+  Alert,
   Button,
   Checkbox,
   Form,
   Input,
+  InputNumber,
   Radio,
+  Select,
   Steps,
   Typography,
   Upload,
   message,
 } from "antd";
-import type { UploadFile, UploadProps } from "antd";
+import type { UploadFile } from "antd";
 import {
   ArrowRightOutlined,
-  FileAddOutlined,
-  UserOutlined,
+  CloudUploadOutlined,
+  DesktopOutlined,
+  EnvironmentOutlined,
+  SwapOutlined,
 } from "@ant-design/icons";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import { ROUTES } from "@/app/router/paths";
 import { useTeacherAuth } from "@/features/authentication/hooks/useTeacherAuth";
+
 import "./TeacherRegisterPage.css";
 
 const { Title, Text } = Typography;
@@ -28,14 +34,22 @@ const { TextArea } = Input;
 interface TeacherRegisterValues {
   firstName: string;
   lastName: string;
-  introduction: string;
-  experience: string;
+  nationalId: string;
+  birthDate: string;
   category: string;
   subSkill: string;
+  city: string;
+  introduction: string;
+  sessionPrice: number;
+  experienceYears: number;
+  previousJobTitle: string;
+  previousInstitute: string;
+  previousDescription: string;
   documents: UploadFile[];
-  teachingMode: "online" | "in-person";
-  city?: string;
-  institute?: string;
+  teachingMode: "online" | "in-person" | "hybrid";
+  teachingArea: string;
+  address: string;
+  contactPhone: string;
   acceptedRules: boolean;
 }
 
@@ -44,63 +58,129 @@ interface TeacherRegisterLocationState {
 }
 
 const steps = [
-  { title: "اطلاعات شخصی" },
-  { title: "معرفی مدرس" },
+  { title: "شماره موبایل" },
+  { title: "اطلاعات فردی" },
+  { title: "معرفی و سابقه" },
   { title: "مدارک" },
-  { title: "نحوه تدریس" },
+  { title: "شیوه تدریس" },
   { title: "تأیید نهایی" },
 ];
 
 const stepFields: (keyof TeacherRegisterValues)[][] = [
-  ["firstName", "lastName"],
-  ["introduction", "experience", "category", "subSkill"],
-  ["documents"],
-  ["teachingMode", "city", "institute"],
+  [],
+  [
+    "firstName",
+    "lastName",
+    "nationalId",
+    "birthDate",
+    "category",
+    "subSkill",
+    "city",
+  ],
+  [
+    "introduction",
+    "sessionPrice",
+    "experienceYears",
+    "previousJobTitle",
+    "previousInstitute",
+    "previousDescription",
+  ],
+  [],
+  ["teachingMode", "teachingArea", "address", "contactPhone"],
   ["acceptedRules"],
 ];
 
-const normalizeUploadEvent: UploadProps["onChange"] = () => {};
+const categories = [
+  "موسیقی",
+  "برنامه‌نویسی",
+  "زبان‌های خارجی",
+  "مهارت‌های تجسمی",
+  "عکاسی و فیلم",
+  "درسی و کنکور",
+  "ورزش و سلامت",
+  "آشپزی و شیرینی",
+  "کسب‌وکار و مارکتینگ",
+  "مهارت‌های دیجیتال",
+];
+
+const languageSkills = [
+  "زبان انگلیسی",
+  "آلمانی و نقال",
+  "زبان آلمانی",
+  "زبان ایتالیایی",
+  "زبان فرانسه",
+  "ترکی استانبولی",
+  "زبان عربی",
+];
+
+const cities = [
+  { value: "تهران", label: "تهران" },
+  { value: "مشهد", label: "مشهد" },
+  { value: "اصفهان", label: "اصفهان" },
+  { value: "شیراز", label: "شیراز" },
+  { value: "تبریز", label: "تبریز" },
+  { value: "کرج", label: "کرج" },
+  { value: "قم", label: "قم" },
+  { value: "سایر", label: "سایر شهرها" },
+];
+
+function normalizeDigits(value: string) {
+  return value
+    .replace(/[۰-۹]/g, (digit) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(digit)))
+    .replace(/[٠-٩]/g, (digit) => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)));
+}
 
 function TeacherRegisterPage() {
   const [form] = Form.useForm<TeacherRegisterValues>();
-  const [currentStep, setCurrentStep] = useState(0);
+  const [currentStep, setCurrentStep] = useState(1);
   const [submitting, setSubmitting] = useState(false);
 
   const navigate = useNavigate();
   const location = useLocation();
   const { login } = useTeacherAuth();
+
   const state = location.state as TeacherRegisterLocationState | null;
   const phoneNumber = state?.phoneNumber ?? "";
 
+  const category = Form.useWatch("category", form);
   const teachingMode = Form.useWatch("teachingMode", form);
 
   const handleNext = async () => {
     try {
       await form.validateFields(stepFields[currentStep]);
+
       setCurrentStep((step) => Math.min(step + 1, steps.length - 1));
+      window.scrollTo({ top: 0, behavior: "smooth" });
     } catch {
-      // خطاهای اعتبارسنجی در خود فرم نمایش داده می‌شوند.
+      // خطاهای اعتبارسنجی در فرم نمایش داده می‌شوند.
     }
   };
 
   const handlePrevious = () => {
-    setCurrentStep((step) => Math.max(step - 1, 0));
+    if (currentStep > 1) {
+      setCurrentStep((step) => step - 1);
+    } else {
+      navigate(-1);
+    }
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
+
   const handleFinish = async (values: TeacherRegisterValues) => {
     setSubmitting(true);
 
     try {
-      // ایجاد نشست آزمایشی تا زمان آماده‌شدن بک‌اند
-      login({
-        accessToken: `mock-teacher-token-${Date.now()}`,
-      });
-
       console.log("Teacher registration form:", {
         ...values,
         phoneNumber,
       });
 
-      message.success("ثبت درخواست مدرس با موفقیت انجام شد.");
+      // نشست آزمایشی تا زمان اتصال بک‌اند
+      login({
+        accessToken: `mock-teacher-token-${Date.now()}`,
+      });
+
+      message.success("درخواست ثبت‌نام شما با موفقیت ثبت شد.");
 
       navigate(ROUTES.TEACHER_DASHBOARD, {
         replace: true,
@@ -114,99 +194,114 @@ function TeacherRegisterPage() {
 
   const renderStepContent = () => {
     switch (currentStep) {
-      case 0:
-        return (
-          <>
-            <div className="teacher-register__section-icon">
-              <UserOutlined />
-            </div>
-
-            <Title level={4}>اطلاعات شخصی</Title>
-            <Text className="teacher-register__hint">
-              اطلاعات اولیه خود را وارد کنید.
-            </Text>
-
-            <div className="teacher-register__fields">
-              <Form.Item
-                name="firstName"
-                label="نام"
-                rules={[{ required: true, message: "نام را وارد کنید." }]}
-              >
-                <Input size="large" placeholder="نام شما" />
-              </Form.Item>
-
-              <Form.Item
-                name="lastName"
-                label="نام خانوادگی"
-                rules={[
-                  {
-                    required: true,
-                    message: "نام خانوادگی را وارد کنید.",
-                  },
-                ]}
-              >
-                <Input size="large" placeholder="نام خانوادگی شما" />
-              </Form.Item>
-
-              <div className="teacher-register__phone">
-                <Text type="secondary">شماره موبایل</Text>
-                <Text dir="ltr">{phoneNumber || "ثبت نشده"}</Text>
-              </div>
-            </div>
-          </>
-        );
-
       case 1:
         return (
           <>
-            <Title level={4}>معرفی و سوابق تدریس</Title>
-            <Text className="teacher-register__hint">
-              اطلاعاتی بنویسید تا هنرجویان با تخصص و تجربه شما آشنا شوند.
+            <Form.Item
+              name="firstName"
+              label="نام و نام خانوادگی"
+              rules={[{ required: true, message: "نام خود را وارد کنید." }]}
+            >
+              <Input size="large" placeholder="مثلاً سینا محمدی" />
+            </Form.Item>
+
+            <div className="teacher-register__two-columns">
+              <Form.Item
+                name="nationalId"
+                label="کد ملی"
+                rules={[
+                  { required: true, message: "کد ملی را وارد کنید." },
+                  {
+                    validator: (_, value) => {
+                      const normalized = normalizeDigits(value || "");
+                      return /^\d{10}$/.test(normalized)
+                        ? Promise.resolve()
+                        : Promise.reject(new Error("کد ملی باید ۱۰ رقم باشد."));
+                    },
+                  },
+                ]}
+              >
+                <Input
+                  size="large"
+                  maxLength={10}
+                  inputMode="numeric"
+                  placeholder="۰۰۱۲۳۴۵۶۷۸"
+                />
+              </Form.Item>
+
+              <Form.Item
+                name="birthDate"
+                label="تاریخ تولد"
+                rules={[
+                  { required: true, message: "تاریخ تولد را وارد کنید." },
+                ]}
+              >
+                <Input size="large" placeholder="۱۳۷۰/۰۵/۱۲" />
+              </Form.Item>
+            </div>
+
+            <Text className="teacher-register__field-hint">
+              تاریخ تولد را به شکل سال/ماه/روز وارد کنید.
             </Text>
 
             <Form.Item
-              name="introduction"
-              label="معرفی کوتاه"
-              rules={[
-                { required: true, message: "متن معرفی را وارد کنید." },
-                { min: 20, message: "معرفی باید حداقل ۲۰ کاراکتر باشد." },
-              ]}
-            >
-              <TextArea
-                rows={4}
-                maxLength={700}
-                showCount
-                placeholder="درباره خود و روش تدریستان بنویسید..."
-              />
-            </Form.Item>
-
-            <Form.Item
-              name="experience"
-              label="سوابق و تجربه تدریس"
-              rules={[{ required: true, message: "سوابق خود را وارد کنید." }]}
-            >
-              <TextArea
-                rows={3}
-                maxLength={700}
-                showCount
-                placeholder="تجربه‌ها و سوابق آموزشی شما..."
-              />
-            </Form.Item>
-
-            <Form.Item
               name="category"
-              label="دسته‌بندی اصلی"
-              rules={[{ required: true, message: "دسته‌بندی را وارد کنید." }]}
+              label="دسته‌بندی مهارت"
+              rules={[{ required: true, message: "یک دسته‌بندی انتخاب کنید." }]}
             >
-              <Input size="large" placeholder="مثلاً برنامه‌نویسی" />
+              <Radio.Group className="teacher-register__chips">
+                {categories.map((item) => (
+                  <Radio.Button key={item} value={item}>
+                    {item}
+                  </Radio.Button>
+                ))}
+              </Radio.Group>
             </Form.Item>
 
+            {category === "زبان‌های خارجی" && (
+              <Form.Item
+                name="subSkill"
+                label="مهارت اصلی"
+                rules={[
+                  { required: true, message: "مهارت اصلی را انتخاب کنید." },
+                ]}
+              >
+                <Radio.Group className="teacher-register__chips">
+                  {languageSkills.map((item) => (
+                    <Radio.Button key={item} value={item}>
+                      {item}
+                    </Radio.Button>
+                  ))}
+                </Radio.Group>
+              </Form.Item>
+            )}
+
+            {category && category !== "زبان‌های خارجی" && (
+              <Form.Item
+                name="subSkill"
+                label="مهارت تخصصی"
+                rules={[
+                  { required: true, message: "مهارت تخصصی را وارد کنید." },
+                ]}
+              >
+                <Input
+                  size="large"
+                  placeholder="مهارت تخصصی خود را وارد کنید"
+                />
+              </Form.Item>
+            )}
+
             <Form.Item
-              name="subSkill"
-              label="مهارت تخصصی"
-              rules={[{ required: true, message: "مهارت تخصصی را وارد کنید." }]}
+              name="city"
+              label="شهر تدریس"
+              rules={[{ required: true, message: "شهر را انتخاب کنید." }]}
             >
-              <Input size="large" placeholder="مثلاً Docker" />
+              <Select
+                size="large"
+                showSearch
+                placeholder="انتخاب شهر"
+                options={cities}
+              />
             </Form.Item>
           </>
         );
@@ -214,84 +309,226 @@ function TeacherRegisterPage() {
       case 2:
         return (
           <>
-            <div className="teacher-register__section-icon">
-              <FileAddOutlined />
-            </div>
-
-            <Title level={4}>مدارک و مستندات</Title>
-            <Text className="teacher-register__hint">
-              در صورت نیاز، مدارک مرتبط با تخصص یا سوابق خود را بارگذاری کنید.
-            </Text>
-
             <Form.Item
-              name="documents"
-              label="انتخاب مدارک"
-              valuePropName="fileList"
-              getValueFromEvent={(event) => event?.fileList as UploadFile[]}
+              name="introduction"
+              label="معرفی کوتاه"
+              rules={[
+                { required: true, message: "معرفی کوتاه را وارد کنید." },
+                { min: 20, message: "حداقل ۲۰ کاراکتر وارد کنید." },
+                { max: 400, message: "حداکثر ۴۰۰ کاراکتر مجاز است." },
+              ]}
             >
-              <Upload
-                beforeUpload={() => false}
-                multiple
-                accept=".pdf,.jpg,.jpeg,.png"
-                maxCount={5}
-                listType="text"
-              >
-                <Button icon={<FileAddOutlined />} block size="large">
-                  انتخاب فایل
-                </Button>
-              </Upload>
+              <TextArea
+                rows={4}
+                maxLength={400}
+                showCount
+                placeholder="روش تدریس، مخاطب هدف و تجربه‌هایی که هنرجو با شما به دست می‌آورد را بنویسید..."
+              />
             </Form.Item>
 
-            <Text className="teacher-register__upload-hint">
-              فرمت‌های مجاز: PDF و تصویر. حداکثر ۵ فایل.
+            <Text className="teacher-register__field-hint">
+              این متن در بالای پروفایل عمومی شما نمایش داده می‌شود.
             </Text>
+
+            <div className="teacher-register__two-columns">
+              <Form.Item name="sessionPrice" label="هزینه هر جلسه (اختیاری)">
+                <InputNumber
+                  size="large"
+                  min={0}
+                  controls={false}
+                  className="teacher-register__number-input"
+                  placeholder="۳۲۰۰۰۰"
+                  formatter={(value) =>
+                    value
+                      ? `${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+                      : ""
+                  }
+                  parser={(value: any) =>
+                    Number((value || "").replace(/[^\d]/g, ""))
+                  }
+                />
+              </Form.Item>
+
+              <Form.Item
+                name="experienceYears"
+                label="سابقه تدریس (سال)"
+                rules={[
+                  { required: true, message: "سابقه تدریس را وارد کنید." },
+                ]}
+              >
+                <InputNumber
+                  size="large"
+                  min={0}
+                  max={80}
+                  controls={false}
+                  className="teacher-register__number-input"
+                  placeholder="۵"
+                />
+              </Form.Item>
+            </div>
+
+            <Text className="teacher-register__field-hint">
+              می‌توانید مبلغ را بعداً با توافق هنرجو تغییر دهید.
+            </Text>
+
+            <div className="teacher-register__experience-box">
+              <Text strong>آخرین سابقه شغلی یا تدریس</Text>
+
+              <Form.Item name="previousJobTitle">
+                <Input size="large" placeholder="عنوان شغلی / عنوان دوره" />
+              </Form.Item>
+
+              <Form.Item name="previousInstitute">
+                <Input size="large" placeholder="نام آموزشگاه یا مجموعه" />
+              </Form.Item>
+
+              <Form.Item name="previousDescription">
+                <TextArea
+                  rows={4}
+                  maxLength={500}
+                  showCount
+                  placeholder="شرح کوتاه وظایف و دستاوردها..."
+                />
+              </Form.Item>
+            </div>
           </>
         );
 
       case 3:
         return (
           <>
-            <Title level={4}>نحوه برگزاری کلاس</Title>
-            <Text className="teacher-register__hint">
-              مشخص کنید کلاس‌های خود را به چه روشی برگزار می‌کنید.
-            </Text>
+            <Alert
+              showIcon={false}
+              type="success"
+              className="teacher-register__upload-alert"
+              message="برای دریافت نشان تأیید، تصویر مدارک تحصیلی، گواهی تدریس یا نمونه‌کار خود را بارگذاری کنید. فایل‌ها فقط توسط تیم بررسی دیده می‌شوند."
+            />
 
             <Form.Item
-              name="teachingMode"
-              rules={[
-                { required: true, message: "نحوه تدریس را انتخاب کنید." },
-              ]}
+              name="documents"
+              valuePropName="fileList"
+              getValueFromEvent={(event) => event?.fileList}
             >
-              <Radio.Group className="teacher-register__mode-options">
-                <Radio value="online">آنلاین</Radio>
-                <Radio value="in-person">حضوری</Radio>
-              </Radio.Group>
+              <Upload.Dragger
+                beforeUpload={() => false}
+                multiple
+                accept=".pdf,.jpg,.jpeg,.png"
+                maxCount={5}
+                className="teacher-register__dragger"
+              >
+                <div className="teacher-register__upload-icon">
+                  <CloudUploadOutlined />
+                </div>
+
+                <Text strong>انتخاب فایل مدارک</Text>
+                <Text className="teacher-register__upload-hint">
+                  تصویر یا PDF – حداکثر ۵ فایل
+                </Text>
+              </Upload.Dragger>
             </Form.Item>
-
-            {teachingMode === "in-person" && (
-              <>
-                <Form.Item
-                  name="city"
-                  label="شهر محل تدریس"
-                  rules={[{ required: true, message: "شهر را وارد کنید." }]}
-                >
-                  <Input size="large" placeholder="نام شهر" />
-                </Form.Item>
-
-                <Form.Item name="institute" label="نام مؤسسه (اختیاری)">
-                  <Input size="large" placeholder="نام آموزشگاه یا مؤسسه" />
-                </Form.Item>
-              </>
-            )}
           </>
         );
 
       case 4:
         return (
           <>
-            <Title level={4}>بررسی و تأیید نهایی</Title>
+            <Form.Item
+              name="teachingMode"
+              label="شیوه تدریس"
+              rules={[
+                { required: true, message: "شیوه تدریس را انتخاب کنید." },
+              ]}
+            >
+              <Radio.Group className="teacher-register__mode-cards">
+                <Radio value="online">
+                  <span className="teacher-register__mode-icon">
+                    <DesktopOutlined />
+                  </span>
+                  <span className="teacher-register__mode-text">
+                    <strong>آنلاین</strong>
+                    <small>کلاس با تماس تصویری</small>
+                  </span>
+                </Radio>
+
+                <Radio value="in-person">
+                  <span className="teacher-register__mode-icon">
+                    <EnvironmentOutlined />
+                  </span>
+                  <span className="teacher-register__mode-text">
+                    <strong>حضوری</strong>
+                    <small>در محل مشخص</small>
+                  </span>
+                </Radio>
+
+                <Radio value="hybrid">
+                  <span className="teacher-register__mode-icon">
+                    <SwapOutlined />
+                  </span>
+                  <span className="teacher-register__mode-text">
+                    <strong>هر دو</strong>
+                    <small>انعطاف‌پذیر</small>
+                  </span>
+                </Radio>
+              </Radio.Group>
+            </Form.Item>
+
+            <Form.Item
+              name="teachingArea"
+              label="محدوده یا محدوده تدریس"
+              rules={[
+                { required: true, message: "محدوده تدریس را وارد کنید." },
+              ]}
+            >
+              <Input size="large" placeholder="مثلاً ونک، سعادت‌آباد و اطراف" />
+            </Form.Item>
+
+            {(teachingMode === "in-person" || teachingMode === "hybrid") && (
+              <Form.Item
+                name="address"
+                label="آدرس محل آموزش"
+                rules={[
+                  { required: true, message: "آدرس محل آموزش را وارد کنید." },
+                ]}
+              >
+                <TextArea
+                  rows={4}
+                  placeholder="خیابان، کوچه، پلاک و واحد محل برگزاری کلاس حضوری..."
+                />
+              </Form.Item>
+            )}
+
+            <Text className="teacher-register__field-hint">
+              آدرس دقیق فقط بعد از هماهنگی کلاس به هنرجو نشان داده می‌شود.
+            </Text>
+
+            <Form.Item
+              name="contactPhone"
+              label="شماره تماس عمومی"
+              rules={[{ required: true, message: "شماره تماس را وارد کنید." }]}
+              initialValue={phoneNumber}
+            >
+              <Input
+                size="large"
+                inputMode="numeric"
+                dir="ltr"
+                placeholder="09121234567"
+              />
+            </Form.Item>
+
+            <Text className="teacher-register__field-hint">
+              این شماره در پروفایل عمومی شما نمایش داده می‌شود.
+            </Text>
+          </>
+        );
+
+      case 5:
+        return (
+          <>
+            <Title level={4}>تأیید نهایی اطلاعات</Title>
+
             <Text className="teacher-register__hint">
-              قبل از ثبت درخواست، قوانین فعالیت مدرسین را مطالعه و تأیید کنید.
+              اطلاعات ثبت‌نام خود را بررسی کنید و قوانین فعالیت مدرسین را
+              بپذیرید.
             </Text>
 
             <div className="teacher-register__rules">
@@ -301,7 +538,7 @@ function TeacherRegisterPage() {
                 مسئولیت محتوای آموزشی و نحوه ارائه کلاس‌ها بر عهده مدرس است.
               </Text>
               <Text>
-                درخواست ثبت‌نام پس از بررسی و تأیید مدیریت قابل نهایی‌شدن است.
+                درخواست ثبت‌نام پس از بررسی و تأیید مدیریت نهایی می‌شود.
               </Text>
             </div>
 
@@ -331,63 +568,69 @@ function TeacherRegisterPage() {
 
   return (
     <div className="teacher-register">
-      <button
-        type="button"
-        className="teacher-register__back"
-        onClick={() =>
-          currentStep > 0 ? handlePrevious() : navigate(ROUTES.TEACHER_LOGIN)
-        }
-        aria-label="بازگشت"
-      >
-        <ArrowRightOutlined />
-      </button>
+      <header className="teacher-register__header">
+        <button
+          type="button"
+          className="teacher-register__back"
+          onClick={handlePrevious}
+          aria-label="بازگشت"
+        >
+          <ArrowRightOutlined />
+        </button>
 
-      <div className="teacher-register__header">
-        <Title level={3}>تکمیل پروفایل مدرس</Title>
-        <Text type="secondary">
-          برای شروع فعالیت در بلدشو، اطلاعات خود را تکمیل کنید.
-        </Text>
+        <div className="teacher-register__header-info">
+          <Text strong>ثبت‌نام مدرس</Text>
+          <Text>مرحله {currentStep} از ۵</Text>
+        </div>
+      </header>
+
+      <div className="teacher-register__progress">
+        <Steps
+          current={currentStep}
+          size="small"
+          responsive={false}
+          labelPlacement="vertical"
+          className="teacher-register__steps"
+          items={steps}
+          
+        />
       </div>
-
-      <Steps
-        current={currentStep}
-        size="small"
-        responsive={false}
-        className="teacher-register__steps"
-        items={steps}
-      />
 
       <Form
         form={form}
         layout="vertical"
-        requiredMark={false}
+        requiredMark="optional"
         onFinish={handleFinish}
         className="teacher-register__form"
         initialValues={{
           teachingMode: "online",
           documents: [],
           acceptedRules: false,
+          contactPhone: phoneNumber,
         }}
       >
-        <div className="teacher-register__step-content">
+        <main className="teacher-register__step-content">
           {renderStepContent()}
-        </div>
+        </main>
 
-        <div className="teacher-register__actions">
-          {currentStep > 0 && (
-            <Button size="large" onClick={handlePrevious}>
-              مرحله قبل
-            </Button>
-          )}
+        <footer className="teacher-register__actions">
+          <Button
+            size="large"
+            className="teacher-register__previous"
+            onClick={handlePrevious}
+          >
+            <ArrowRightOutlined />
+            مرحله قبل
+          </Button>
 
-          {currentStep < steps.length - 1 ? (
+          {currentStep < 5 ? (
             <Button
               type="primary"
               size="large"
               onClick={handleNext}
               className="teacher-register__next"
             >
-              ادامه
+              مرحله بعد
             </Button>
           ) : (
             <Button
@@ -400,7 +643,7 @@ function TeacherRegisterPage() {
               ثبت درخواست
             </Button>
           )}
-        </div>
+        </footer>
       </Form>
     </div>
   );
