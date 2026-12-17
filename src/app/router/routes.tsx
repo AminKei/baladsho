@@ -25,6 +25,8 @@ import TeacherProfileManagementPage from "@/pages/teacher-panel/profile-manageme
 import TeacherReviewsPage from "@/pages/teacher-panel/reviews/TeacherReviewsPage";
 import TeacherDocumentsPage from "@/pages/teacher-panel/documents/TeacherDocumentsPage";
 import TeacherSettingsPage from "@/pages/teacher-panel/settings/TeacherSettingsPage";
+import SupportPage from "@/pages/support/SupportPage";
+import TermsPage from "@/pages/terms/TermsPage";
 function TemporaryPage() {
   return <div />;
 }
@@ -40,9 +42,9 @@ export const router = createBrowserRouter([
       { path: ROUTES.CATEGORY_DETAIL, element: <CategoryDetailPage /> },
       { path: ROUTES.TEACHER_PROFILE, element: <TeacherProfilePage /> },
       { path: ROUTES.USER_PROFILE, element: <UserAccountPage /> },
-      { path: ROUTES.TERMS, element: <TemporaryPage /> },
+      { path: ROUTES.TERMS, element: <TermsPage /> },
       { path: ROUTES.PRIVACY, element: <TemporaryPage /> },
-      { path: ROUTES.SUPPORT, element: <TemporaryPage /> },
+      { path: ROUTES.SUPPORT, element: <SupportPage /> },
       { path: ROUTES.FAVORITES, element: <FavoritesPage /> },
     ],
   },
@@ -94,7 +96,7 @@ export const router = createBrowserRouter([
             path: ROUTES.TEACHER_DOCUMENTS,
             element: <TeacherDocumentsPage />,
           },
-          { path: ROUTES.TEACHER_SETTINGS, element: <TeacherSettingsPage /> }
+          { path: ROUTES.TEACHER_SETTINGS, element: <TeacherSettingsPage /> },
         ],
       },
     ],

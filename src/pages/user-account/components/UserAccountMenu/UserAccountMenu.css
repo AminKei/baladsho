@@ -128,3 +128,7 @@
 .user-account-menu .ant-switch {
   flex-shrink: 0;
 }
+.user-account-menu__theme-status {
+  font-size: 12px;
+  line-height: 1.5;
+}

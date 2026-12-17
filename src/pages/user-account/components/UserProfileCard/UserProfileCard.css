@@ -42,6 +42,7 @@
 .user-profile-card__name {
   margin: 0 !important;
   color: var(--app-text) !important;
+  font-size: 10px;
 }
 
 .user-profile-card__status {

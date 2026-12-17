@@ -1,0 +1,145 @@
+
+.support-contact {
+  position: relative;
+  width: 100%;
+  min-height: 193px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 13px;
+  padding: 16px;
+  overflow: hidden;
+  border-radius: 17px;
+  background: linear-gradient(
+    125deg,
+    #207d6d 0%,
+    #17695c 55%,
+    #35745a 100%
+  );
+  color: #fff;
+}
+
+/* Decorative circle */
+
+.support-contact__decoration {
+  position: absolute;
+  top: -44px;
+  right: -24px;
+  width: 105px;
+  height: 105px;
+  border: 12px solid rgb(255 255 255 / 8%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* Headset icon */
+
+.support-contact__icon {
+  position: relative;
+  z-index: 1;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  align-self: flex-end;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 18%);
+  color: #fff;
+  font-size: 20px;
+}
+
+/* Content */
+
+.support-contact__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: right;
+}
+
+.support-contact__title {
+  color: #fff !important;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.8;
+}
+
+.support-contact__description {
+  color: rgb(255 255 255 / 85%) !important;
+  font-size: 10px;
+  line-height: 2;
+}
+
+/* Actions */
+
+.support-contact__actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.support-contact__action {
+  min-height: 33px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 10px;
+  border-radius: 9px;
+  font-size: 9px;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.support-contact__action:hover {
+  transform: translateY(-2px);
+}
+
+.support-contact__action--email {
+  background: rgb(255 255 255 / 18%);
+  color: #fff;
+}
+
+.support-contact__action--email:hover {
+  background: rgb(255 255 255 / 27%);
+  color: #fff;
+}
+
+.support-contact__action--phone {
+  background: #fff;
+  color: #17695c;
+}
+
+.support-contact__action--phone:hover {
+  background: #f1f7f5;
+  color: #17695c;
+}
+
+@media (max-width: 360px) {
+  .support-contact {
+    min-height: 185px;
+    padding: 13px;
+  }
+
+  .support-contact__title {
+    font-size: 12px;
+  }
+
+  .support-contact__description {
+    font-size: 9px;
+  }
+
+  .support-contact__action {
+    padding: 0 8px;
+    font-size: 8px;
+  }
+}

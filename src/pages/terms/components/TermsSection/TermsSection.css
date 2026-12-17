@@ -1,0 +1,122 @@
+.terms-section {
+  width: 100%;
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid var(--app-card-border);
+  border-radius: 15px;
+  background: var(--app-card-bg);
+  scroll-margin-top: 85px;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.terms-section__header {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 12px;
+}
+
+.terms-section__number {
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: var(--app-primary-soft);
+  color: var(--app-primary);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.terms-section__icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: var(--app-surface);
+  color: var(--app-primary);
+  font-size: 16px;
+}
+
+.terms-section__heading {
+  min-width: 0;
+  flex: 1;
+}
+
+.terms-section__title {
+  color: var(--app-text) !important;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.9;
+}
+
+.terms-section__content {
+  padding-right: 2px;
+}
+
+.terms-section__paragraph {
+  margin-bottom: 9px !important;
+  color: var(--app-text-secondary);
+  font-size: 10px;
+  line-height: 2.2;
+  text-align: justify;
+}
+
+.terms-section__paragraph:last-child {
+  margin-bottom: 0 !important;
+}
+
+.terms-section__list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 8px 0 0;
+  padding-right: 18px;
+  color: var(--app-text-secondary);
+  font-size: 10px;
+  line-height: 2;
+}
+
+.terms-section__list li {
+  padding-right: 2px;
+}
+
+.terms-section__list li::marker {
+  color: var(--app-primary);
+}
+
+@media (max-width: 360px) {
+  .terms-section {
+    padding: 12px;
+  }
+
+  .terms-section__header {
+    gap: 7px;
+  }
+
+  .terms-section__number {
+    width: 24px;
+    height: 24px;
+    font-size: 9px;
+  }
+
+  .terms-section__icon {
+    width: 30px;
+    height: 30px;
+    font-size: 14px;
+  }
+
+  .terms-section__title {
+    font-size: 11px;
+  }
+
+  .terms-section__paragraph,
+  .terms-section__list {
+    font-size: 9px;
+  }
+}

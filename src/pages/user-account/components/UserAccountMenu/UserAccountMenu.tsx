@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import { Card, Divider, Flex, Switch, Typography } from "antd";
+
 import {
   HeartOutlined,
   AppstoreOutlined,
@@ -10,7 +11,11 @@ import {
   StarOutlined,
   BellFilled,
   LeftOutlined,
+  SunOutlined,
+  MoonOutlined,
 } from "@ant-design/icons";
+
+import { useThemeStore } from "@/store/theme.store";
 
 import "./UserAccountMenu.css";
 
@@ -30,6 +35,7 @@ interface UserAccountMenuProps {
     settings: string;
     categories: string;
     support: string;
+    theme: string;
     terms: string;
     notifications: string;
   };
@@ -54,6 +60,14 @@ function UserAccountMenu({
 }: UserAccountMenuProps) {
   const isGuest = variant === "guest";
 
+  const { mode, setMode } = useThemeStore();
+
+  const isDarkMode = mode === "dark";
+
+  const handleThemeChange = (checked: boolean) => {
+    setMode(checked ? "dark" : "light");
+  };
+
   const menuItems: MenuItem[] = [
     {
       key: "favorites",
@@ -61,7 +75,6 @@ function UserAccountMenu({
       icon: <HeartOutlined />,
       onClick: onFavoritesClick,
     },
-
     {
       key: "categories",
       label: labels.categories,
@@ -99,6 +112,7 @@ function UserAccountMenu({
               <span className="user-account-menu__benefit-icon">
                 <HeartOutlined />
               </span>
+
               <Text className="user-account-menu__benefit-label">
                 ذخیره مدرسین در علاقه‌مندی‌ها
               </Text>
@@ -108,6 +122,7 @@ function UserAccountMenu({
               <span className="user-account-menu__benefit-icon">
                 <StarOutlined />
               </span>
+
               <Text className="user-account-menu__benefit-label">
                 ثبت نظر و امتیاز برای مدرسین
               </Text>
@@ -117,6 +132,7 @@ function UserAccountMenu({
               <span className="user-account-menu__benefit-icon">
                 <BellFilled />
               </span>
+
               <Text className="user-account-menu__benefit-label">
                 اطلاع از مدرسین جدید مهارت مورد علاقه
               </Text>
@@ -157,6 +173,39 @@ function UserAccountMenu({
           <>
             <Divider />
 
+            {/* Theme */}
+            <Flex
+              align="center"
+              justify="space-between"
+              className="user-account-menu__notification"
+            >
+              <Flex align="center" gap={12}>
+                <span className="user-account-menu__item-icon">
+                  {isDarkMode ? <MoonOutlined /> : <SunOutlined />}
+                </span>
+
+                <Flex vertical gap={2}>
+                  <Text className="user-account-menu__item-label">
+                    {labels.theme}
+                  </Text>
+
+                  <Text className="user-account-menu__theme-status">
+                    {isDarkMode ? "حالت تاریک" : "حالت روشن"}
+                  </Text>
+                </Flex>
+              </Flex>
+
+              <Switch
+                checked={isDarkMode}
+                onChange={handleThemeChange}
+                checkedChildren={<MoonOutlined />}
+                unCheckedChildren={<SunOutlined />}
+              />
+            </Flex>
+
+            <Divider />
+
+            {/* Notifications */}
             <Flex
               align="center"
               justify="space-between"

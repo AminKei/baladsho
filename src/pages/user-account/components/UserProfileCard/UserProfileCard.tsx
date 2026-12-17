@@ -68,7 +68,7 @@ function UserProfileCard({ profile, labels, onEdit }: UserProfileCardProps) {
           <Button
             type="text"
             size="small"
-            icon={<EditOutlined  size={10}/>}
+            icon={<EditOutlined size={10} />}
             className="user-profile-card__edit"
             onClick={onEdit}
           >
@@ -77,11 +77,7 @@ function UserProfileCard({ profile, labels, onEdit }: UserProfileCardProps) {
         </Flex>
 
         <Flex vertical gap={12} className="user-profile-card__details">
-          <Flex align="center" justify="space-between" wrap="wrap" gap={8}>
-            <Title level={5} className="user-profile-card__name">
-              {fullName}
-            </Title>
-
+          <Flex align="center" gap={10}>
             <Flex
               align="center"
               gap={5}
@@ -92,8 +88,13 @@ function UserProfileCard({ profile, labels, onEdit }: UserProfileCardProps) {
               }`}
             >
               <CheckCircleFilled />
-              <Text style={{fontSize:12}} >{profile.isActive ? labels.active : labels.inactive}</Text>
+              <Text style={{ fontSize: 12 }}>
+                {profile.isActive ? labels.active : labels.inactive}
+              </Text>
             </Flex>
+            <Title level={5} className="user-profile-card__name">
+              {fullName}
+            </Title>
           </Flex>
 
           <Flex align="center" gap={6} wrap="wrap">
