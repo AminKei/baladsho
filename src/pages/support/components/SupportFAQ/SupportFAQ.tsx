@@ -1,12 +1,9 @@
 import { useState } from "react";
 import { Collapse, Tabs, Typography } from "antd";
-import {
-  BookOutlined,
-  ReadOutlined,
-  QuestionCircleOutlined,
-} from "@ant-design/icons";
+import { QuestionCircleOutlined } from "@ant-design/icons";
 
 import "./SupportFAQ.css";
+import { dictionary } from "@/dictionaries";
 
 const { Text } = Typography;
 
@@ -124,8 +121,7 @@ function SupportFAQ() {
       key: "students",
       label: (
         <span className="support-faq__tab-label">
-          <ReadOutlined />
-          هنرجویان
+          {dictionary.common.students}
         </span>
       ),
       children: (
@@ -141,8 +137,7 @@ function SupportFAQ() {
       key: "teachers",
       label: (
         <span className="support-faq__tab-label">
-          <BookOutlined />
-          مدرسان
+          {dictionary.common.teachers}
         </span>
       ),
       children: (

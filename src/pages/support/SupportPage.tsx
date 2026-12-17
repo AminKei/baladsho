@@ -7,6 +7,7 @@ import SupportInfoCards from "./components/SupportInfoCards/SupportInfoCards";
 import SupportFAQ from "./components/SupportFAQ/SupportFAQ";
 
 import "./SupportPage.css";
+import { dictionary } from "@/dictionaries";
 
 const { Text } = Typography;
 
@@ -26,8 +27,8 @@ function SupportPage() {
         </button>
 
         <div className="support-page__header-info">
-          <Text strong>پشتیبانی</Text>
-          <Text>برای هنرجویان و مدرسان بلدشو</Text>
+          <Text strong>{dictionary.common.support}</Text>
+          <Text>برای هنرجویان و مدرسان {dictionary.common.appName}</Text>
         </div>
       </header>
 
