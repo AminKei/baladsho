@@ -128,7 +128,7 @@ function UserAccountPage() {
 
               <Flex vertical gap={8}>
                 <Title level={5} className="user-account-page__welcome-title">
-                  به حساب کاربری {dictionary.common.appName} وارد شو
+                 {dictionary.user.auth.loginToBaladSho}
                 </Title>
 
                 <Text className="user-account-page__welcome-description">
