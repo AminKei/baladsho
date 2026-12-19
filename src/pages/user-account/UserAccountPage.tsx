@@ -147,7 +147,7 @@ function UserAccountPage() {
           </Card>
 
           <UserAccountMenu
-            variant="guest"
+            variant="gues4`2w1t"
             labels={menuLabels}
             notificationsEnabled={notificationsEnabled}
             onNotificationsChange={setSmsNotificationsEnabled}
