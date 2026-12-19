@@ -64,7 +64,7 @@ function UserLoginPage() {
           </Title>
 
           <Text className="user-login-page__description">
-            برای ذخیره مدرس‌ها و مدیریت حساب، شماره موبایلت را وارد کن.
+            {dictionary.user.auth.saveYourTeacher}
           </Text>
         </Flex>
 
@@ -101,7 +101,7 @@ function UserLoginPage() {
           </Form.Item>
 
           <Text className="user-login-page__helper">
-            شماره شما نزد ما محفوظ است و برای دیگران نمایش داده نمی‌شود.
+            {dictionary.user.auth.safeYournNumber}
           </Text>
 
           <Form.Item className="user-login-page__submit">

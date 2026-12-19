@@ -82,7 +82,7 @@ function UserAccountPage() {
 
           <UserAccountMenu
             variant="authenticated"
-            labels={menuLabels}
+            labels={menuLabels as any}
             notificationsEnabled={notificationsEnabled}
             onNotificationsChange={setSmsNotificationsEnabled}
             onFavoritesClick={() => navigate(ROUTES.FAVORITES)}
@@ -147,8 +147,8 @@ function UserAccountPage() {
           </Card>
 
           <UserAccountMenu
-            variant="gues4`2w1t"
-            labels={menuLabels}
+            variant="guest"
+            labels={menuLabels as any}
             notificationsEnabled={notificationsEnabled}
             onNotificationsChange={setSmsNotificationsEnabled}
             onFavoritesClick={() => navigate(ROUTES.FAVORITES)}

@@ -3,6 +3,7 @@ import {
   CameraOutlined,
   CodeOutlined,
   CustomerServiceOutlined,
+  DeploymentUnitOutlined,
   LeftOutlined,
   TranslationOutlined,
 } from "@ant-design/icons";
@@ -24,6 +25,7 @@ const categoryIcons = {
   languages: TranslationOutlined,
   design: BgColorsOutlined,
   photography: CameraOutlined,
+  workout: DeploymentUnitOutlined,
 };
 
 type CategoryIconKey = keyof typeof categoryIcons;

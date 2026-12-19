@@ -4,6 +4,7 @@ export type CategoryIcon =
   | "languages"
   | "design"
   | "commentoutlined "
+  | "workout"
   | "photography";
 
 export interface CategoryItem {
@@ -50,11 +51,12 @@ export const popularCategories: CategoryItem[] = [
     icon: "photography",
     teacherCount: 12,
   },
+
   {
     id: 6,
-    slug: "photography",
+    slug: "workout",
     title: "ورزش و تناسب اندام",
-    icon: "commentoutlined ",
-    teacherCount: 8,
+    icon: "workout",
+    teacherCount: 2,
   },
 ];

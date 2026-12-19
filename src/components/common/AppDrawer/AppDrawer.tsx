@@ -4,15 +4,14 @@ import {
   SearchOutlined,
   AppstoreOutlined,
   HeartOutlined,
-  UserOutlined,
   CustomerServiceOutlined,
   FileTextOutlined,
-  LoginOutlined,
   UserAddOutlined,
   ReadOutlined,
   SunOutlined,
   MoonOutlined,
   LeftOutlined,
+  LoginOutlined,
 } from "@ant-design/icons";
 import { useNavigate } from "react-router-dom";
 
@@ -143,7 +142,7 @@ function AppDrawer({ open, onClose, container }: AppDrawerProps) {
           <Card
             onClick={() => go(ROUTES.USER_LOGIN)}
             styles={{
-              body: { padding: 14 },
+              body: { padding: "14px 12px" },
             }}
             style={{
               marginBottom: 8,
@@ -153,11 +152,30 @@ function AppDrawer({ open, onClose, container }: AppDrawerProps) {
               cursor: "pointer",
             }}
           >
-            <Flex align="center" justify="space-between">
-              <Flex vertical gap={1}>
+            <Flex align="center" gap={12}>
+              <Flex
+                align="center"
+                justify="center"
+                style={{
+                  width: 42,
+                  height: 42,
+                  minWidth: 42,
+                  borderRadius: 12,
+                  background: "var(--app-surface)",
+                  color: "var(--app-primary)",
+                  fontSize: 20,
+                }}
+              >
+                <LoginOutlined />
+              </Flex>
+
+              <Flex vertical gap={3} flex={1}>
                 <Text
                   strong
-                  style={{ color: "var(--app-primary)", fontSize: 13 }}
+                  style={{
+                    color: "var(--app-primary)",
+                    fontSize: 13,
+                  }}
                 >
                   ورود به حساب کاربری
                 </Text>
@@ -167,7 +185,12 @@ function AppDrawer({ open, onClose, container }: AppDrawerProps) {
                 </Text>
               </Flex>
 
-              <LeftOutlined style={{ color: "var(--app-primary)" }} />
+              <LeftOutlined
+                style={{
+                  color: "var(--app-primary)",
+                  fontSize: 12,
+                }}
+              />
             </Flex>
           </Card>
 

@@ -3,6 +3,7 @@ import {
   Alert,
   Button,
   Checkbox,
+  DatePicker,
   Form,
   Input,
   InputNumber,
@@ -236,7 +237,8 @@ function TeacherRegisterPage() {
                   { required: true, message: "تاریخ تولد را وارد کنید." },
                 ]}
               >
-                <Input size="large" placeholder="۱۳۷۰/۰۵/۱۲" />
+                {/* <Input size="large" placeholder="۱۳۷۰/۰۵/۱۲" /> */}
+                <DatePicker size="large"  placeholder="۱۳۷۰/۰۵/۱۲"/>
               </Form.Item>
             </div>
 
