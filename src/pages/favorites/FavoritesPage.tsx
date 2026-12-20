@@ -8,8 +8,9 @@ import { ROUTES } from "@/app/router/paths";
 import FavoriteTeacherCard from "./components/FavoriteTeacherCard/FavoriteTeacherCard";
 
 import "./FavoritesPage.css";
+import SectionNavigationHeader from "@/components/common/SectionNavigationHeader/SectionNavigationHeader";
 
-const { Title, Text } = Typography;
+const { Text } = Typography;
 
 function FavoritesPage() {
   const navigate = useNavigate();
@@ -29,15 +30,10 @@ function FavoritesPage() {
   return (
     <div className="favorites-page" dir="rtl">
       <Flex className="favorites-page__header" align="center" justify="between">
-        <Flex vertical gap={3}>
-          <Title level={5} className="favorites-page__title">
-            علاقه‌مندی‌های من
-          </Title>
-
-          <Text className="favorites-page__count">
-            {favorites.length.toLocaleString("fa-IR")} مدرس ذخیره‌شده
-          </Text>
-        </Flex>
+        <SectionNavigationHeader
+          title={"علاقه‌مندی‌های من"}
+          description={`${favorites.length.toLocaleString("fa-IR")} مدرس های ذخیره شده`}
+        />
 
         {favorites.length > 0 && (
           <Button

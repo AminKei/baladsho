@@ -1,0 +1,66 @@
+.section-navigation-header {
+  width: 100%;
+  /* min-height: 58px; */
+  padding: 14px;
+
+  background: var(--app-surface);
+  /* border-bottom: 1px solid var(--app-border); */
+  margin-top: -.5vh;
+  color: var(--app-text);
+}
+
+/* دکمه بازگشت */
+.section-navigation-header__back {
+  width: 24px !important;
+  min-width: 24px !important;
+  height: 32px !important;
+  padding: 0 !important;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--app-text-secondary) !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.section-navigation-header__back:hover:not(:disabled) {
+  color: var(--app-primary) !important;
+  background: var(--app-primary-soft) !important;
+}
+
+.section-navigation-header__back .anticon {
+  font-size: 13px;
+}
+
+/* محتوای عنوان */
+.section-navigation-header__content {
+  min-width: 0;
+  align-items: flex-start;
+}
+
+/* عنوان */
+.section-navigation-header__title {
+  color: var(--app-text) !important;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+/* توضیحات */
+.section-navigation-header__description {
+  color: var(--app-text-secondary) !important;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* آیکن اختصاصی */
+.section-navigation-header__icon {
+  margin-inline-start: auto;
+  flex-shrink: 0;
+
+  color: var(--app-primary);
+  font-size: 16px;
+}

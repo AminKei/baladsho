@@ -1,8 +1,6 @@
-
 import { useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 
-import TeacherProfileHeader from "./components/TeacherProfileHeader/TeacherProfileHeader";
 import TeacherProfileInfo from "./components/TeacherProfileInfo/TeacherProfileInfo";
 import TeacherProfileAbout from "./components/TeacherProfileAbout/TeacherProfileAbout";
 import TeacherProfileTeachingInfo from "./components/TeacherProfileTeachingInfo/TeacherProfileTeachingInfo";
@@ -16,9 +14,10 @@ import { teacherProfileData } from "./teacher-profile.data";
 
 import "./TeacherProfilePage.css";
 import TeacherProfileDocuments from "./components/TeacherProfileDocuments.tsx/TeacherProfileDocuments";
+import SectionNavigationHeader from "@/components/common/SectionNavigationHeader/SectionNavigationHeader";
+import { dictionary } from "@/dictionaries";
 
 function TeacherProfilePage() {
-  const navigate = useNavigate();
   const { id } = useParams();
 
   const [isFavorite, setIsFavorite] = useState(false);
@@ -26,13 +25,7 @@ function TeacherProfilePage() {
 
   // اطلاعات آزمایشی مدرس؛ بعداً از API دریافت می‌شود.
   const teacher =
-    teacherProfileData.id === id
-      ? teacherProfileData
-      : teacherProfileData;
-
-  const handleBack = () => {
-    navigate(-1);
-  };
+    teacherProfileData.id === id ? teacherProfileData : teacherProfileData;
 
   const handleReport = () => {
     setIsReportOpen(true);
@@ -58,10 +51,7 @@ function TeacherProfilePage() {
 
   return (
     <div className="teacher-profile-page" dir="rtl">
-      <TeacherProfileHeader
-        onBack={handleBack}
-        onReport={handleReport}
-      />
+      <SectionNavigationHeader title={dictionary.teacher.profile.pageTitle} />
 
       <div className="teacher-profile-page__content">
         <TeacherProfileInfo teacher={teacher} />
@@ -70,9 +60,7 @@ function TeacherProfilePage() {
 
         <TeacherProfileAbout teacher={teacher} />
 
-        <TeacherProfileDocuments
-          documents={teacher.documents}
-        />
+        <TeacherProfileDocuments documents={teacher.documents} />
 
         <TeacherProfileReviews
           reviews={teacher.reviews}
@@ -81,6 +69,7 @@ function TeacherProfilePage() {
         />
 
         <TeacherProfileContact
+          // onLogin={}
           phoneNumber={teacher.phoneNumber}
           isFavorite={isFavorite}
           onReport={handleReport}

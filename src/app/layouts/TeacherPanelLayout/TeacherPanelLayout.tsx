@@ -3,6 +3,7 @@ import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { ROUTES } from "@/app/router/paths";
 
 import "./TeacherPanelLayout.css";
+import SectionNavigationHeader from "@/components/common/SectionNavigationHeader/SectionNavigationHeader";
 
 const panelTabs = [
   {
@@ -35,20 +36,10 @@ function TeacherPanelLayout() {
     <MobileContainer>
       <main className="teacher-panel-layout">
         <header className="teacher-panel-layout__header">
-          <button
-            type="button"
-            className="teacher-panel-layout__back"
-            onClick={() => navigate(ROUTES.HOME)}
-            aria-label="بازگشت به صفحه اصلی"
-          >
-            ‹
-          </button>
-
-          <div className="teacher-panel-layout__header-info">
-            <strong>پنل مدرس</strong>
-            <span>مدیریت حساب و پروفایل مدرس</span>
-          </div>
-
+          <SectionNavigationHeader
+            title={"پنل مدرس"}
+            description={"مدیریت حساب و پروفایل مدرس"}
+          />
           <span className="teacher-panel-layout__status">
             <span />
             در حال بررسی

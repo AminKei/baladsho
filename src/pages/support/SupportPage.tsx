@@ -1,36 +1,18 @@
-import { useNavigate } from "react-router-dom";
-import { RightOutlined } from "@ant-design/icons";
-import { Typography } from "antd";
-
 import SupportContactCard from "./components/SupportContactCard/SupportContactCard";
 import SupportInfoCards from "./components/SupportInfoCards/SupportInfoCards";
 import SupportFAQ from "./components/SupportFAQ/SupportFAQ";
 
 import "./SupportPage.css";
 import { dictionary } from "@/dictionaries";
-
-const { Text } = Typography;
+import SectionNavigationHeader from "@/components/common/SectionNavigationHeader/SectionNavigationHeader";
 
 function SupportPage() {
-  const navigate = useNavigate();
-
   return (
     <div className="support-page">
-      <header className="support-page__header">
-        <button
-          type="button"
-          className="support-page__back"
-          onClick={() => navigate(-1)}
-          aria-label="بازگشت"
-        >
-          <RightOutlined />
-        </button>
-
-        <div className="support-page__header-info">
-          <Text strong>{dictionary.common.support}</Text>
-          <Text>برای هنرجویان و مدرسان {dictionary.common.appName}</Text>
-        </div>
-      </header>
+      <SectionNavigationHeader
+        title={dictionary.common.support}
+        description={`${dictionary.common.appName} برای هنرجویان و مدرسان `}
+      />
 
       <main className="support-page__content">
         <SupportContactCard />

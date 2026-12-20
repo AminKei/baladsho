@@ -28,6 +28,7 @@ import { ROUTES } from "@/app/router/paths";
 import { useTeacherAuth } from "@/features/authentication/hooks/useTeacherAuth";
 
 import "./TeacherRegisterPage.css";
+import SectionNavigationHeader from "@/components/common/SectionNavigationHeader/SectionNavigationHeader";
 
 const { Title, Text } = Typography;
 const { TextArea } = Input;
@@ -238,7 +239,7 @@ function TeacherRegisterPage() {
                 ]}
               >
                 {/* <Input size="large" placeholder="۱۳۷۰/۰۵/۱۲" /> */}
-                <DatePicker size="large"  placeholder="۱۳۷۰/۰۵/۱۲"/>
+                <DatePicker size="large" placeholder="۱۳۷۰/۰۵/۱۲" />
               </Form.Item>
             </div>
 
@@ -570,21 +571,10 @@ function TeacherRegisterPage() {
 
   return (
     <div className="teacher-register">
-      <header className="teacher-register__header">
-        <button
-          type="button"
-          className="teacher-register__back"
-          onClick={handlePrevious}
-          aria-label="بازگشت"
-        >
-          <ArrowRightOutlined />
-        </button>
-
-        <div className="teacher-register__header-info">
-          <Text strong>ثبت‌نام مدرس</Text>
-          <Text>مرحله {currentStep} از ۵</Text>
-        </div>
-      </header>
+      <SectionNavigationHeader
+        title={"ثبت‌نام مدرس"}
+        description={` مرحله ${currentStep} از ۵`}
+      />
 
       <div className="teacher-register__progress">
         <Steps
@@ -594,7 +584,6 @@ function TeacherRegisterPage() {
           labelPlacement="vertical"
           className="teacher-register__steps"
           items={steps}
-          
         />
       </div>
 

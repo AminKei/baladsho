@@ -8,13 +8,14 @@ import { dictionary } from "@/dictionaries";
 
 import { useTeacherSearch } from "./hooks/useTeacherSearch";
 
-import SearchHeader from "./components/SearchHeader/SearchHeader";
 import SearchInput from "./components/SearchInput/SearchInput";
 import SearchFilterDrawer from "./components/SearchFilterDrawer/SearchFilterDrawer";
 import SearchSort from "./components/SearchSort/SearchSort";
 import SearchResults from "./components/SearchResults/SearchResults";
 
 import "./SearchPage.css";
+import SectionNavigationHeader from "@/components/common/SectionNavigationHeader/SectionNavigationHeader";
+import search from "@/dictionaries/fa/search";
 
 const SearchPage = () => {
   const navigate = useNavigate();
@@ -35,7 +36,10 @@ const SearchPage = () => {
 
   return (
     <main className="search-page">
-      <SearchHeader />
+      <SectionNavigationHeader
+        title={search.title}
+        description={search.description}
+      />
       <div className="search-page__search-row">
         <SearchInput
           value={filters.query}

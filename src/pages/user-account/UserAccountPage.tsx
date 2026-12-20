@@ -14,6 +14,7 @@ import UserProfileEditSheet from "./components/UserProfileEditSheet/UserProfileE
 import UserAccountMenu from "./components/UserAccountMenu/UserAccountMenu";
 
 import "./UserAccountPage.css";
+import SectionNavigationHeader from "@/components/common/SectionNavigationHeader/SectionNavigationHeader";
 
 const { Title, Text } = Typography;
 
@@ -68,9 +69,7 @@ function UserAccountPage() {
 
   return (
     <section className="user-account-page" dir="rtl">
-      <Title level={5} className="user-account-page__title">
-        {dictionary.navigation.account}
-      </Title>
+      <SectionNavigationHeader title={dictionary.navigation.account} />
 
       {profile ? (
         <>
@@ -128,7 +127,7 @@ function UserAccountPage() {
 
               <Flex vertical gap={8}>
                 <Title level={5} className="user-account-page__welcome-title">
-                 {dictionary.user.auth.loginToBaladSho}
+                  {dictionary.user.auth.loginToBaladSho}
                 </Title>
 
                 <Text className="user-account-page__welcome-description">

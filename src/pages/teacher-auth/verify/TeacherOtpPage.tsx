@@ -1,16 +1,12 @@
-
 import { useRef, useState } from "react";
 import { Button, Typography, message } from "antd";
-import {
-  ArrowRightOutlined,
-  ReadOutlined,
-  SafetyCertificateOutlined,
-} from "@ant-design/icons";
+import { ReadOutlined, SafetyCertificateOutlined } from "@ant-design/icons";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import { ROUTES } from "@/app/router/paths";
 
 import "./TeacherOtpPage.css";
+import SectionNavigationHeader from "@/components/common/SectionNavigationHeader/SectionNavigationHeader";
 
 const { Title, Text } = Typography;
 
@@ -125,21 +121,10 @@ function TeacherOtpPage() {
 
   return (
     <div className="teacher-otp">
-      <header className="teacher-otp__header">
-        <button
-          type="button"
-          className="teacher-otp__back"
-          onClick={() => navigate(-1)}
-          aria-label="بازگشت"
-        >
-          <ArrowRightOutlined />
-        </button>
-
-        <div className="teacher-otp__header-info">
-          <Text strong>ورود مدرسین</Text>
-          <Text>مخصوص مدرسین تاییدشده بلدشو</Text>
-        </div>
-      </header>
+      <SectionNavigationHeader
+        title={"ورود یا ثبت نام مدرسین"}
+        description={"مخصوص مدرسین بلدشو"}
+      />
 
       <main className="teacher-otp__content">
         <div className="teacher-otp__intro">
@@ -209,14 +194,9 @@ function TeacherOtpPage() {
           </Button>
         </div>
 
-     
-
         <div className="teacher-otp__user-link">
           <Text>مدرس نیستید؟</Text>
-          <button
-            type="button"
-            onClick={() => navigate(ROUTES.USER_LOGIN)}
-          >
+          <button type="button" onClick={() => navigate(ROUTES.USER_LOGIN)}>
             ورود به حساب کاربری
           </button>
         </div>

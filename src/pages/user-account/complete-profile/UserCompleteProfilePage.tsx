@@ -5,7 +5,6 @@ import { Avatar, Button, Flex, Form, Input, Typography, Upload } from "antd";
 
 import {
   ArrowLeftOutlined,
-  ArrowRightOutlined,
   CompassOutlined,
   PictureOutlined,
   SafetyCertificateOutlined,
@@ -16,6 +15,7 @@ import { ROUTES } from "@/app/router/paths";
 import useUserProfileStore from "@/features/user-profile/store/user-profile.store";
 
 import "./UserCompleteProfilePage.css";
+import SectionNavigationHeader from "@/components/common/SectionNavigationHeader/SectionNavigationHeader";
 
 const { Title, Text, Link: AntLink } = Typography;
 
@@ -54,12 +54,6 @@ function UserCompleteProfilePage() {
 
   const { mobile } = (location.state as LocationState | null) ?? {};
 
-  const handleBack = () => {
-    navigate(ROUTES.USER_LOGIN, {
-      state: { mobile },
-    });
-  };
-
   const handleAvatarSelect = (selectedAvatar: string) => {
     setAvatar(selectedAvatar);
   };
@@ -95,25 +89,10 @@ function UserCompleteProfilePage() {
 
   return (
     <section className="user-complete-profile" dir="rtl">
-      <header className="user-complete-profile__header">
-        <Button
-          type="text"
-          className="user-complete-profile__back"
-          icon={<ArrowRightOutlined />}
-          onClick={handleBack}
-        />
-
-        <Flex vertical gap={2}>
-          <Text className="user-complete-profile__header-title">
-            {dictionary.auth.login} یا {dictionary.auth.register}
-          </Text>
-
-          <Text className="user-complete-profile__header-description">
-            با شماره موبایل، بدون رمز عبور
-          </Text>
-        </Flex>
-      </header>
-
+      <SectionNavigationHeader
+        title={`${dictionary.auth.login + " یا " + dictionary.auth.register}`}
+        description={"با شماره موبایل، بدون رمز عبور"}
+      />
       <div className="user-complete-profile__content">
         <Flex vertical align="center" className="user-complete-profile__intro">
           <div className="user-complete-profile__logo">

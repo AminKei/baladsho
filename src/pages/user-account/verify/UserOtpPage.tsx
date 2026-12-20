@@ -1,10 +1,6 @@
 import { Button, Flex, Form, Input, Typography } from "antd";
 
-import {
-  ArrowRightOutlined,
-  CompassOutlined,
-  SafetyCertificateOutlined,
-} from "@ant-design/icons";
+import { CompassOutlined, SafetyCertificateOutlined } from "@ant-design/icons";
 
 import { useLocation, useNavigate } from "react-router-dom";
 
@@ -12,6 +8,7 @@ import { dictionary } from "@/dictionaries";
 import { ROUTES } from "@/app/router/paths";
 
 import "./UserOtpPage.css";
+import SectionNavigationHeader from "@/components/common/SectionNavigationHeader/SectionNavigationHeader";
 
 const { Title, Text, Link: AntLink } = Typography;
 
@@ -56,24 +53,10 @@ function UserOtpPage() {
 
   return (
     <section className="user-otp-page" dir="rtl">
-      <header className="user-otp-page__header">
-        <Button
-          type="text"
-          className="user-otp-page__back"
-          icon={<ArrowRightOutlined />}
-          onClick={handleBack}
-        />
-
-        <Flex vertical gap={2}>
-          <Text className="user-otp-page__header-title">
-            {dictionary.auth.login} یا {dictionary.auth.register}
-          </Text>
-
-          <Text className="user-otp-page__header-description">
-            با شماره موبایل، بدون رمز عبور
-          </Text>
-        </Flex>
-      </header>
+      <SectionNavigationHeader
+        title={`${dictionary.auth.login + " یا " + dictionary.auth.register}`}
+        description={"با شماره موبایل، بدون رمز عبور"}
+      />
 
       <div className="user-otp-page__content">
         <Flex vertical align="center" className="user-otp-page__intro">

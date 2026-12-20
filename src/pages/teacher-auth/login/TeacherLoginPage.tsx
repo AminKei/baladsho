@@ -1,15 +1,12 @@
 import { useState } from "react";
 import { Button, Form, Input, Typography } from "antd";
-import {
-  ArrowRightOutlined,
-  ArrowLeftOutlined,
-  ReadOutlined,
-} from "@ant-design/icons";
+import { ArrowLeftOutlined, ReadOutlined } from "@ant-design/icons";
 import { useNavigate } from "react-router-dom";
 
 import { ROUTES } from "@/app/router/paths";
 
 import "./TeacherLoginPage.css";
+import SectionNavigationHeader from "@/components/common/SectionNavigationHeader/SectionNavigationHeader";
 
 const { Title, Text } = Typography;
 
@@ -49,21 +46,10 @@ function TeacherLoginPage() {
 
   return (
     <div className="teacher-login">
-      <header className="teacher-login__header">
-        <button
-          type="button"
-          className="teacher-login__back"
-          onClick={() => navigate(-1)}
-          aria-label="بازگشت"
-        >
-          <ArrowRightOutlined />
-        </button>
-
-        <div className="teacher-login__header-info">
-          <Text strong>ورود یا ثبت نام مدرسین</Text>
-          <Text>مخصوص مدرسین تاییدشده بلدشو</Text>
-        </div>
-      </header>
+      <SectionNavigationHeader
+        title={"ورود یا ثبت نام مدرسین"}
+        description={"مخصوص مدرسین بلدشو"}
+      />
 
       <main className="teacher-login__content">
         <div className="teacher-login__intro">

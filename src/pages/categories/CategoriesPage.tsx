@@ -5,12 +5,12 @@ import { Flex, Typography, theme } from "antd";
 import { ROUTES } from "@/app/router/paths";
 import { dictionary } from "@/dictionaries";
 
-import CategoriesHeader from "./components/CategoriesHeader/CategoriesHeader";
 import CategoriesSearch from "./components/CategoriesSearch/CategoriesSearch";
 import CategoriesGrid from "./components/CategoriesGrid/CategoriesGrid";
 
 import { categories } from "./categories.data";
 import { skillsByCategory } from "@/pages/category-detail/category-detail.data";
+import SectionNavigationHeader from "@/components/common/SectionNavigationHeader/SectionNavigationHeader";
 
 const { Title } = Typography;
 
@@ -24,16 +24,6 @@ function CategoriesPage() {
     () => categories.filter((category) => category.isActive),
     [],
   );
-
-  const totalSkills = useMemo(() => {
-    return activeCategories.reduce((total, category) => {
-      const activeSkills =
-        skillsByCategory[category.slug]?.filter((skill) => skill.isActive) ??
-        [];
-
-      return total + activeSkills.length;
-    }, 0);
-  }, [activeCategories]);
 
   const filteredCategories = useMemo(() => {
     const query = searchValue.trim().toLocaleLowerCase("fa");
@@ -72,9 +62,9 @@ function CategoriesPage() {
         background: token.colorBgContainer,
       }}
     >
-      <CategoriesHeader
-        categoriesCount={activeCategories.length}
-        skillsCount={totalSkills}
+      <SectionNavigationHeader
+        title="دسته‌بندی مهارت‌ها"
+        description="مهارت مورد نظر خود را انتخاب "
       />
 
       <Flex

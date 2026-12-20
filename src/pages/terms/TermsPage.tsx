@@ -9,7 +9,6 @@ import {
   LockOutlined,
   WarningOutlined,
   SyncOutlined,
-  RightOutlined,
 } from "@ant-design/icons";
 
 import TermsNotice from "./components/TermsNotice/TermsNotice";
@@ -18,9 +17,9 @@ import TermsSection from "./components/TermsSection/TermsSection";
 import TermsSupport from "./components/TermsSupport/TermsSupport";
 
 import "./TermsPage.css";
-import { useNavigate } from "react-router-dom";
+import SectionNavigationHeader from "@/components/common/SectionNavigationHeader/SectionNavigationHeader";
 
-const { Text, Title } = Typography;
+const { Text } = Typography;
 
 const termsSections = [
   {
@@ -182,29 +181,12 @@ function TermsPage() {
     });
   };
 
-  const navigate = useNavigate();
-
   return (
     <div className="terms-page">
-      <header className="terms-page__header">
-        <button
-          type="button"
-          className="support-page__back"
-          onClick={() => navigate(-1)}
-          aria-label="بازگشت"
-        >
-          <RightOutlined />
-        </button>
-
-        <div className="support-page__header-info">
-          <Title level={4} className="terms-page__title">
-            شرایط استفاده
-          </Title>
-          <Text className="terms-page__subtitle">
-            قوانین و مقررات استفاده از خدمات بلدشو
-          </Text>
-        </div>
-      </header>
+      <SectionNavigationHeader
+        title={"شرایط استفاده"}
+        description={"قوانین و مقررات استفاده از خدمات بلدشو"}
+      />
 
       <main className="terms-page__content">
         <TermsNotice />

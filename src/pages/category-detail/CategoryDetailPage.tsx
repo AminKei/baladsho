@@ -4,7 +4,6 @@ import { useNavigate, useParams } from "react-router-dom";
 
 import { ROUTES } from "@/app/router/paths";
 import { dictionary } from "@/dictionaries";
-import PageHeader from "@/components/common/PageHeader/PageHeader";
 import PageSection from "@/components/common/PageSection/PageSection";
 
 import { categories } from "@/pages/categories/categories.data";
@@ -19,6 +18,7 @@ import CategoryTeachers from "./components/CategoryTeachers/CategoryTeachers";
 
 import "./CategoryDetailPage.css";
 import { categoryTeachers } from "./category-teachers.data";
+import SectionNavigationHeader from "@/components/common/SectionNavigationHeader/SectionNavigationHeader";
 
 function CategoryDetailPage() {
   const navigate = useNavigate();
@@ -85,8 +85,7 @@ function CategoryDetailPage() {
 
   return (
     <main className="category-detail-page">
-      <PageHeader title={category.title} showBack />
-
+      <SectionNavigationHeader title={category.title} />
       <CategoryInfo category={category} skillsCount={activeSkills.length} />
 
       <PageSection
