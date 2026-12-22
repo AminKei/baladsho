@@ -131,7 +131,7 @@ function UserOtpPage() {
             className="user-otp-page__edit"
             onClick={handleBack}
           >
-            ویرایش شماره
+            {dictionary.user.verify.editeNumber}
           </Button>
         </Flex>
 

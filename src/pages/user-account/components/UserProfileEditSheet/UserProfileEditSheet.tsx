@@ -6,6 +6,7 @@ import useUserProfileStore from "@/features/user-profile/store/user-profile.stor
 import { dictionary } from "@/dictionaries";
 
 import "./UserProfileEditSheet.css";
+import Text from "antd/es/typography/Text";
 
 interface UserProfileEditSheetProps {
   open: boolean;
@@ -78,7 +79,7 @@ function UserProfileEditSheet({ open, onClose }: UserProfileEditSheetProps) {
 
       <Flex vertical gap={20}>
         <div className="user-profile-edit-sheet__header">
-          <h3>ویرایش پروفایل</h3>
+          <Text>{dictionary.user.editProfile}</Text>
         </div>
 
         <Flex vertical align="center" gap={8}>
@@ -95,9 +96,9 @@ function UserProfileEditSheet({ open, onClose }: UserProfileEditSheetProps) {
             </div>
           </Upload>
 
-          <span className="user-profile-edit-sheet__avatar-hint">
-            تغییر تصویر پروفایل
-          </span>
+          <Text className="user-profile-edit-sheet__avatar-hint">
+            {dictionary.user.changePictureProfile}
+          </Text>
         </Flex>
 
         <Form<ProfileFormValues>

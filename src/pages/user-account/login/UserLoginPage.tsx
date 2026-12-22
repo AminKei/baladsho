@@ -43,7 +43,8 @@ function UserLoginPage() {
           </div>
 
           <Title level={4} className="user-login-page__title">
-            خوش آمدی به {dictionary.common.appName}
+            {dictionary.user.welcomeTo}
+            {dictionary.common.appName}
           </Title>
 
           <Text className="user-login-page__description">

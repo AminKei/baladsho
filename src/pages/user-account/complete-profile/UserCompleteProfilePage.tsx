@@ -100,11 +100,11 @@ function UserCompleteProfilePage() {
           </div>
 
           <Title level={4} className="user-complete-profile__title">
-            پروفایلت را کامل کن
+            {dictionary.user.complateProfile}
           </Title>
 
           <Text className="user-complete-profile__description">
-            شماره تایید شد. فقط کافیه نام را بنویسی، عکس پروفایل اختیاری است.
+            {dictionary.user.captionComplateProfile}
           </Text>
         </Flex>
 
