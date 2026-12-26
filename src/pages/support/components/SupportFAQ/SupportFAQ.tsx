@@ -159,10 +159,12 @@ function SupportFAQ() {
         </div>
 
         <div className="support-faq__heading-text">
-          <Text className="support-faq__title">سوالات پرتکرار</Text>
+          <Text className="support-faq__title">
+            {dictionary.support.moreQuestions}
+          </Text>
 
           <Text className="support-faq__description">
-            پاسخ سوالات رایج هنرجویان و مدرسان
+            {dictionary.support.findeAnswer}
           </Text>
         </div>
       </div>

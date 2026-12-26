@@ -6,6 +6,8 @@ import categories from "./categories";
 import search from "./search";
 import teacher from "./teacher";
 import user from "./user";
+import favorites from "./favorites";
+import support from "./support";
 
 const fa = {
   common,
@@ -15,7 +17,9 @@ const fa = {
   categories,
   search,
   teacher,
-  user
+  user,
+  favorites,
+  support
 };
 
 export default fa;

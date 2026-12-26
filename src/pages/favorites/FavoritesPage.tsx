@@ -9,6 +9,7 @@ import FavoriteTeacherCard from "./components/FavoriteTeacherCard/FavoriteTeache
 
 import "./FavoritesPage.css";
 import SectionNavigationHeader from "@/components/common/SectionNavigationHeader/SectionNavigationHeader";
+import { dictionary } from "@/dictionaries";
 
 const { Text } = Typography;
 
@@ -42,7 +43,7 @@ function FavoritesPage() {
             className="favorites-page__clear"
             onClick={clearFavorites}
           >
-            پاک کردن همه
+            {dictionary.favorites.removeAll}
           </Button>
         )}
       </Flex>
@@ -71,9 +72,9 @@ function FavoritesPage() {
             image={Empty.PRESENTED_IMAGE_SIMPLE}
             description={
               <Flex vertical gap={5} align="center">
-                <Text strong>هنوز مدرسی ذخیره نکرده‌ای</Text>
+                <Text strong>{dictionary.favorites.untilNotTeacher}</Text>
                 <Text type="secondary">
-                  مدرس‌های موردعلاقه‌ات را پیدا کن و به این لیست اضافه کن.
+                  {dictionary.favorites.findeTeacherAdded}
                 </Text>
               </Flex>
             }
@@ -84,7 +85,7 @@ function FavoritesPage() {
             icon={<SearchOutlined />}
             onClick={handleExplore}
           >
-            مشاهده مدرس‌ها
+            {dictionary.favorites.seeTeachers}
           </Button>
         </Flex>
       )}

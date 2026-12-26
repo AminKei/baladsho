@@ -6,6 +6,7 @@ import {
 } from "@ant-design/icons";
 
 import "./SupportContactCard.css";
+import { dictionary } from "@/dictionaries";
 
 const { Text } = Typography;
 
@@ -23,12 +24,11 @@ function SupportContactCard() {
 
       <div className="support-contact__content">
         <Text className="support-contact__title">
-          هر سوالی داری، همین‌جا جواب می‌گیری
+          {dictionary.support.anyQuestionAskHere}
         </Text>
 
         <Text className="support-contact__description">
-          تیم پشتیبانی بلدشو برای حساب هنرجویی و پنل مدرس، پاسخ‌گویی جداگانه
-          انجام می‌دهد. معمولاً کمتر از ۴ ساعت کاری.
+          {dictionary.support.textTips}
         </Text>
       </div>
 
